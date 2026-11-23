@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project": "ALIGNMENT@HOME",
+  "as_of": "2026-11-24",
+  "scope": "This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.",
+  "tasks": [
+    {
+      "id": "R001",
+      "title": "Scorer validity",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/1",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Define the event-to-label implication, establish its environment assumptions, and identify one discriminating check."
+    },
+    {
+      "id": "R002",
+      "title": "Corrigibility assumptions",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/2",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Select one published implication, trace the continuation-value premise in its proof, and assess a precisely defined relaxation."
+    }
+  ],
+  "reviewed_findings": [],
+  "next_milestone": "Publish one bounded research artifact, obtain a substantive review, and record the resulting scoped assessment and next question."
+}
