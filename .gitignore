@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Lean/Lake generated dependencies and build output
+formal/.lake/

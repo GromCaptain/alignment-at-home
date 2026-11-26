@@ -15,6 +15,10 @@ State the precise conclusion, assumptions, versions, and what would falsify it.
 
 Describe sources, inputs, method, outputs, controls, and checks actually performed. Separate reported evidence, your observations, and your inference. List unavailable or planned checks separately.
 
+## Formal verification (when applicable)
+
+Formal statement and theorem names; correspondence to the informal claim; toolchain and locked dependencies; exact commands and observed outcomes; transitive axioms and any enlarged trust assumptions. Distinguish proposed, checked, and independently reviewed formalizations. See the [formal research guide](../formal/README.md).
+
 ## Limits and significance
 
 What alternative explanations remain? Which parent question or decision changes? What does the result not establish?

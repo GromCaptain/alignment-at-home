@@ -8,6 +8,12 @@ An issue holds the current task specification and discussion. Identify the revis
 
 Contributions may include source audits, proof checks, counterexamples, test design, implementation, reproduction, or substantive review. Informal submissions are welcome when the necessary evidence and scope are understandable.
 
+## Strategic and concrete contributions
+
+The [research strategy](STRATEGY.md) connects top-down safety questions to specific tasks and bottom-up findings back to their parent questions. For a strategic contribution, specify the relevant property, candidate implications, and a discriminating question; for a concrete result, state what higher-level claim or decision it changes. Do not treat an untested dependency as established.
+
+A project-related forum discussion may contain a useful contribution even when its author cannot use GitHub. A submitter who has permission to transfer it may propose it with the original source, contributor credit, task revision, rights, and clearly identified edits. Respect the originating venue's rules. Share substantive review outcomes or corrections in the originating discussion where permitted, rather than requiring readers to visit another service.
+
 ## Submit an artifact
 
 Use a focused pull request linked to the task. A substantial result should contain a short report, the sources and artifact versions it relies on, relevant inputs/outputs, reproducibility instructions where applicable, and limitations. Keep large external artifacts at stable locations with identifiers or hashes when appropriate.
@@ -35,6 +41,10 @@ Repository inclusion does not by itself establish a scientific conclusion. A use
 | Freshness | `current`, `needs_recheck`, `stale` | Does the assessment still apply to the stated versions and conditions? |
 
 Do not combine these into a single success percentage. A closed task may contain a refutation; a reproducible experiment may expose a faulty test.
+
+## Formal mathematical contributions
+
+Use [the Lean guide](formal/README.md) when a mathematical claim benefits from a machine-checked proof. Keep a source-linked informal statement and assumptions alongside its formal expression. Review correspondence between the statement and the intended claim separately from the proof. Report exact toolchain, dependency manifest, theorem names, commands, build output, and transitive axiom checks when performed. Proposed or incomplete proofs are useful if explicitly marked as such; a passing build alone does not establish model validity or safety. Do not run unreviewed code with credentials or privileges.
 
 ## Correct the record
 

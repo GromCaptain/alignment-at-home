@@ -13,6 +13,10 @@ State the supported conclusion, narrow objection, or unresolved point. Distingui
 
 Describe the actual source check, proof review, reproduction, alternative implementation, or discriminating test and its result. Identify what was not checked.
 
+## Formal review (when applicable)
+
+Check statement fidelity and nonvacuity separately from proof validity. Identify the exact declaration and dependencies, executed checks and axiom audit, and any remaining trust assumptions. A formal check of a weakened or misinterpreted theorem is not evidence for the original claim.
+
 ## Strongest remaining challenge
 
 Which assumption or alternative explanation could change the result? What is the cheapest useful next check?

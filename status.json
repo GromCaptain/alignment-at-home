@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ALIGNMENT@HOME",
-  "as_of": "2026-11-24",
+  "as_of": "2026-11-27",
   "scope": "This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.",
   "tasks": [
     {
@@ -23,8 +23,18 @@
       "claim_assessment": "unreviewed",
       "freshness": "current",
       "next_action": "Select one published implication, trace the continuation-value premise in its proof, and assess a precisely defined relaxation."
+    },
+    {
+      "id": "R003",
+      "title": "Effective human correction",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/3",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Define one correction property or dependency, examine its necessity or sufficiency in a bounded model, and propose a discriminating question."
     }
   ],
   "reviewed_findings": [],
-  "next_milestone": "Publish one bounded research artifact, obtain a substantive review, and record the resulting scoped assessment and next question."
+  "next_milestone": "Develop one bounded strategic dependency through R003 and one concrete artifact through R001 or R002, obtain substantive review, and relate the results to their parent questions. The formal workspace is available as a source scaffold; its first build and dependency lock are not yet verified."
 }

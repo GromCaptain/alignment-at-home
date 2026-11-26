@@ -1,13 +1,14 @@
 # Research tasks
 
-These starting questions concern the reliability of safety evidence and the assumptions behind human-control guarantees. They are deliberately narrow enough to admit a checkable answer. No new scientific result or global novelty claim is established by listing them.
+These starting questions concern the reliability of safety evidence, the assumptions behind human-control guarantees, and the strategic decomposition of effective human correction. They are deliberately narrow enough to admit a checkable answer. No new scientific result or global novelty claim is established by listing them.
 
 | Task | Question | Initial contribution |
 | --- | --- | --- |
 | [R001 — Scorer validity](tasks/R001.md), [current issue](https://github.com/GromCaptain/alignment-at-home/issues/1) | Under which conditions does a particular evaluation label identify the event of interest? | A source-backed measurement contract and one discriminating check |
 | [R002 — Corrigibility assumptions](tasks/R002.md), [current issue](https://github.com/GromCaptain/alignment-at-home/issues/2) | What does one published guarantee require of its continuation value? | A claim-level proof audit or restricted counterexample |
+| [R003 — Effective human correction](tasks/R003.md), [current issue](https://github.com/GromCaptain/alignment-at-home/issues/3) | Which conditions and dependencies make human correction effective within a bounded model? | One precise property, scoped implication or countermodel, and a discriminating question |
 
-R001 is the initial applied priority because a precise measurement error or justified exclusion can change how evaluation evidence is interpreted. R002 offers a complementary theoretical contribution: identifying exactly when a guarantee can be used. These are judgments about the value of the next bounded contribution, not rankings of entire research fields.
+R001 is the initial applied priority because a precise measurement error or justified exclusion can change how evaluation evidence is interpreted. R002 offers a complementary theoretical contribution: identifying exactly when a guarantee can be used. R003 provides a complementary top-down line and connects the two concrete questions to a broader property. These are judgments about the value of the next bounded contribution, not rankings of entire research fields. See the [research map](../RESEARCH_MAP.md) and [strategy](../STRATEGY.md).
 
 ## Choosing a contribution
 
