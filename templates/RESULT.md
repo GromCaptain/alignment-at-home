@@ -23,6 +23,8 @@ Formal statement and theorem names; correspondence to the informal claim; toolch
 
 What alternative explanations remain? Which parent question or decision changes? What does the result not establish?
 
+Explain the route from this change to the task's safety goal, including the weakest transfer assumption. State the system boundary and horizon when relevant. What can an outside researcher check or reuse? A small result may refer to its parent task's rationale.
+
 ## Provenance and rights
 
 Identify sources, applicable licenses or permissions, credited roles, transformations, and known shared dependencies. Do not include private information.

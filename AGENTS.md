@@ -2,9 +2,13 @@
 
 These instructions apply to any agent contributing to this repository. Read [CHARTER.md](CHARTER.md), [STATUS.md](STATUS.md), and the live issue for the selected task.
 
+When someone asks how to join or needs help choosing a contribution, use the [onboarding skill](skills/alignment-home-join/SKILL.md). Keep their capability and resource answers private, and work within the tools and permissions actually granted. A contributor with an agreed task can proceed directly.
+
 ## Research contributions
 
 Read the [research strategy](STRATEGY.md). Strategic decompositions and concrete findings are both research when they identify a consequential property, establish or challenge an implication, or generate a bounded question. Connect contributions to their parent questions and state which higher-level claims they change or leave unresolved.
+
+Locate the relevant research level, safety pathway, horizon, and system boundary when useful. Explain the contribution's route to benefit, retain credible alternatives, and identify evidence that would weaken the approach. Component guarantees need a separate argument before transfer to collectives or modified successors. Follow the strategy's responsible-release principles for concretely sensitive findings.
 
 - Choose a bounded output with a clear assessment criterion. Check existing work before duplicating it; intentional replication should identify its purpose and dependencies.
 - State the task revision, exact source versions, assumptions, method, evidence, limitations, and next useful check.

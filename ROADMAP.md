@@ -6,6 +6,8 @@ This plan uses observable research milestones. It does not forecast a date for s
 
 Use [the research strategy](STRATEGY.md) to develop a useful strategic dependency through R003 and investigate concrete claims through R001 or R002. These directions can proceed concurrently. Prioritize the next bounded result rather than completing an exhaustive strategic map first.
 
+Use the [onboarding skill](skills/alignment-home-join/SKILL.md) to help new participants choose a useful first contribution within their capabilities and resources. The initial tasks seed a broader agenda: foundational to applied work, present to advanced systems, mitigation and control alongside alignment by design and prevention of unsafe development. Expand from consequential questions and available review capacity, not a requirement to fill categories.
+
 **Completion condition:** an explicit strategic dependency or objection produces a testable question, and concrete research can be related back to its broader question. An unresolved dependency is acceptable when precisely identified.
 
 ## 2. Complete a bounded research contribution
@@ -32,6 +34,12 @@ Connect the assessed result to its parent question. Update the task, research ma
 
 Compare the next contribution in an active line with alternative questions using expected alignment benefit, tractability, neglectedness, cost, and verifiability. Keep a bounded exploration option. Add tasks when there is a clear question and realistic review capacity.
 
+Revisit the route to benefit, competing approaches, and evidence that would justify stopping or redirecting a line. At suitable milestones, compare research methods on a bounded task with relevant baselines and resource accounting. Check whether artifacts are useful to outside researchers and whether new claims need different system or time-horizon assumptions.
+
 **Completion condition for a review of priorities:** a short scientific rationale explains which task follows and what evidence would change the choice.
 
 Research strategy and working methods can improve throughout these stages. A process change should resolve a meaningful bottleneck and have an observable test; documentation volume and activity counts do not substitute for research progress.
+
+## Deferred: a skill for exploring project results
+
+The planned repository-exploration skill is tracked in [Issue #4](https://github.com/GromCaptain/alignment-at-home/issues/4). Begin implementation only after a coherent body of substantive results, linked evidence, and reviews can support useful answers about achievements and limits. Onboarding is available now; a more elaborate results interface should follow the research it will explain.

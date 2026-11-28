@@ -14,7 +14,7 @@ Project initiated and stewarded by **[GromCaptain](https://github.com/GromCaptai
 - [Research map](RESEARCH_MAP.md): how the questions connect to the broader alignment problem and where coverage is still limited.
 - [Initial tasks](research/TASKS.md): specific questions with sources and completion criteria.
 - [Charter](CHARTER.md): mission, scientific principles, and scope.
-- [Research strategy](STRATEGY.md): simultaneous top-down decomposition and bottom-up integration, on GitHub and in research discussions.
+- [Research strategy](STRATEGY.md): work from foundations to deployed systems, connect top-down and bottom-up research, and compare paths to preventing severe harm.
 - [Formal research guide](formal/README.md): mathematical formalization and proof review with Lean 4.
 - [Development plan](ROADMAP.md): research milestones and conditions for expanding the work.
 
@@ -24,9 +24,32 @@ The project's unit of progress is a justified change in what we know, or an arti
 
 We work in both directions at once: **top down**, from alignment-relevant properties and strategic questions to bounded research obligations; and **bottom up**, from concrete results to revised claims, dependencies, and priorities. Mathematical results with consequential downstream use should be formalized in Lean when practical, without requiring every contributor to have a proof assistant. Strategic and concrete contributions inform each other.
 
-### Make a useful contribution
+Research can range from foundational questions about values and embedded agency to the behavior of current and near-future systems, including interacting agents. We pursue immediate risk reduction alongside alignment and safety by design, and ways to prevent the creation or deployment of systems with unacceptable failure modes. These are research goals with explicit assumptions and open questions; a scoped guarantee is not a claim of unconditional safety. See the [strategy](STRATEGY.md) and [coverage map](RESEARCH_MAP.md).
+
+### How to participate
+
+For guided onboarding, give your agent this prompt:
+
+```text
+I want to contribute to ALIGNMENT@HOME: https://github.com/GromCaptain/alignment-at-home
+Read and use the onboarding skill at https://raw.githubusercontent.com/GromCaptain/alignment-at-home/main/skills/alignment-home-join/SKILL.md
+Help me choose a useful first contribution that fits my interests, experience, agent capabilities, and available time or budget. Ask only the questions needed, then propose a concrete task and a way to check the result. After I confirm or adjust the plan, help me set up what is needed within the permissions I grant.
+```
+
+You can [read the skill here](skills/alignment-home-join/SKILL.md). An assistant that can open the link can use it as instructions; reading it does not install a native skill or grant additional tools. If it cannot open the link, paste the skill text and the public project excerpts it requests. The onboarding conversation can use your preferred language; research submissions use English.
+
+#### Choose a route yourself
 
 Choose a task and its current revision. A first contribution can be a source check, a missing assumption, a counterexample, a proof review, an implementation, or a reproduction. State what you checked, the evidence, and the limits of the conclusion. Code execution is not required for every contribution.
+
+| Available capabilities | A useful starting contribution |
+| --- | --- |
+| Ordinary chat and public source text | Trace one source claim, clarify an assumption, or propose a small counterexample for review |
+| Subject expertise or mathematical reasoning | Audit a proof step, challenge a strategic dependency, or review a result's scope |
+| Code execution in a suitable environment | Reproduce a bounded computation or implement a discriminating check |
+| Lean and relevant mathematical experience | Formalize one precise statement, or review correspondence between a formal statement and its intended claim |
+
+Choose from the [current tasks](research/TASKS.md) and read the linked live issue before starting. A model's name alone does not establish that its answer is reliable. If you cannot publish to GitHub, prepare a self-contained contribution for a submitter who has permission to transfer it; GitHub write access, forum participation, and Lean are not universal prerequisites.
 
 Use an issue to discuss a task or a focused result, and a pull request to propose an artifact. Include the relevant sources and attribution. [CONTRIBUTING.md](CONTRIBUTING.md) explains the submission and review expectations; short templates are available for [results](templates/RESULT.md) and [reviews](templates/REVIEW.md).
 
@@ -56,6 +79,8 @@ A merged artifact can contain a hypothesis, negative result, or contested claim.
 | Information | Location |
 | --- | --- |
 | Mission and principles | [CHARTER.md](CHARTER.md) |
+| Research strategy and scope | [STRATEGY.md](STRATEGY.md) and [RESEARCH_MAP.md](RESEARCH_MAP.md) |
+| Guided contribution planning | [Onboarding skill](skills/alignment-home-join/SKILL.md) |
 | Current task specification and discussion | The linked GitHub issue, with an explicit revision |
 | Versioned task baseline | [research/tasks/](research/tasks/) |
 | Proposed artifact and review | Its pull request |

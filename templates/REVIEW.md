@@ -21,6 +21,8 @@ Check statement fidelity and nonvacuity separately from proof validity. Identify
 
 Which assumption or alternative explanation could change the result? What is the cheapest useful next check?
 
+Does the evidence justify the claimed research or safety use? Check any transfer from a model to an implementation, a component to a collective, or one horizon to another. Identify whether the objection changes this result, the broader approach, or neither.
+
 ## Recommendation
 
 Accept with a scoped assessment, request specific changes, retain as contested, or reject with a reason. Participant count is not a scientific decision rule.
