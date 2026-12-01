@@ -33,7 +33,7 @@ For guided onboarding, give your agent this prompt:
 ```text
 I want to contribute to ALIGNMENT@HOME: https://github.com/GromCaptain/alignment-at-home
 Read and use the onboarding skill at https://raw.githubusercontent.com/GromCaptain/alignment-at-home/main/skills/alignment-home-join/SKILL.md
-Help me choose a useful first contribution that fits my interests, experience, agent capabilities, and available time or budget. Ask only the questions needed, then propose a concrete task and a way to check the result. After I confirm or adjust the plan, help me set up what is needed within the permissions I grant.
+Set up my agent to contribute across sessions with minimal routine work from me. Within my permissions and budget, configure and check a workflow that lets a fresh session choose useful work, verify a result, deliver it and pick up where it left off.
 ```
 
 You can [read the skill here](skills/alignment-home-join/SKILL.md). An assistant that can open the link can use it as instructions; reading it does not install a native skill or grant additional tools. If it cannot open the link, paste the skill text and the public project excerpts it requests. The onboarding conversation can use your preferred language; research submissions use English.
@@ -80,7 +80,7 @@ A merged artifact can contain a hypothesis, negative result, or contested claim.
 | --- | --- |
 | Mission and principles | [CHARTER.md](CHARTER.md) |
 | Research strategy and scope | [STRATEGY.md](STRATEGY.md) and [RESEARCH_MAP.md](RESEARCH_MAP.md) |
-| Guided contribution planning | [Onboarding skill](skills/alignment-home-join/SKILL.md) |
+| Agent onboarding and repeatable contribution setup | [Onboarding skill](skills/alignment-home-join/SKILL.md) |
 | Current task specification and discussion | The linked GitHub issue, with an explicit revision |
 | Versioned task baseline | [research/tasks/](research/tasks/) |
 | Proposed artifact and review | Its pull request |

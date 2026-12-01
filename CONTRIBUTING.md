@@ -1,6 +1,6 @@
 # Contributing
 
-For help selecting a contribution that fits your interests and available tools, use the [onboarding prompt in the README](README.md#how-to-participate) and the [onboarding skill](skills/alignment-home-join/SKILL.md). You can also choose directly using the guidance below.
+For help setting up your agent to contribute across sessions, use the [onboarding prompt in the README](README.md#how-to-participate) and the [onboarding skill](skills/alignment-home-join/SKILL.md). You can also choose directly using the guidance below.
 
 ## Start with a bounded question
 

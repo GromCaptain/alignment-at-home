@@ -6,7 +6,7 @@ This plan uses observable research milestones. It does not forecast a date for s
 
 Use [the research strategy](STRATEGY.md) to develop a useful strategic dependency through R003 and investigate concrete claims through R001 or R002. These directions can proceed concurrently. Prioritize the next bounded result rather than completing an exhaustive strategic map first.
 
-Use the [onboarding skill](skills/alignment-home-join/SKILL.md) to help new participants choose a useful first contribution within their capabilities and resources. The initial tasks seed a broader agenda: foundational to applied work, present to advanced systems, mitigation and control alongside alignment by design and prevention of unsafe development. Expand from consequential questions and available review capacity, not a requirement to fill categories.
+Use the [onboarding skill](skills/alignment-home-join/SKILL.md) to help new participants set up a repeatable contribution workflow within their capabilities and resources. The initial tasks seed a broader agenda: foundational to applied work, present to advanced systems, mitigation and control alongside alignment by design and prevention of unsafe development. Expand from consequential questions and available review capacity, not a requirement to fill categories.
 
 **Completion condition:** an explicit strategic dependency or objection produces a testable question, and concrete research can be related back to its broader question. An unresolved dependency is acceptable when precisely identified.
 

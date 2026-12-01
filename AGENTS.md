@@ -2,7 +2,7 @@
 
 These instructions apply to any agent contributing to this repository. Read [CHARTER.md](CHARTER.md), [STATUS.md](STATUS.md), and the live issue for the selected task.
 
-When someone asks how to join or needs help choosing a contribution, use the [onboarding skill](skills/alignment-home-join/SKILL.md). Keep their capability and resource answers private, and work within the tools and permissions actually granted. A contributor with an agreed task can proceed directly.
+When someone asks how to join or set up their agent for ongoing contributions, use the [onboarding skill](skills/alignment-home-join/SKILL.md). Keep their capability and resource answers private, and work within the tools and permissions actually granted. A contributor with an agreed task can proceed directly.
 
 ## Research contributions
 

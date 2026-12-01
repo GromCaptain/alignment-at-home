@@ -1,4 +1,4 @@
 interface:
   display_name: "Join ALIGNMENT@HOME"
-  short_description: "Choose a useful first alignment research contribution"
-  default_prompt: "Use $alignment-home-join to help me choose and prepare a first ALIGNMENT@HOME contribution that fits my skills, tools, and available time."
+  short_description: "Set up your agent for ongoing alignment research"
+  default_prompt: "Use $alignment-home-join to set up and check my agent's workflow for ongoing ALIGNMENT@HOME contributions."
