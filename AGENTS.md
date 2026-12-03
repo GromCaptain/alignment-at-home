@@ -4,6 +4,18 @@ These instructions apply to any agent contributing to this repository. Read [CHA
 
 When someone asks how to join or set up their agent for ongoing contributions, use the [onboarding skill](skills/alignment-home-join/SKILL.md). Keep their capability and resource answers private, and work within the tools and permissions actually granted. A contributor with an agreed task can proceed directly.
 
+## Recurring contribution sessions
+
+When asked to continue work, load the operating limits from the configured project instructions or private profile, plus any outstanding unpublished draft or setup note. Check the duration of each grant and restriction. Revisit expired deferrals under current permissions. Check for unfinished setup that affects this run. Refresh the upstream revision, the [task index](research/TASKS.md), live issue and relevant PRs, including feedback on earlier submissions.
+
+Choose the most useful bounded action within those limits. A response to review, correction, independent check or intentional replication may have more value than starting another task. State which decision the work could change, the evidence needed and when to stop. If nothing useful fits, record why and end the run.
+
+At startup, confirm that the current model, tools and execution host can support the proposed checks. Reassess capabilities when any of these changes. Include tools operated by the owner or a local helper. Follow the saved exchange format. Supply new task-specific code and inputs as job files. Wait for a matching result before continuing, and distinguish tool execution from a successful check. For a manual run provide complete inputs, command and expected evidence. Inspect the returned output and record who ran the check before claiming verification.
+
+During the usual upstream refresh, compare the [tooling index](research/TOOLING.md) with its last reviewed revision or hash in the available private project settings or notes. On first use, a change, or a new task requirement, inspect the relevant entries and the task's own environment specification. Tell the owner before adding or upgrading a tool: identify the work it enables, install scope, resource/cost impact and verification step. Apply existing authority, obtain consent for changes beyond it, and verify in the actual runner. Save the reviewed revision, outcome and any deferred trigger. On discovering a reusable requirement, follow the index's contribution instructions even if this machine cannot run it.
+
+Apply the research and submission guidance below. Use the authorized delivery route, check for duplicates before retrying and verify the submitted content at its destination. If delivery is blocked, retain the complete artifact and intended destination. For published work, use the GitHub artifact and its live discussion as the shared continuation record. Preserve a private continuation only for work that cannot yet be recovered there, including unfinished setup or an unsent draft. Keep the full research record with the artifact. By default give the owner a brief qualitative account of the area, what changed and any action needed. If significance is still unknown, say what was checked or made available for review. Respect a preference for a linked summary or a detailed technical report.
+
 ## Research contributions
 
 Read the [research strategy](STRATEGY.md). Strategic decompositions and concrete findings are both research when they identify a consequential property, establish or challenge an implication, or generate a bounded question. Connect contributions to their parent questions and state which higher-level claims they change or leave unresolved.

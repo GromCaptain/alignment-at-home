@@ -1,0 +1,14 @@
+# Tools for project work
+
+Use this index when setting up a contributor or when a task introduces a new execution requirement. Entries are scoped to the work they support. Version pins, commands and full evidence belong in the linked task or artifact.
+
+| Work and project evidence | Tools and resource considerations | Small readiness check |
+| --- | --- | --- |
+| [Maintain the dated status views](../AGENTS.md#maintaining-the-overview) | Python 3, standard library, local checkout | Run the inspected [renderer](../scripts/render_status.py) with `--check` and confirm that the views agree. |
+| [Check the project's formal workspace](../formal/README.md) | Pinned Lean, Lake and Mathlib. Allow for dependency downloads, build space and time. | Follow the formal guide to build the pinned project and check its smoke module. The guide records the project's verification status. |
+
+### When a task introduces a tool
+
+Inspect the live task and the artifact's environment specification even if this index has no matching entry. As soon as a concrete task establishes a reusable requirement, propose an entry or correction with the task/artifact change through the usual review route. Cite the task revision or artifact, link the environment specification, say whether the tool is proposed or actually exercised, and give the smallest meaningful check plus any measured resource needs. Label estimates as estimates. Update or retire entries when upstream requirements change. Keep private machine and account details in the owner's handoff.
+
+For unfamiliar workloads, estimate resources from the actual inputs, runtime and output storage. Exercise a small representative case, measure usage and reassess whether the full run fits. Record what scale remains untested.
