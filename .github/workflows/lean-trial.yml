@@ -1,0 +1,52 @@
+name: Lean environment trial
+on: pull_request
+permissions: {}
+jobs:
+  trial:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/lean-environment-trial'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          git init -q src
+          cd src
+          git fetch -q --depth=1 https://github.com/GromCaptain/alignment-at-home.git 28bbe78be9ef0a7f63e6f9d5467c42683338766d
+          git checkout -q FETCH_HEAD -- formal
+          cd formal
+          mv AlignmentHome AlignmentAtHome
+          mv AlignmentHome.lean AlignmentAtHome.lean
+          sed -i s/AlignmentHome/AlignmentAtHome/g *.lean */*.lean lakefile.toml
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap time
+          bwrap --version
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+          lake help check || true
+          lake help comparator || true
+          df -h .
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          echo "MANIFEST=$(base64 -w0 lake-manifest.json)"
+          lake exe cache get Mathlib.Data.Nat.Basic
+          /usr/bin/time -v lake build
+          lake env lean AlignmentAtHome/Smoke.lean
+          df -h .
+          /usr/bin/time -v lake check || echo CHECK_FAILED
+          mkdir "$RUNNER_TEMP/tiny"
+          cp lean-toolchain "$RUNNER_TEMP/tiny/"
+          cd "$RUNNER_TEMP/tiny"
+          printf 'name = "AlignmentAtHomeTest"\ndefaultTargets = ["Solution"]\n[[lean_lib]]\nname = "Solution"\n[[lean_lib]]\nname = "Challenge"\n' > lakefile.toml
+          echo 'theorem demo (p : Prop) : p → p := by sorry' > Challenge.lean
+          echo 'theorem demo (p : Prop) : p → p := fun h => h' > Solution.lean
+          echo '{"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["demo"],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}' > comparator.json
+          lake update
+          /usr/bin/time -v lake comparator
+          /usr/bin/time -v lake comparator --paranoid
+          /usr/bin/time -v lake check --paranoid
