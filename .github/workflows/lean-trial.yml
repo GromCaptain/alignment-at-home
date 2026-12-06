@@ -11,7 +11,12 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
-          echo leanprover/lean4:v4.35.0 > lean-toolchain
+          git init --bare -q trial.git
+          cd trial.git
+          git fetch -q --depth=1 https://github.com/GromCaptain/alignment-at-home.git 1f1cccc1fe1fb2e72b980f5762ea349ea089929d
+          git cat-file blob FETCH_HEAD:scripts/verify_lean.py > ../verify_lean.py
+          git cat-file blob FETCH_HEAD:formal/lean-toolchain > ../lean-toolchain
+          cd ..
           sudo apt-get update -qq
           sudo apt-get install -y bubblewrap time
           bwrap --version
@@ -22,36 +27,5 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version
           lake --version
-          printf 'name = "AlignmentAtHomeTest"\ndefaultTargets = ["Solution"]\n[[lean_lib]]\nname = "Solution"\n[[lean_lib]]\nname = "Challenge"\n' > lakefile.toml
-          lake update
-          cat > Challenge.lean <<'EOF'
-          -- SPDX-License-Identifier: Apache-2.0
-          -- Reference statement only. Never import this file into the checked library.
-          namespace AlignmentAtHome
-          
-          theorem observation_obstruction
-              {T O : Type} (obs : T → O) (success feasible : T → Prop)
-              (x y : T) (hx : feasible x) (hy : feasible y)
-              (same : obs x = obs y) (yes : success x) (no : ¬ success y) :
-              ¬ ∃ label : O → Prop, ∀ t, feasible t → (label (obs t) ↔ success t) := by
-            sorry
-          
-          end AlignmentAtHome
-          EOF
-          echo '{"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["AlignmentAtHome.observation_obstruction"],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}' > comparator.json
-          lean Challenge.lean
-          echo 'theorem AlignmentAtHome.observation_obstruction : True := True.intro' > Solution.lean
-          if lake comparator; then exit 1; fi
-          echo '{"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["demo"],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}' > comparator.json
-          echo 'theorem demo (n : Nat) : n = n := by sorry' > Challenge.lean
-          for expr in 'by sorry' 'by exact False.elim False.intro' 'False.elim forged'; do
-            echo 'axiom forged : False' > Solution.lean
-            echo "theorem demo (n : Nat) : n = n := $expr" >> Solution.lean
-            if lake comparator; then exit 1; fi
-            if lake check; then exit 1; fi
-          done
-          echo 'theorem demo (n : Nat) : True := True.intro' > Solution.lean
-          if lake comparator; then exit 1; fi
-          echo 'theorem demo (n : Nat) : n = n := by rfl' > Solution.lean
-          lake comparator
-          lake check
+          cd trial.git
+          /usr/bin/time -v python3 -I ../verify_lean.py --base FETCH_HEAD --tree FETCH_HEAD
