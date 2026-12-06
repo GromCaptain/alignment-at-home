@@ -1,0 +1,69 @@
+name: Formal verification
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions: {}
+
+concurrency:
+  group: lean-verification-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lean verification
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - name: Identify the exact merge and decide whether Lean is affected
+        id: scope
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          git init --bare --quiet review.git
+          cd review.git
+          git fetch --quiet --no-tags --depth=2 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          test "$(git rev-parse "$GITHUB_SHA^1")" = "$BASE"
+          test "$(git rev-parse "$GITHUB_SHA^2")" = "$HEAD_SHA"
+          echo "Base $BASE, head $HEAD_SHA, merge $GITHUB_SHA"
+          git cat-file blob "$BASE:scripts/verify_lean.py" > "$RUNNER_TEMP/verify_lean.py"
+          python3 -I "$RUNNER_TEMP/verify_lean.py" --base "$BASE" --tree "$GITHUB_SHA" --scope
+      - name: Verify library and challenge with the base driver
+        if: steps.scope.outputs.mode == 'full'
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/review.git"
+          git cat-file blob "$BASE:formal/lean-toolchain" > "$RUNNER_TEMP/lean-toolchain"
+          cd "$RUNNER_TEMP"
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap time
+          bwrap --version
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+          cd review.git
+          /usr/bin/time -v python3 -I "$RUNNER_TEMP/verify_lean.py" --base "$BASE" --tree "$GITHUB_SHA"
+      - name: Record coverage
+        shell: bash
+        env:
+          MODE: ${{ steps.scope.outputs.mode }}
+        run: |
+          case "$MODE" in
+            full) echo "Library replay and applicable challenge checks passed. See the log for modules, controls and scope." ;;
+            docs) echo "No Lean inputs changed. No proof was checked in this run." ;;
+            *) exit 1 ;;
+          esac >> "$GITHUB_STEP_SUMMARY"

@@ -34,6 +34,8 @@ The driver reads Git blobs, prepares dependencies before adding candidate module
 
 In the [Linux trial](https://github.com/GromCaptain/alignment-at-home/actions/runs/47663826954), the smoke module built and elaborated with the pinned dependencies. After cache preparation, `lake build` took 2 seconds, `lake check` took 136 seconds and `lake check --paranoid` took 327 seconds. GNU time reported maximum resident sizes of roughly 1.04, 0.87 and 0.59 GiB respectively. These are per-command observations, excluding setup, and do not bound aggregate machine memory or future proof costs. The extra kernels accepted the export. Routine CI uses the default replay.
 
+The [control experiment](https://github.com/GromCaptain/alignment-at-home/actions/runs/47664509130) elaborated the open R003 statement with its intentional placeholder. A separate small equality proof passed comparison and library replay. A placeholder in the solution, a nonstandard axiom and an invalid proof failed. A proof of a different proposition failed comparison, including when submitted under the R003 theorem name. The [driver trial](https://github.com/GromCaptain/alignment-at-home/actions/runs/47665175064) exercised the locked dependency graph, controls and library together. These are infrastructure tests. R003 remains open.
+
 ## Changing the verifier or reference
 
 Review workflow changes before authorizing any run. The workflow itself can change in a PR. Check the actual steps, inputs and outputs. A green job using the old driver cannot validate a replacement driver. Test changes separately on both passing and failing inputs.
