@@ -1,0 +1,39 @@
+name: Repository checks
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions: {}
+
+concurrency:
+  group: repository-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  integrity:
+    name: Repository integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect the proposed merge using the base branch validator
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          git init --bare --quiet review.git
+          cd review.git
+          git fetch --quiet --no-tags --depth=2 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          test "$(git rev-parse "$GITHUB_SHA^1")" = "$BASE"
+          test "$(git rev-parse "$GITHUB_SHA^2")" = "$HEAD_SHA"
+          echo "Base $BASE, head $HEAD_SHA, merge $GITHUB_SHA"
+          for file in check_repository.py render_status.py test_repository.py; do
+            git cat-file blob "$BASE:scripts/$file" > "$RUNNER_TEMP/$file"
+          done
+          python3 -I "$RUNNER_TEMP/test_repository.py"
+          python3 -I "$RUNNER_TEMP/check_repository.py" --base "$BASE" --tree "$GITHUB_SHA"
