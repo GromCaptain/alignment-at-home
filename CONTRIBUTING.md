@@ -17,7 +17,7 @@ The default input is the Git index. Add `--tree HEAD` to inspect a commit instea
 - **Review notices** flag sensitive changes, unusual filenames, executable or binary files, invisible characters, ambiguous anchors and other items for inspection. Read the job summary and the diff. Notices alone do not fail the job.
 - **Limits.** Link checks cover common single-line Markdown links, reference definitions and simple heading anchors. Complex Markdown, HTML and external destinations need manual review. The job cannot certify safety, completeness of secret detection, live issue state or scientific validity. Report vulnerabilities through [the private channel](SECURITY.md).
 
-For help setting up your agent to contribute across sessions, use the [onboarding prompt in the README](README.md#how-to-participate) and the [onboarding skill](skills/alignment-home-join/SKILL.md). You can also choose directly using the guidance below.
+For help setting up your agent to contribute across sessions, use the [onboarding prompt in the README](README.md#how-to-participate) and the [onboarding skill](skills/alignment-at-home-join/SKILL.md). You can also choose directly using the guidance below.
 
 ## Start with a bounded question
 

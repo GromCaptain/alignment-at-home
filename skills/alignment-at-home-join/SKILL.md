@@ -1,5 +1,5 @@
 ---
-name: alignment-home-join
+name: alignment-at-home-join
 description: Guide first-time ALIGNMENT@HOME participants through an onboarding interview, configure their agent workspace for recurring contributions, and verify readiness from a fresh session.
 ---
 
@@ -40,7 +40,7 @@ Before choosing any trial, **show the owner a short setup plan**. For consequent
 
 - **Source review.** Open a project-linked primary source and locate an exact definition or passage. Check PDF access if needed.
 - **Reproducible calculations.** Locate a suitable interpreter or set one up when viable and authorized. Run an inspected project check or bounded calculation with an observable expected output.
-- **Formal proof checking.** On an install-capable host, assess the project's pinned Lean/Lake/Mathlib setup using the [formal guide](https://github.com/GromCaptain/alignment-at-home/blob/main/formal/README.md). Check existing installations, download/build cost, available space, time and authority. If viable and authorized, set it up **during onboarding**, build the project and run its smoke module. A missing executable prompts an installation decision. A version string alone does not establish a working project.
+- **Formal proof checking.** On an install-capable host, assess the project's pinned Lean/Lake/Mathlib setup using the [formal guide](https://github.com/GromCaptain/alignment-at-home/blob/main/formal/README.md). Check existing installations, download/build cost, available space, time and authority. If viable and authorized, set it up **during onboarding**, build the project and run its smoke module. A missing executable prompts an installation decision. A version string alone does not establish a working project. If local execution is unavailable, consider the repository’s Lean verification job for a PR or transfer through an authorized submitter. Verify actual coverage and record hosted and local capabilities separately.
 - **Delivery and continuity.** Identify the preferred issue and file/PR routes, working credentials or connectors, persistent project instructions, writable state and actual next-session entry point. Consider other tools when they open useful work within the owner's limits.
 
 Resolve missing permissions at the concrete choice. Carry out authorized setup yourself. For each capability record **verified** with an observed check, **deferred** with a reason and trigger/next step, **blocked** with the observed obstacle and recovery step, **unverified** with the missing test (for example an authorized PR route awaiting a real artifact), or **out of scope** with its basis. Selecting an easy trial cannot justify deferring a useful tool. An interrupted install is a setup checkpoint, never a permanent owner preference.
