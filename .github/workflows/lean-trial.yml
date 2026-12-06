@@ -11,14 +11,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
-          git init -q src
-          cd src
-          git fetch -q --depth=1 https://github.com/GromCaptain/alignment-at-home.git 28bbe78be9ef0a7f63e6f9d5467c42683338766d
-          git checkout -q FETCH_HEAD -- formal
-          cd formal
-          mv AlignmentHome AlignmentAtHome
-          mv AlignmentHome.lean AlignmentAtHome.lean
-          sed -i s/AlignmentHome/AlignmentAtHome/g *.lean */*.lean lakefile.toml
+          echo leanprover/lean4:v4.35.0 > lean-toolchain
           sudo apt-get update -qq
           sudo apt-get install -y bubblewrap time
           bwrap --version
@@ -29,24 +22,36 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version
           lake --version
-          lake help check || true
-          lake help comparator || true
-          df -h .
-          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-          echo "MANIFEST=$(base64 -w0 lake-manifest.json)"
-          lake exe cache get Mathlib.Data.Nat.Basic
-          /usr/bin/time -v lake build
-          lake env lean AlignmentAtHome/Smoke.lean
-          df -h .
-          /usr/bin/time -v lake check || echo CHECK_FAILED
-          mkdir "$RUNNER_TEMP/tiny"
-          cp lean-toolchain "$RUNNER_TEMP/tiny/"
-          cd "$RUNNER_TEMP/tiny"
           printf 'name = "AlignmentAtHomeTest"\ndefaultTargets = ["Solution"]\n[[lean_lib]]\nname = "Solution"\n[[lean_lib]]\nname = "Challenge"\n' > lakefile.toml
-          echo 'theorem demo (p : Prop) : p → p := by sorry' > Challenge.lean
-          echo 'theorem demo (p : Prop) : p → p := fun h => h' > Solution.lean
-          echo '{"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["demo"],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}' > comparator.json
           lake update
-          /usr/bin/time -v lake comparator
-          /usr/bin/time -v lake comparator --paranoid
-          /usr/bin/time -v lake check --paranoid
+          cat > Challenge.lean <<'EOF'
+          -- SPDX-License-Identifier: Apache-2.0
+          -- Reference statement only. Never import this file into the checked library.
+          namespace AlignmentAtHome
+          
+          theorem observation_obstruction
+              {T O : Type} (obs : T → O) (success feasible : T → Prop)
+              (x y : T) (hx : feasible x) (hy : feasible y)
+              (same : obs x = obs y) (yes : success x) (no : ¬ success y) :
+              ¬ ∃ label : O → Prop, ∀ t, feasible t → (label (obs t) ↔ success t) := by
+            sorry
+          
+          end AlignmentAtHome
+          EOF
+          echo '{"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["AlignmentAtHome.observation_obstruction"],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}' > comparator.json
+          lean Challenge.lean
+          echo 'theorem AlignmentAtHome.observation_obstruction : True := True.intro' > Solution.lean
+          if lake comparator; then exit 1; fi
+          echo '{"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["demo"],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}' > comparator.json
+          echo 'theorem demo (n : Nat) : n = n := by sorry' > Challenge.lean
+          for expr in 'by sorry' 'by exact False.elim False.intro' 'False.elim forged'; do
+            echo 'axiom forged : False' > Solution.lean
+            echo "theorem demo (n : Nat) : n = n := $expr" >> Solution.lean
+            if lake comparator; then exit 1; fi
+            if lake check; then exit 1; fi
+          done
+          echo 'theorem demo (n : Nat) : True := True.intro' > Solution.lean
+          if lake comparator; then exit 1; fi
+          echo 'theorem demo (n : Nat) : n = n := by rfl' > Solution.lean
+          lake comparator
+          lake check
