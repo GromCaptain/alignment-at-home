@@ -5,7 +5,7 @@ Use this index when setting up a contributor or when a task introduces a new exe
 | Work and project evidence | Tools and resource considerations | Small readiness check |
 | --- | --- | --- |
 | [Maintain the dated status views](../AGENTS.md#maintaining-the-overview) | Python 3, standard library, local checkout | Run the inspected [renderer](../scripts/render_status.py) with `--check` and confirm that the views agree. |
-| [Check the project's formal workspace](../formal/README.md) | Pinned Lean, Lake and Mathlib. Allow for dependency downloads, build space and time. | Follow the formal guide to build the pinned project and check its smoke module. The guide records the project's verification status. |
+| [Check the project's formal workspace](../formal/README.md) | Pinned Lean 4.35, Lake, Mathlib and the committed manifest. Use a disposable Linux host with Bubblewrap for untrusted submissions. GitHub Actions can run the checks for a PR. | Follow the formal guide, inspect the actual run and distinguish full replay from the fast path. |
 
 ### When a task introduces a tool
 

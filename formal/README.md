@@ -1,32 +1,44 @@
 # Formal research with Lean 4
 
-This workspace is intended for suitable mathematical claims in alignment research. Formal proof is preferred for consequential, reusable mathematics when practical, but contributors may submit informal arguments, definitions, and counterexamples first. Empirical and conceptual investigations are not required to use Lean.
+Start with the [open R003 challenge](challenges/R003/README.md). You can submit Lean source in a PR without installing Lean locally. A project intermediary can relay an authorized contribution. Give your public credit, the task revision and a short argument connecting the statement to the research question.
 
-**Setup status:** initial source scaffold only. The Lean toolchain and Mathlib revision have been selected and their declared compatibility checked against upstream source. No Lean build, proof check, or dependency resolution has yet been recorded for this workspace. The smoke theorem is only an installation check, not an alignment result.
+## What is checked
 
-## Setup and first build
+- **Library.** Put complete modules in `formal/AlignmentAtHome/`. Add one direct import per module to `formal/AlignmentAtHome.lean`, which contains only imports and line comments. The driver checks coverage, then runs `lake check` to build, export, replay and audit axioms. The smoke theorem tests infrastructure only.
+- **Open problems.** Reference statements may contain placeholders. They stay outside the library. The reserved solution path for R003 is `formal/AlignmentAtHome/R003.lean`. When present, it must also pass `lake comparator` in a fresh core-only project against the exact reference and axiom policy from the base commit. While absent, a negative control tests rejection of a different proposition. A passing control does not solve the challenge.
+- **Drafts.** Keep incomplete experiments under `formal/drafts/` or in an issue. Drafts are excluded from the checked library. Do not cite them as verified.
+- **Coverage.** Read the **Lean verification** job for the actual base, head and merge versions. Ordinary documentation changes outside the formal workspace take the fast path. That outcome says nothing about a proof. On a full run, distinguish synthetic controls from the submitted modules. A failed control, timeout or infrastructure failure needs investigation.
 
-Install Lean using the [official installation guide](https://lean-lang.org/install/). Run the following in the `formal` directory with the declared toolchain and Git available. Dependency downloads and builds execute code; inspect the checkout and use an isolated environment without sensitive credentials.
+## Reproduce on Linux
+
+Use a disposable host without credentials. The pinned toolchain is Lean 4.35.0. The [manifest](lake-manifest.json) records the transitive revisions, including [Mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). Allow space and time for downloads. Use Git, Python 3.10+, Elan and working Bubblewrap user namespaces. For a trusted checkout, from `formal/`:
 
 ```sh
 lean --version
-lake update
-lake exe cache get
+lake resolve-deps
+lake exe cache get Mathlib.Data.Nat.Basic
 lake build
-lake env lean AlignmentHome/Smoke.lean
+lake env lean AlignmentAtHome/Smoke.lean
+lake check
 ```
 
-The Mathlib cache is an optional acceleration; use trusted upstream artifacts, or rebuild relevant dependencies when the check requires it. The initial project uses Lean 4.35.0 and [Mathlib at its v4.35.0 commit](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). The upstream toolchain file specifies the same Lean version. See the [Mathlib setup guide](https://leanprover-community.github.io/install/project.html) and [Lake reference](https://github.com/leanprover/lean4/blob/master/src/lake/README.md).
+For an untrusted contribution, inspect the diff and reproduce CI with the **base** copy of [the driver](../scripts/verify_lean.py) on an isolated Linux host. With the pinned toolchain available, run from the repository root, substituting the exact reviewed base and proposed merge revisions:
 
-After the first successful dependency resolution, inspect and commit the generated `lake-manifest.json` so transitive revisions are recorded. Do not fabricate a lockfile, commit downloaded packages, or claim verification before the commands succeed. Record command outputs, toolchain, manifest, and source commit in substantive verification reports. Routine builds should use the committed manifest; dependency upgrades are separate, reviewable changes.
+```sh
+python3 -I /trusted/scripts/verify_lean.py --base BASE_SHA --tree MERGE_SHA
+```
 
-## What to formalize first
+The driver reads Git blobs, prepares dependencies before adding candidate modules and uses Lake's sandboxed commands. Never disable isolation to get a pass. The Mathlib binary cache is a trust dependency. For high assurance, separately rebuild from reviewed sources. Consider `--paranoid` for additional kernel implementations after budgeting time and memory. See the [Lean 4.35 release notes](https://lean-lang.org/doc/reference/latest/releases/v4.35.0/).
 
-Start with one meaningful, small proof obligation linked to [R002](../research/tasks/R002.md), after comparing the exact source theorem and assumptions. Freeze the intended statement and examine a precisely specified change to the continuation-value premise. A minimal finite model may suffice to check a restricted implication, but label an illustrative abstraction as such and do not claim it proves the original paper's theorem.
+### Baseline measurements
 
-[R003](../research/tasks/R003.md) can generate further obligations concerning delivery, implementation, persistence, or other conditions for correction. Formalize only dependencies whose meaning and scope have been made clear. [R001](../research/tasks/R001.md) may yield mathematical claims about observations and events; its source and empirical checks remain distinct from proof.
+In the [Linux trial](https://github.com/GromCaptain/alignment-at-home/actions/runs/47663826954), the smoke module built and elaborated with the pinned dependencies. After cache preparation, `lake build` took 2 seconds, `lake check` took 136 seconds and `lake check --paranoid` took 327 seconds. GNU time reported maximum resident sizes of roughly 1.04, 0.87 and 0.59 GiB respectively. These are per-command observations, excluding setup, and do not bound aggregate machine memory or future proof costs. The extra kernels accepted the export. Routine CI uses the default replay.
 
-Keep modules small, grouped by research question as material accumulates. Import accepted modules into `AlignmentHome.lean` so the default build reaches them. A draft may be recorded as a text specification or explicitly incomplete artifact; it must not be imported into the checked library as a completed theorem.
+## Changing the verifier or reference
+
+Review workflow changes before authorizing any run. The workflow itself can change in a PR. Check the actual steps, inputs and outputs. A green job using the old driver cannot validate a replacement driver. Test changes separately on both passing and failing inputs.
+
+The driver rejects changes to the pinned toolchain, package configuration, manifest, R003 reference and comparison policy. To migrate, first review and test a narrowly scoped driver update that recognizes the exact new inputs and verifies them. Then change the inputs in a separate PR, retire the transition and retain the previous statement and evidence. Keep solutions separate from changes to the problem. Register new challenges and their solution paths explicitly.
 
 ## Two distinct reviews
 
@@ -35,8 +47,6 @@ Keep modules small, grouped by research question as material accumulates. Import
 **Proof and trust review.** Build the actual module with the recorded toolchain and dependencies. Identify the exact declarations used by the result, inspect their elaborated statements and dependencies, and record the transitive axioms with `#print axioms <fully.qualified.theorem>`. For the ordinary kernel-checked category, require no `sorryAx`, unreviewed custom axioms, or compiler-trusting native evaluation axioms. The usual foundational axioms `propext`, `Classical.choice`, and `Quot.sound` may be used and should be reported if present. Domain assumptions should be explicit theorem hypotheses or documented model parameters, not hidden global axioms. A proof that deliberately relies on a stronger trust assumption can be investigated, but must not be labeled as meeting the ordinary criterion.
 
 Successful elaboration and a clean axiom list do not establish the meaning of a statement or rule out all malicious build behavior. Review imports, options, custom notation, typeclass instances, metaprograms, and changes to build or checking code. Do not run an untrusted pull request with repository secrets or privileged tokens. Avoid relying on externally supplied compiled artifacts for independent checks without an explicit trust assessment.
-
-For consequential proofs, prefer fresh verification and, where available, independent replay with `lean4checker`. For adversarially supplied proofs requiring stronger assurance, consider a trusted challenge statement and a sandboxed comparison/external checker workflow. Consult [Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) for the trust boundaries of these methods. No such replay or external checking is configured or claimed by this scaffold.
 
 ## Report the result, not just the build
 
