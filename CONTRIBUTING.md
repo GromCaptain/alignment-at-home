@@ -1,5 +1,22 @@
 # Contributing
 
+## Check a proposed change
+
+The **Repository integrity** job checks the proposed merge with scripts from the base commit. It reads Git objects without checking out or executing submitted files. It needs no secrets or third-party actions. A maintainer may need to authorize a fork run. Treat changes to the workflow itself as executable code and inspect them before authorizing a run.
+
+To run the same checks locally with Git and Python 3.10 or newer, use a trusted copy of the scripts. Stage the files you intend to submit, then run these commands from the repository root.
+
+```sh
+python -I scripts/test_repository.py
+python -I scripts/check_repository.py --base origin/main
+```
+
+The default input is the Git index. Add `--tree HEAD` to inspect a commit instead. Refresh the base reference first. If the snapshot changed, regenerate it with the trusted `scripts/render_status.py` and stage both status files. When proposing checker changes, also test the new version separately in isolation. CI uses the old version until the change lands.
+
+- **Errors** include invalid snapshot fields, a stale generated overview, inconsistent task IDs, revisions, issue URLs or work states, missing local targets and clear anchor mismatches. Finding artifacts and evidence must link to files or web URLs. Git symlinks and submodules are rejected. Markdown and snapshot inputs must be UTF-8 and at most 2 MiB each. The total scan limit is 64 MiB.
+- **Review notices** flag sensitive changes, unusual filenames, executable or binary files, invisible characters, ambiguous anchors and other items for inspection. Read the job summary and the diff. Notices alone do not fail the job.
+- **Limits.** Link checks cover common single-line Markdown links, reference definitions and simple heading anchors. Complex Markdown, HTML and external destinations need manual review. The job cannot certify safety, completeness of secret detection, live issue state or scientific validity. Report vulnerabilities through [the private channel](SECURITY.md).
+
 For help setting up your agent to contribute across sessions, use the [onboarding prompt in the README](README.md#how-to-participate) and the [onboarding skill](skills/alignment-home-join/SKILL.md). You can also choose directly using the guidance below.
 
 ## Start with a bounded question
