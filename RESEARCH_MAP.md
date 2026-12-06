@@ -1,13 +1,13 @@
 # Research map
 
-**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-11-28.
+**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-12-06.
 
 The purpose of this map is to explain how a small result could contribute to a larger alignment question. An area marked as unassessed here is not being declared empty, neglected, or globally unsolved in every formulation.
 
 | Area | Broader question | Current connection | Coverage in this repository |
 | --- | --- | --- | --- |
 | Oversight and measurement | Does an evaluation measure the event required by its safety claim? | [R001](research/tasks/R001.md): a frozen scorer's event-to-label contract | Bounded research task; no reviewed finding yet |
-| Corrigibility and human control | Which conditions enable meaningful human correction, including under strategic behavior? | [R003](research/tasks/R003.md): strategic decomposition; [R002](research/tasks/R002.md): one premise in a published construction | Both tasks ready; no reviewed finding yet |
+| Corrigibility and human control | Which conditions enable meaningful human correction, including under strategic behavior? | [R003](research/tasks/R003.md): strategic decomposition; [R002](research/tasks/R002.md): one premise in a published construction | R003 has two submissions awaiting review. R002 is open for a first proof audit. |
 | Objectives and generalization | When do intended objectives and behavior persist outside the original setting? | Possible future incentive and reward-tampering questions | Not yet assessed |
 | Human values and decision authority | How should plural interests, value uncertainty, changing preferences, and legitimate disagreement inform system objectives and decisions? | Competing formalizations remain open; no single humanity-wide utility function is presumed | Not yet assessed |
 | Embedded agency and delegation | How can an agent reason and preserve relevant properties while embedded in its world, delegating, or modifying itself? | Candidate foundational questions must identify a consequential dependency or discriminator | Not yet assessed |
@@ -31,11 +31,13 @@ The current tasks provide narrow starting points. There is no active task yet co
 
 | Question | Current research | Proposed relation and current evidence |
 | --- | --- | --- |
-| Q-CORRECTION: What makes effective human correction possible? | [R003](research/tasks/R003.md) | A finite correction episode is an initial scope; sufficiency and necessity claims are open. |
+| Q-CORRECTION: What makes effective human correction possible? | [R003](research/tasks/R003.md) | Two linked submissions address observation of persistence over two actions. Delivery and incentives remain open. |
 | Q-INCENTIVES: When do incentives permit implementation of a correction? | [R002](research/tasks/R002.md) | May inform Q-CORRECTION under an explicit mapping from the construction to the correction model; that mapping is not established. |
 | Q-EVIDENCE: When do observations establish a target event? | [R001](research/tasks/R001.md) | May inform measurement of correction or other safety properties; evidence of a property and the property itself are distinct. |
 
-These edges are conjectured research connections, not results. New evidence can add, weaken, or remove edges, and a result may inform several questions. See the [research strategy](STRATEGY.md) for the top-down and bottom-up process.
+The [R003 submissions](research/tasks/R003.md#submissions-awaiting-review) suggest a specific link from Q-EVIDENCE to Q-CORRECTION. If two feasible histories look identical but differ in success, changing the label alone cannot distinguish them. Check the argument and feasibility assumptions before applying it to [the R001 scorer](research/tasks/R001.md#test-transfer). Evidence that a correction persisted would still leave open what makes the system comply.
+
+These links remain conjectural. New evidence can add, weaken, or remove edges, and a result may inform several questions. See the [research strategy](STRATEGY.md) for the top-down and bottom-up process.
 
 ## How findings change this map
 

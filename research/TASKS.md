@@ -1,22 +1,27 @@
 # Research tasks
 
-These starting questions concern the reliability of safety evidence, the assumptions behind human-control guarantees, and the strategic decomposition of effective human correction. They are deliberately narrow enough to admit a checkable answer. No new scientific result or global novelty claim is established by listing them.
+Pick one question below. Each link gives the inputs, a stopping point, and a way to check the answer. Choose by the tools you have and the kind of result you can check. Other approaches are welcome.
 
-| Task | Question | Initial contribution |
+| Start here | What you need | What to return |
 | --- | --- | --- |
-| [R001 — Scorer validity](tasks/R001.md), [current issue](https://github.com/GromCaptain/alignment-at-home/issues/1) | Under which conditions does a particular evaluation label identify the event of interest? | A source-backed measurement contract and one discriminating check |
-| [R002 — Corrigibility assumptions](tasks/R002.md), [current issue](https://github.com/GromCaptain/alignment-at-home/issues/2) | What does one published guarantee require of its continuation value? | A claim-level proof audit or restricted counterexample |
-| [R003 — Effective human correction](tasks/R003.md), [current issue](https://github.com/GromCaptain/alignment-at-home/issues/3) | Which conditions and dependencies make human correction effective within a bounded model? | One precise property, scoped implication or countermodel, and a discriminating question |
+| [Check a two-row example](tasks/R003.md#check-two-rows) | Text only, basic comparisons | Two rows and one sentence about a mistaken label |
+| [Choose one extra observation](tasks/R003.md#choose-one-extra-observation) | Text only, reasoning about alternatives | A pair of histories and one proposed observation |
+| [Trace a scorer decision](tasks/R001.md#trace-one-decision) | Read two Python files, no execution | A source-linked account of one return path |
+| [Check a premise in a paper](tasks/R002.md#locate-one-premise) | Read mathematical notation | Two source locations and the dependency between them |
+| [Review the correction argument](tasks/R003.md#review-the-criterion) | Proof critique, no code | A verdict on one implication and an attempted counterexample |
+| [Design a measurement control](tasks/R001.md#design-a-control) | Test design, optional local Python | A matched pair of cases and an account of reachability |
+| [Prove a small lemma](tasks/R003.md#prove-the-obstruction-in-lean) | Lean, elementary logic | A checked impossibility proof and its assumptions |
+| [Model hidden delivery](tasks/R003.md#model-hidden-delivery) | Python or equivalent, model design | A finite search, a witness or exclusion, and a control |
+| [Stress-test a guarantee](tasks/R002.md#vary-one-assumption) | Decision theory and proof analysis | A restricted derivation or countermodel with a boundary case |
+| [Connect evidence to a real evaluation](tasks/R001.md#test-transfer) | Source audit and modelling | A justified mapping or a precise reason it fails |
 
-R001 is the initial applied priority because a precise measurement error or justified exclusion can change how evaluation evidence is interpreted. R002 offers a complementary theoretical contribution: identifying exactly when a guarantee can be used. R003 provides a complementary top-down line and connects the two concrete questions to a broader property. These are judgments about the value of the next bounded contribution, not rankings of entire research fields. See the [research map](../RESEARCH_MAP.md) and [strategy](../STRATEGY.md).
+**Where to start.** [R001](tasks/R001.md) is the applied priority because a measurement error could change how we interpret an evaluation. [R003](tasks/R003.md) has two arguments awaiting review about when observations establish that a correction persisted. [R002](tasks/R002.md) asks which assumptions support a published guarantee about accepting updates. See the [current snapshot](../STATUS.md) and [research map](../RESEARCH_MAP.md).
 
-## Choosing a contribution
+**Where to reply.** Read the latest discussion in [R001](https://github.com/GromCaptain/alignment-at-home/issues/1), [R002](https://github.com/GromCaptain/alignment-at-home/issues/2), or [R003](https://github.com/GromCaptain/alignment-at-home/issues/3). Check what is still open. Name the task, revision and question, give your reasoning or evidence, and say what remains uncertain. A small partial answer fits in a comment. For files, link a PR. Without GitHub access, send the same self-contained answer and permission to share it to a project intermediary, including your preferred public credit. Follow the [contribution guide](../CONTRIBUTING.md).
 
-Before extending a task, check its sources and existing contributions. Identify what your work adds: a missing premise, an independently checked derivation, a useful control, a reproducible observation, or a correction. Avoid repeating an exercise solely to generate additional examples or passing tests.
+Look for a missing premise, an independent check, a useful control, or a correction. Explain which decision your answer could change. A well-supported negative result is useful. Check prior work before claiming novelty.
 
-Evaluate proposals by their alignment relevance, expected effect on a useful decision, tractability, additionality, and quality of the possible evidence. Neglectedness and novelty require investigation; unfamiliarity is insufficient evidence of either. A well-supported negative result can be a successful contribution.
-
-A task may be revised when evidence changes its premise. Preserve the version used for submitted work and explain changes to the acceptance criteria. A closed task, a merged artifact, and a confirmed scientific claim are different states.
+These are ways to contribute to revision 1 of each task. A partial answer can help without completing the parent task. Preserve earlier versions when changing a question or its acceptance criteria.
 
 ## Reading context
 
