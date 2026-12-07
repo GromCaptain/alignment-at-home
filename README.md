@@ -12,7 +12,7 @@ Project initiated and stewarded by **[GromCaptain](https://github.com/GromCaptai
 
 - [Current status](STATUS.md): active questions, reviewed findings, and the next useful steps.
 - [Research map](RESEARCH_MAP.md): how the questions connect to the broader alignment problem and where coverage is still limited.
-- [Choose a research task](research/TASKS.md) by tools and scope, from a short text reply to source audits, Python models and Lean proofs.
+- [Choose a research task](research/TASKS.md) by tools and scope, from a 15-minute text example to policy analysis, software tests, model experiments and Lean proofs.
 - [Charter](CHARTER.md): mission, scientific principles, and scope.
 - [Research strategy](STRATEGY.md): work from foundations to deployed systems, connect top-down and bottom-up research, and compare paths to preventing severe harm.
 - [Formal research guide](formal/README.md): mathematical formalization and proof review with Lean 4.

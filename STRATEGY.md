@@ -59,13 +59,15 @@ Integration must not amplify certainty merely by summarizing a result. Similar c
 
 Use the [research map](RESEARCH_MAP.md) as a navigable graph of questions and dependencies, not a fixed tree or an exhaustive classification of alignment. The [task index](research/TASKS.md) links actionable questions. A task should identify its parent question(s), and an assessed result should state what it changes at that level. A dependency may be established, conjectured, disputed, or refuted; the label should follow the evidence.
 
-At present:
+Three initial examples illustrate the connection.
 
 - [R003](research/tasks/R003.md) is a top-down investigation of the conditions for effective human correction.
 - [R002](research/tasks/R002.md) is a bottom-up audit of a specific continuation-value assumption in a corrigibility construction.
 - [R001](research/tasks/R001.md) is a bottom-up audit of the reliability of an evaluation label.
 
 R002 may inform a behavioral obligation raised by R003; R001 may inform the separate evidential obligation. These are proposed connections, not proved implications or a claim that three tasks suffice for alignment. Keep working at both levels: local findings may revise the strategic map, and strategic gaps should generate concrete tasks.
+
+The [expanded map](RESEARCH_MAP.md#decisions-that-connect-the-questions) also connects disputed authority to delegation and recovery, learning to causal tests, and oversight evidence to development decisions.
 
 ## Research on GitHub and in forum discussions
 

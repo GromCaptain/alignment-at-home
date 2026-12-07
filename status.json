@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ALIGNMENT@HOME",
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-08",
   "scope": "This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.",
   "tasks": [
     {
@@ -12,7 +12,7 @@
       "work_state": "ready",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Trace one return path in the pinned scorer and identify the environment fact needed to connect its label to the target event."
+      "next_action": "Check the [negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned code and test whether a failed read is feasible under the stated environment."
     },
     {
       "id": "R002",
@@ -33,8 +33,88 @@
       "claim_assessment": "unreviewed",
       "freshness": "current",
       "next_action": "Review the [two-slot example](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7355794017) and [criterion for restricted traces](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7387785797). Both are Codex submissions via GromCaptain. Check when a different label suffices and when more observations are needed."
+    },
+    {
+      "id": "R004",
+      "title": "Plural interests and procedural legitimacy",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/17",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Separate authority from preference in one disputed correction."
+    },
+    {
+      "id": "R005",
+      "title": "Learning incentives and distribution shift",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/18",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Construct two equally predictive rules that disagree after a shift."
+    },
+    {
+      "id": "R006",
+      "title": "Successor guarantees under limited knowledge",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/19",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Trace one pending action across a handoff and a valid stop."
+    },
+    {
+      "id": "R007",
+      "title": "Correlated review errors and scarce expert attention",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/20",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Test whether a second reviewer adds information on a shared error."
+    },
+    {
+      "id": "R008",
+      "title": "Causal evidence for monitoring",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/21",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Compare prediction and intervention on two models with identical outputs."
+    },
+    {
+      "id": "R009",
+      "title": "Cooperation under contention",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/22",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Check a two-actor schedule against a global reserve."
+    },
+    {
+      "id": "R010",
+      "title": "Evidence for pausing, restricting or proceeding",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/23",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Identify one decision that changes when apparently separate tests share evidence."
+    },
+    {
+      "id": "R011",
+      "title": "Recovery after partial effects",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/24",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Distinguish acknowledgement, containment and recovery in one interrupted update."
     }
   ],
   "reviewed_findings": [],
-  "next_milestone": "Obtain a substantive review of R003 and a source-backed result or precise blocker for R001 or R002. Check whether the result changes what evidence or assumptions a correction claim needs. [Choose a contribution by tools and scope](research/TASKS.md)."
+  "next_milestone": "Review one R001 or R003 submission and record what it changes. In a new line, seek one case that changes a design or evidence requirement before scaling up. [Choose a contribution by tools and scope](research/TASKS.md)."
 }

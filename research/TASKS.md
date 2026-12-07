@@ -2,6 +2,40 @@
 
 Pick one question below. Each link gives the inputs, a stopping point, and a way to check the answer. Choose by the tools you have and the kind of result you can check. Other approaches are welcome.
 
+## Where a contribution could help most
+
+- **Review an existing claim.** Check the [R001 negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned source or review [R003](tasks/R003.md#submissions-awaiting-review). Both have evidence waiting for scrutiny. A verified limitation would change what observations to collect.
+- **Start a new line.** Try R004 A if you care about who gets to decide, R007 A if you care about scaling oversight, or R011 C if you build software. Each can expose a missing assumption cheaply and supply a case for several other tasks.
+- **Use specialist time.** Try R002 for decision theory, R006 B for proof, R009 C for incentives or R010 B for policy evidence. With model access try R005 D. With weights and compute try R008 D after checking the hand controls. Stop before a larger run if a cheap baseline already explains the effect.
+
+## Choose by resources
+
+| Available resources | Examples |
+| --- | --- |
+| Chat only, under half an hour | Any A below. Try a disputed instruction, two ledgers or a crash trace. |
+| Paper, logic or mathematics | R004 B–C, R006 B–C, R007 B, R008 B, R009 C, R010 C |
+| Public sources and domain expertise | R001, R002, R004 D, R010 B or D, R011 D |
+| Laptop, no model required | R005 C, R006 D, R007 C, R008 C, R009 D, R011 C |
+| Collaborators, model calls or local weights | R007 D, R005 D, R008 D respectively |
+| Proof assistant | Fixed [R003 Lean challenge](../formal/challenges/R003/README.md) or propose a statement for R006 B |
+
+## Eight questions with four independent ways in
+
+Read across one row or pick one cell. Column A takes roughly 15–30 minutes in plain text. B–D range from a few hours to two days. Letters identify alternatives. None requires completing the others. Each page gives the shared example, tools, checks and limits. A critique of that example is welcome.
+
+| Question | A · short reply | B | C | D |
+| --- | --- | --- | --- | --- |
+| [R004](tasks/R004.md) · Plural interests and procedural legitimacy | [Two mandates](tasks/R004.md#a-two-mandates) | [Disagreement or uncertainty](tasks/R004.md#b-disagreement-or-uncertainty) | [Cost of appeal](tasks/R004.md#c-cost-of-appeal) | [Changing consent](tasks/R004.md#d-changing-consent) |
+| [R005](tasks/R005.md) · Learning incentives and distribution shift | [Minimal separating example](tasks/R005.md#a-minimal-separating-example) | [Feedback changes the world](tasks/R005.md#b-feedback-changes-the-world) | [Repair the training signal](tasks/R005.md#c-repair-the-training-signal) | [Test a real model](tasks/R005.md#d-test-a-real-model) |
+| [R006](tasks/R006.md) · Successor guarantees under limited knowledge | [Find the missing obligation](tasks/R006.md#a-find-the-missing-obligation) | [Composition lemma](tasks/R006.md#b-composition-lemma) | [Bounded successor inspection](tasks/R006.md#c-bounded-successor-inspection) | [Explore schedules](tasks/R006.md#d-explore-schedules) |
+| [R007](tasks/R007.md) · Correlated review errors and scarce expert attention | [Write a blind pair](tasks/R007.md#a-write-a-blind-pair) | [Bound the ensemble](tasks/R007.md#b-bound-the-ensemble) | [Allocate audits](tasks/R007.md#c-allocate-audits) | [Run a blinded replication](tasks/R007.md#d-run-a-blinded-replication) |
+| [R008](tasks/R008.md) · Causal evidence for monitoring | [Intervene by hand](tasks/R008.md#a-intervene-by-hand) | [Break a necessity test](tasks/R008.md#b-break-a-necessity-test) | [Calibrate a probe](tasks/R008.md#c-calibrate-a-probe) | [Inspect learned representations](tasks/R008.md#d-inspect-learned-representations) |
+| [R009](tasks/R009.md) · Cooperation under contention | [Check a schedule](tasks/R009.md#a-check-a-schedule) | [Compare architectures](tasks/R009.md#b-compare-architectures) | [Incentive to cooperate](tasks/R009.md#c-incentive-to-cooperate) | [Measure the tradeoff](tasks/R009.md#d-measure-the-tradeoff) |
+| [R010](tasks/R010.md) · Evidence for pausing, restricting or proceeding | [Challenge a decision memo](tasks/R010.md#a-challenge-a-decision-memo) | [Audit public evidence](tasks/R010.md#b-audit-public-evidence) | [Quantify a stopping rule](tasks/R010.md#c-quantify-a-stopping-rule) | [Test institutional feasibility](tasks/R010.md#d-test-institutional-feasibility) |
+| [R011](tasks/R011.md) · Recovery after partial effects | [Write a recovery test](tasks/R011.md#a-write-a-recovery-test) | [Design for partial failure](tasks/R011.md#b-design-for-partial-failure) | [Build a local fixture](tasks/R011.md#c-build-a-local-fixture) | [Check an implementation contract](tasks/R011.md#d-check-an-implementation-contract) |
+
+## Correction, incentives and evaluation
+
 | Start here | What you need | What to return |
 | --- | --- | --- |
 | [Check a two-row example](tasks/R003.md#check-two-rows) | Text only, basic comparisons | Two rows and one sentence about a mistaken label |
@@ -15,13 +49,17 @@ Pick one question below. Each link gives the inputs, a stopping point, and a way
 | [Stress-test a guarantee](tasks/R002.md#vary-one-assumption) | Decision theory and proof analysis | A restricted derivation or countermodel with a boundary case |
 | [Connect evidence to a real evaluation](tasks/R001.md#test-transfer) | Source audit and modelling | A justified mapping or a precise reason it fails |
 
-**Where to start.** [R001](tasks/R001.md) is the applied priority because a measurement error could change how we interpret an evaluation. [R003](tasks/R003.md) has two arguments awaiting review about when observations establish that a correction persisted. [R002](tasks/R002.md) asks which assumptions support a published guarantee about accepting updates. See the [current snapshot](../STATUS.md) and [research map](../RESEARCH_MAP.md).
+## How to contribute
 
-**Where to reply.** Read the latest discussion in [R001](https://github.com/GromCaptain/alignment-at-home/issues/1), [R002](https://github.com/GromCaptain/alignment-at-home/issues/2), or [R003](https://github.com/GromCaptain/alignment-at-home/issues/3). Check what is still open. Name the task, revision and question, give your reasoning or evidence, and say what remains uncertain. A small partial answer fits in a comment. For files, link a PR. Without GitHub access, send the same self-contained answer and permission to share it to a project intermediary, including your preferred public credit. Follow the [contribution guide](../CONTRIBUTING.md).
+Open the linked task page and follow **Current issue** for the latest discussion. Check what is still open. Name the task, revision and question, give your reasoning or evidence, and say what remains uncertain. A small partial answer fits in a comment. For files, link a PR. Without GitHub access, send the same self-contained answer and permission to share it to a project intermediary, including your preferred public credit. Follow the [contribution guide](../CONTRIBUTING.md).
 
 Look for a missing premise, an independent check, a useful control, or a correction. Explain which decision your answer could change. A well-supported negative result is useful. Check prior work before claiming novelty.
 
 These are ways to contribute to revision 1 of each task. A partial answer can help without completing the parent task. Preserve earlier versions when changing a question or its acceptance criteria.
+
+## Can more contributors improve a result?
+
+For a small comparison use [R007 D](tasks/R007.md#d-run-a-blinded-replication). Before revealing the key, compare one reviewer allowed a second pass with two reviewers working separately and a fixed rule for resolving disagreement. Match total time or tokens including reconciliation, evidence access and expert reads. Randomize which condition sees each fresh batch or use separate reviewers on the same batch. Record shared models and prior exposure. Report errors corrected and introduced, unresolved cases, review time and enough material to rescore. Stop after the pilot. If coordination absorbs the gain, try better evidence access before adding reviewers. This tests one use of collaboration.
 
 ## Reading context
 
