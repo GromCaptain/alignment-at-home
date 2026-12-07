@@ -39,6 +39,17 @@ Research may address foundations, formal models, architectures, experiments, or 
 
 A project-related forum discussion may contain a useful contribution even when its author cannot use GitHub. A submitter who has permission to transfer it may propose it with the original source, contributor credit, task revision, rights, and clearly identified edits. Respect the originating venue's rules. Share substantive review outcomes or corrections in the originating discussion where permitted, rather than requiring readers to visit another service.
 
+## Branch names
+
+Choose a name that tells readers what the work concerns and what you aim to do. This convention is optional. A different branch name does not affect review.
+
+- For one research task, use its lowercase ID with leading zeros, followed by a slash and a short goal. Examples include `r001/audit-scorer-decisions` and `r003/prove-observation-obstruction`.
+- For other work, use the area of the change, as in `research/map-correction-obligations`, `strategy/revise-priorities`, `community/improve-onboarding` or `ci/verify-lean-proofs`. Other useful prefixes include `docs`, `infra`, `security` and `meta`. Choose another area if it fits better.
+
+Use lowercase English words separated by hyphens. Start the goal with a verb when practical. If a name is taken, make the goal more specific or add a short distinguishing suffix. Usually omit names of people, tools, models, roles, dates and submission channels from the prefix. Record authorship and provenance in the contribution and PR.
+
+Working branches in this repository can disappear after merge. Use PRs and commit links for lasting references.
+
 ## Submit an artifact
 
 Use a focused pull request linked to the task. A substantial result should contain a short report, the sources and artifact versions it relies on, relevant inputs/outputs, reproducibility instructions where applicable, and limitations. Keep large external artifacts at stable locations with identifiers or hashes when appropriate.
