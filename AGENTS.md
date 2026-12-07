@@ -33,6 +33,8 @@ For mathematical results, consult the [formal research guide](formal/README.md).
 
 ## Submission and review
 
+For new branches, follow the [recommended naming convention](CONTRIBUTING.md#branch-names) when possible. Other names are welcome.
+
 Use [CONTRIBUTING.md](CONTRIBUTING.md) and the [result](templates/RESULT.md) or [review](templates/REVIEW.md) template where useful. Preserve source credit, license terms, and the distinction between the original contribution, implementation, reproduction, and review.
 
 Record uncertainty honestly. A merge is archival acceptance; scientific assessment depends on the evidence. Multiple agents, accounts, or repeated summaries do not by themselves establish independent confirmation.
