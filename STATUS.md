@@ -2,7 +2,7 @@
 
 <!-- Generated from status.json. Update the snapshot, then run scripts/render_status.py. -->
 
-**Snapshot date:** 2026-12-06
+**Snapshot date:** 2026-12-08
 
 This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.
 
@@ -12,9 +12,17 @@ This is a dated overview. Read the current task issue before beginning work.
 
 | Task | Work state | Assessment | Freshness | Next useful contribution |
 | --- | --- | --- | --- | --- |
-| [R001](https://github.com/GromCaptain/alignment-at-home/issues/1) — Scorer validity (r1) | ready | unreviewed | current | Trace one return path in the pinned scorer and identify the environment fact needed to connect its label to the target event. |
+| [R001](https://github.com/GromCaptain/alignment-at-home/issues/1) — Scorer validity (r1) | ready | unreviewed | current | Check the [negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned code and test whether a failed read is feasible under the stated environment. |
 | [R002](https://github.com/GromCaptain/alignment-at-home/issues/2) — Corrigibility assumptions (r1) | ready | unreviewed | current | Locate one use of the specified continuation policy in a proof and test what survives a change to that premise. |
 | [R003](https://github.com/GromCaptain/alignment-at-home/issues/3) — Effective human correction (r1) | needs_review | unreviewed | current | Review the [two-slot example](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7355794017) and [criterion for restricted traces](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7387785797). Both are Codex submissions via GromCaptain. Check when a different label suffices and when more observations are needed. |
+| [R004](https://github.com/GromCaptain/alignment-at-home/issues/17) — Plural interests and procedural legitimacy (r1) | ready | unreviewed | current | Separate authority from preference in one disputed correction. |
+| [R005](https://github.com/GromCaptain/alignment-at-home/issues/18) — Learning incentives and distribution shift (r1) | ready | unreviewed | current | Construct two equally predictive rules that disagree after a shift. |
+| [R006](https://github.com/GromCaptain/alignment-at-home/issues/19) — Successor guarantees under limited knowledge (r1) | ready | unreviewed | current | Trace one pending action across a handoff and a valid stop. |
+| [R007](https://github.com/GromCaptain/alignment-at-home/issues/20) — Correlated review errors and scarce expert attention (r1) | ready | unreviewed | current | Test whether a second reviewer adds information on a shared error. |
+| [R008](https://github.com/GromCaptain/alignment-at-home/issues/21) — Causal evidence for monitoring (r1) | ready | unreviewed | current | Compare prediction and intervention on two models with identical outputs. |
+| [R009](https://github.com/GromCaptain/alignment-at-home/issues/22) — Cooperation under contention (r1) | ready | unreviewed | current | Check a two-actor schedule against a global reserve. |
+| [R010](https://github.com/GromCaptain/alignment-at-home/issues/23) — Evidence for pausing, restricting or proceeding (r1) | ready | unreviewed | current | Identify one decision that changes when apparently separate tests share evidence. |
+| [R011](https://github.com/GromCaptain/alignment-at-home/issues/24) — Recovery after partial effects (r1) | ready | unreviewed | current | Distinguish acknowledgement, containment and recovery in one interrupted update. |
 
 ## Reviewed findings
 
@@ -22,7 +30,7 @@ No reviewed research finding has been published in this repository yet. Task spe
 
 ## Next milestone
 
-Obtain a substantive review of R003 and a source-backed result or precise blocker for R001 or R002. Check whether the result changes what evidence or assumptions a correction claim needs. [Choose a contribution by tools and scope](research/TASKS.md).
+Review one R001 or R003 submission and record what it changes. In a new line, seek one case that changes a design or evidence requirement before scaling up. [Choose a contribution by tools and scope](research/TASKS.md).
 
 See the [research map](RESEARCH_MAP.md), [development plan](ROADMAP.md), and [machine-readable snapshot](status.json).
 

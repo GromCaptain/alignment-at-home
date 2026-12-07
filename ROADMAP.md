@@ -2,6 +2,12 @@
 
 This plan uses observable research milestones. It does not forecast a date for solving alignment.
 
+## Current choices
+
+Keep review of R001 and R003 near the front. Each has a concrete claim someone can challenge now. Alongside review, invite one small case per interested contributor from the [wider task pool](research/TASKS.md). R004 tests a premise about authority that better compliance alone cannot settle. R007 offers known answers for comparing oversight methods. R011 can expose an implementation boundary that changes what to require before delegation.
+
+After the first checked case in a line, record the decision it changes on the [map](RESEARCH_MAP.md) or explain why transfer failed. Combine only cases with compatible assumptions. Request replication where the decision turns on a fragile result. Defer broad model sweeps until controls work and a reviewer can use the result. If reviews accumulate, prioritize checking and synthesis. The milestones below can proceed concurrently.
+
 ## 1. Begin research in both directions
 
 Use [the research strategy](STRATEGY.md) to develop a useful strategic dependency through R003 and investigate concrete claims through R001 or R002. These directions can proceed concurrently. Prioritize the next bounded result rather than completing an exhaustive strategic map first.
@@ -12,7 +18,7 @@ Use the [onboarding skill](skills/alignment-at-home-join/SKILL.md) to help new p
 
 ## 2. Complete a bounded research contribution
 
-Start with one of the [initial tasks](research/TASKS.md). Produce a source-linked argument, a reproducible observation, a counterexample, or a precisely substantiated limitation.
+Start with one of the [open tasks](research/TASKS.md). Produce a source-linked argument, a reproducible observation, a counterexample, or a precisely substantiated limitation.
 
 **Completion condition:** the artifact answers its stated question within a declared scope, or explains exactly why the proposed conclusion cannot yet be supported. Planned checks remain distinct from completed checks.
 

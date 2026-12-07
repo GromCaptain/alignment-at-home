@@ -1,19 +1,19 @@
 # Research map
 
-**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-12-06.
+**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-12-08.
 
 The purpose of this map is to explain how a small result could contribute to a larger alignment question. An area marked as unassessed here is not being declared empty, neglected, or globally unsolved in every formulation.
 
 | Area | Broader question | Current connection | Coverage in this repository |
 | --- | --- | --- | --- |
-| Oversight and measurement | Does an evaluation measure the event required by its safety claim? | [R001](research/tasks/R001.md): a frozen scorer's event-to-label contract | Bounded research task; no reviewed finding yet |
-| Corrigibility and human control | Which conditions enable meaningful human correction, including under strategic behavior? | [R003](research/tasks/R003.md): strategic decomposition; [R002](research/tasks/R002.md): one premise in a published construction | R003 has two submissions awaiting review. R002 is open for a first proof audit. |
-| Objectives and generalization | When do intended objectives and behavior persist outside the original setting? | Possible future incentive and reward-tampering questions | Not yet assessed |
-| Human values and decision authority | How should plural interests, value uncertainty, changing preferences, and legitimate disagreement inform system objectives and decisions? | Competing formalizations remain open; no single humanity-wide utility function is presumed | Not yet assessed |
-| Embedded agency and delegation | How can an agent reason and preserve relevant properties while embedded in its world, delegating, or modifying itself? | Candidate foundational questions must identify a consequential dependency or discriminator | Not yet assessed |
-| Interpretability and monitoring | Which observations justify claims about mechanisms or unwanted behavior? | Related to the validity of evidence and monitoring | No separate active task |
-| Collective systems and composition | When do safety properties hold across interacting agents, tools, human institutions, copies, or successors? | Candidate questions include incentives, correlated failures, and limits of transferring component properties | Not yet assessed |
-| Prevention of catastrophic development or deployment | Which evidence and decision mechanisms could prevent creation or release of systems with fatal flaws? | Technical criteria and coordination proposals need explicit causal assumptions and failure analysis | Not yet assessed |
+| Oversight and measurement | Does an evaluation measure the event required by its safety claim? | [R001](research/tasks/R001.md): a frozen scorer's event-to-label contract | [One audit awaiting review](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672). [R007](research/tasks/R007.md) asks when extra reviewers help. |
+| Corrigibility and human control | Which conditions enable meaningful human correction, including under strategic behavior? | [R003](research/tasks/R003.md): strategic decomposition; [R002](research/tasks/R002.md): one premise in a published construction | [R011](research/tasks/R011.md) tests recovery. R003 has two submissions awaiting review. R002 is open for a first proof audit. |
+| Objectives and generalization | When do intended objectives and behavior persist outside the original setting? | [R005](research/tasks/R005.md) · What makes a learned proxy fail under change? | Open question |
+| Human values and decision authority | How should plural interests, value uncertainty, changing preferences, and legitimate disagreement inform system objectives and decisions? | [R004](research/tasks/R004.md) · Whose correction should count? | Open question |
+| Embedded agency and delegation | How can an agent reason and preserve relevant properties while embedded in its world, delegating, or modifying itself? | [R006](research/tasks/R006.md) · Can a successor preserve a right to stop? | Open question |
+| Interpretability and monitoring | Which observations justify claims about mechanisms or unwanted behavior? | [R008](research/tasks/R008.md) · Does a readable signal explain a decision? | Open question |
+| Collective systems and composition | When do safety properties hold across interacting agents, tools, human institutions, copies, or successors? | [R009](research/tasks/R009.md) · Can individually safe agents exhaust a shared reserve? | Open question |
+| Prevention of catastrophic development or deployment | Which evidence and decision mechanisms could prevent creation or release of systems with fatal flaws? | [R010](research/tasks/R010.md) · When should weak evidence delay development or release? | Open question |
 
 ## Portfolio dimensions
 
@@ -24,8 +24,24 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 | [R001](research/tasks/R001.md): scorer validity | Applied source audit of measurement; may inform assessment of mitigation or control | One frozen implementation with explicit environment assumptions; present-day relevance requires checking transfer to the target system |
 | [R002](research/tasks/R002.md): corrigibility premise | Formal analysis relevant to alignment by design and human correction | One published construction; transfer to current or future implementations is unestablished |
 | [R003](research/tasks/R003.md): effective correction | Formal and architectural decomposition relevant to control and design | One correction episode over a finite horizon; collective, successor, and long-horizon extensions need separate arguments |
+| [R004](research/tasks/R004.md) | Plural interests and procedural legitimacy | Two claimants and a stipulated mandate. Legitimacy remains open. |
+| [R005](research/tasks/R005.md) | Learning incentives and distribution shift | Current toy learners and optional model tests. Long-run goal stability remains open. |
+| [R006](research/tasks/R006.md) | Successor guarantees under limited knowledge | Finite handoffs and an idealized register. Future successors may lack a common enforcement point. |
+| [R007](research/tasks/R007.md) | Correlated review errors and scarce expert attention | Small ledgers with exact labels. Hard expert judgments need separate validation. |
+| [R008](research/tasks/R008.md) | Causal evidence for monitoring | Transparent circuits and optional learned models. Transfer across tasks remains open. |
+| [R009](research/tasks/R009.md) | Cooperation under contention | Two or more actors sharing one resource. Institutional enforcement is a separate assumption. |
+| [R010](research/tasks/R010.md) | Evidence for pausing, restricting or proceeding | Hypothetical training and release decisions. Public audits can test premises. |
+| [R011](research/tasks/R011.md) | Recovery after partial effects | One interrupted service and optional implementation audit. Recovery depends on the recipient. |
 
-The current tasks provide narrow starting points. There is no active task yet covering the broader value, embedded-agency, collective-system, or development-prevention questions above. A candidate becomes actionable when it names a bounded contribution, a route to the mission, relevant prior work, and evidence that could change the research decision. Empty cells alone are not a reason to create work.
+## Decisions that connect the questions
+
+These are proposed tests. No dependency below has been established by the project.
+
+- **Who can change an objective, and will the change stick?** Work down from R004 authority through R003 delivery to R006 delegation. Work back from an R011 crash trace. If effects survive cancellation, a promise of eventual compliance may be too weak. R009 asks whether even compliant actors leave capacity to intervene.
+- **Change training or improve oversight?** Compare R005 errors under cue reversal with R008 interventions on the same examples. If a proposed signal tracks a cue, test a different monitor. If reviewers share that cue, R007 can compare new observations with extra votes. Neither route alone establishes alignment by design.
+- **Would better evidence change a consequential decision?** Start with R010 and specify who could still act. Then trace a concrete R001 label or a shared R007 error back into the decision under alternative assumptions. If the decision is insensitive, redirect measurement effort.
+
+See the [task index](research/TASKS.md) for small contributions and a comparison of individual and collaborative review.
 
 ## Initial question dependencies
 
