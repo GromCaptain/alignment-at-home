@@ -113,8 +113,58 @@
       "claim_assessment": "unreviewed",
       "freshness": "current",
       "next_action": "Distinguish acknowledgement, containment and recovery in one interrupted update."
+    },
+    {
+      "id": "R012",
+      "title": "Replication and decision sensitivity",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/26",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Trace one published operating point to its inputs and identify the first unreproduced step."
+    },
+    {
+      "id": "R013",
+      "title": "Strategic control over time",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/27",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Compare a hidden audit schedule with an announced schedule at equal cost."
+    },
+    {
+      "id": "R014",
+      "title": "Welfare objectives under influence",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/28",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Construct two explanations for the same endorsement and compare a proposed decision rule."
+    },
+    {
+      "id": "R015",
+      "title": "Catastrophic risk and displacement",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/29",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Trace one path from a local pause to a lasting loss of human control, including a competing response."
+    },
+    {
+      "id": "R016",
+      "title": "Preserving intent through changes in representation",
+      "revision": 1,
+      "issue": "https://github.com/GromCaptain/alignment-at-home/issues/30",
+      "work_state": "ready",
+      "claim_assessment": "unreviewed",
+      "freshness": "current",
+      "next_action": "Give two refinements that agree on old observations but disagree about an acceptable action."
     }
   ],
   "reviewed_findings": [],
-  "next_milestone": "Review one R001 or R003 submission and record what it changes. In a new line, seek one case that changes a design or evidence requirement before scaling up. [Choose a contribution by tools and scope](research/TASKS.md)."
+  "next_milestone": "Review an R001 or R003 submission. For a new investigation, reconstruct one R012 comparison or document the missing input. Record whether the decision survives uncertainty. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
 }

@@ -4,7 +4,7 @@ This plan uses observable research milestones. It does not forecast a date for s
 
 ## Current choices
 
-Keep review of R001 and R003 near the front. Each has a concrete claim someone can challenge now. Alongside review, invite one small case per interested contributor from the [wider task pool](research/TASKS.md). R004 tests a premise about authority that better compliance alone cannot settle. R007 offers known answers for comparing oversight methods. R011 can expose an implementation boundary that changes what to require before delegation.
+Prioritize substantive review of R001 or R003. For new applied work, reconstruct one R012 comparison and check whether uncertainty could reverse the decision. Split the reconstruction only if the [method comparison](research/TASKS.md#compare-research-methods-on-real-work) fits the available review budget. The [portfolio review](RESEARCH_MAP.md#portfolio-review) explains why R013–R016 merit parallel specialist work and which larger investigations should wait.
 
 After the first checked case in a line, record the decision it changes on the [map](RESEARCH_MAP.md) or explain why transfer failed. Combine only cases with compatible assumptions. Request replication where the decision turns on a fragile result. Defer broad model sweeps until controls work and a reviewer can use the result. If reviews accumulate, prioritize checking and synthesis. The milestones below can proceed concurrently.
 

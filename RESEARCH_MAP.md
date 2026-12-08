@@ -4,6 +4,8 @@
 
 The purpose of this map is to explain how a small result could contribute to a larger alignment question. An area marked as unassessed here is not being declared empty, neglected, or globally unsolved in every formulation.
 
+See the [portfolio review](#portfolio-review) for the reasoning behind R012–R016, the remaining gaps and where an additional contributor could help most.
+
 | Area | Broader question | Current connection | Coverage in this repository |
 | --- | --- | --- | --- |
 | Oversight and measurement | Does an evaluation measure the event required by its safety claim? | [R001](research/tasks/R001.md): a frozen scorer's event-to-label contract | [One audit awaiting review](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672). [R007](research/tasks/R007.md) asks when extra reviewers help. |
@@ -32,6 +34,38 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 | [R009](research/tasks/R009.md) | Cooperation under contention | Two or more actors sharing one resource. Institutional enforcement is a separate assumption. |
 | [R010](research/tasks/R010.md) | Evidence for pausing, restricting or proceeding | Hypothetical training and release decisions. Public audits can test premises. |
 | [R011](research/tasks/R011.md) | Recovery after partial effects | One interrupted service and optional implementation audit. Recovery depends on the recipient. |
+| [R012](research/tasks/R012.md) | Applied replication and choice of control | One published comparison. Historical protocols, specific resources and campaign definition. |
+| [R013](research/tasks/R013.md) | Formal and architectural control under strategic behavior | Persistent proposer, finite horizon and ideal trusted review. |
+| [R014](research/tasks/R014.md) | Foundations and design of welfare objectives | One person over time. Advice can change the evidence used to learn values. |
+| [R015](research/tasks/R015.md) | Strategic prevention and institutional response | Two developers and an explicit path to lasting harm. Transfer depends on capabilities, substitution and recovery. |
+| [R016](research/tasks/R016.md) | Foundations and design for model revision | An advanced planner can revise categories. Finite refinements isolate one part of embedded agency. |
+
+## Portfolio review
+
+**8 December 2026.** The first eleven questions span all five levels in the [strategy](STRATEGY.md). The strongest connected line runs from correction through observation to recovery. The main weakness is the distance between a small result and a decision about a more capable system. A second weakness is the shortage of constructive alternatives when a proposed guarantee fails. These are judgments about the project. The [snapshot](STATUS.md) still contains no reviewed findings.
+
+| Starting point and useful coverage | Decision still poorly supported | Added test and reason to spend effort |
+| --- | --- | --- |
+| R001 checks a real scorer. R003 separates observations from persistent correction. R010 asks how much evidence suffices. | Could measurement uncertainty actually change a protocol choice? | **R012, bottom up.** Reconstruct a published comparison. A single missing input or reversal bound can focus further replication. The studies are distinct. |
+| R007 covers shared mistakes, R009 strategic resource use and R011 interruption. R006 posits a trusted boundary. | Can a system compensate for an intentionally uncooperative component that remembers previous oversight? | **R013, top down.** Compare guarantees at equal cost and honest service, then identify the assumption a real protocol would have to meet. Exact small games are cheap to challenge. |
+| R004 considers legitimate disagreement. R005 separates learned cues from goals. R008 tests mechanisms. | What should a deliberately helpful system optimize when its actions change the preferences used to judge it? | **R014, design from a welfare requirement.** Compare proposed rules on authorized learning and unwanted influence. A failure even with one person isolates a problem that aggregation cannot settle. |
+| R010 considers evidence, authority and incentives to wait. R009 studies local versus collective effects. | Does a local intervention interrupt a credible path to lasting global harm once other actors respond? | **R015, top down and back to evidence.** Look for a reversal under displacement or recovery. A broken link can redirect both policy work and the technical tests it would rely on. |
+| R002 checks a formal incentive premise. R006 covers handoffs. R003 and R011 fix what counts as success. | Would a guarantee retain its meaning after the agent revises its own description of the world? | **R016, bottom up to a design condition.** A separating refinement can identify when to preserve an observable, ask for clarification or restrict autonomous updates. |
+
+### How to allocate the next effort
+
+1. **Check evidence already in hand.** Review R001 or R003. For a fresh applied contribution prefer R012. It has a fixed external target and a cheap first check. If the published choice is insensitive to plausible measurement errors, give transfer assumptions priority over more precision.
+2. **Use different expertise in parallel.** R013 offers a tractable comparison for control researchers. R014 and R016 are higher-uncertainty bets on alignment by design. Favor a proposed rule plus a hostile test over another isolated failure example. For strategic work start R015 with the weakest link to irreversibility. Stop expanding the scenario if recovery defeats that link.
+3. **Join results only across explicit interfaces.** For example, match the information available to a persistent proposer in R013 with the published assumptions recovered in R012. Report a mismatch as a new test. For R014 and R016 distinguish a change in what people want from a change in how the system represents an unchanged requirement. A solution to one may leave the other untouched.
+
+### Important gaps still open
+
+- **Current implementations and difficult oversight.** R005 D, R008 D and R011 D permit real tests. Few inputs are fixed and R007 assumes cheap ground truth. Prioritize a versioned reproduction with held-out judgments. Open a larger scalable oversight study when there is a shareable hard case, an independent way to adjudicate it and capacity to review disagreements.
+- **Long-horizon learning and self-modification.** R013 covers memory, R006 delegation and R016 representation change. None establishes stability through open-ended optimization, self-reference or a change to the trusted mechanism itself. Seek one concrete failed transfer or rival invariant before investing in a large formal library.
+- **Collective legitimacy and empirical institutions.** A two-person mandate and a two-developer response leave cross-community authority, distribution of harms and real compliance uncertain. Extend R004 or R015 when a documented case can discriminate between procedures. Avoid inferring social consent from synthetic preferences.
+- **Value of distributed research.** R007 tests review with cheap labels. The [replication comparison](research/TASKS.md#compare-research-methods-on-real-work) tests whether collaboration helps on actual project work. Defer a general leaderboard and large compute campaigns until useful corrections can be independently scored at tolerable cost.
+
+Revisit these choices after the first substantive review or reconstruction, or sooner if an external result settles a premise. Record what changed, the strongest competing explanation and the next decision. Opening questions alone supplies no evidence for a safety property.
 
 ## Decisions that connect the questions
 
