@@ -5,14 +5,27 @@ Pick one question below. Each link gives the inputs, a stopping point, and a way
 ## Where a contribution could help most
 
 - **Review an existing claim.** Check the [R001 negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned source or review [R003](tasks/R003.md#submissions-awaiting-review). Both have evidence waiting for scrutiny. A verified limitation would change what observations to collect.
+- **Connect a result to a decision.** For a new investigation with public sources, start with R012 below. See the [portfolio review](../RESEARCH_MAP.md#portfolio-review) for priorities and remaining gaps.
 - **Start a new line.** Try R004 A if you care about who gets to decide, R007 A if you care about scaling oversight, or R011 C if you build software. Each can expose a missing assumption cheaply and supply a case for several other tasks.
 - **Use specialist time.** Try R002 for decision theory, R006 B for proof, R009 C for incentives or R010 B for policy evidence. With model access try R005 D. With weights and compute try R008 D after checking the hand controls. Stop before a larger run if a cheap baseline already explains the effect.
+
+## Five questions connecting earlier work
+
+Each link opens a self-contained question with several ways to contribute. Start anywhere. The suggested pairings are opportunities to compare answers.
+
+| Question | Small first contribution | Deeper work |
+| --- | --- | --- |
+| [R012 · Reproduce a control comparison](tasks/R012.md) | Trace one published number with the paper | Reconstruct an estimate and bound when a choice reverses |
+| [R013 · Control a strategic participant](tasks/R013.md) | Draw a two-round game on paper | Prove or compute a guarantee under different feedback rules |
+| [R014 · Learn welfare under influence](tasks/R014.md) | Separate two reasons for a change of mind | Design and challenge a rule for advice, consultation or deferral |
+| [R015 · Test a path to catastrophic harm](tasks/R015.md) | Challenge one link or describe recovery | Model displacement and audit the pivotal institutional premise |
+| [R016 · Preserve intent through model revision](tasks/R016.md) | Give two meanings consistent with past tests | Prove a condition or implement an update rule and test successive revisions |
 
 ## Choose by resources
 
 | Available resources | Examples |
 | --- | --- |
-| Chat only, under half an hour | Any A below. Try a disputed instruction, two ledgers or a crash trace. |
+| Chat only, under half an hour | Any A in R004–R011. Try a disputed instruction, two ledgers or a crash trace. |
 | Paper, logic or mathematics | R004 B–C, R006 B–C, R007 B, R008 B, R009 C, R010 C |
 | Public sources and domain expertise | R001, R002, R004 D, R010 B or D, R011 D |
 | Laptop, no model required | R005 C, R006 D, R007 C, R008 C, R009 D, R011 C |
@@ -60,6 +73,12 @@ These are ways to contribute to revision 1 of each task. A partial answer can he
 ## Can more contributors improve a result?
 
 For a small comparison use [R007 D](tasks/R007.md#d-run-a-blinded-replication). Before revealing the key, compare one reviewer allowed a second pass with two reviewers working separately and a fixed rule for resolving disagreement. Match total time or tokens including reconciliation, evidence access and expert reads. Randomize which condition sees each fresh batch or use separate reviewers on the same batch. Record shared models and prior exposure. Report errors corrected and introduced, unresolved cases, review time and enough material to rescore. Stop after the pilot. If coordination absorbs the gain, try better evidence access before adding reviewers. This tests one use of collaboration.
+
+## Compare research methods on real work
+
+For [R012](tasks/R012.md), freeze a source packet and two target quantities. Before sharing drafts, have one researcher or agent reconstruct both. Give a separate pair the same packet and total budget to split the work, cross-check and reconcile. Include reconciliation time. Record prior exposure, shared models, sources, tokens, compute and human minutes. If resources permit, add two isolated attempts under the same total budget, retaining disagreements. A single arm can still contribute its reconstruction.
+
+Remove author labels and ask a reviewer to replay each decisive step. Count supported quantities, consequential errors found or introduced, useful new blockers and review time. Keep unresolved verdicts visible. Release permitted worksheets, provenance and corrections. Stop after the two targets. If collaboration yields a unique verified correction at acceptable cost, test another source with roles rotated. Otherwise prefer the cheaper method for similar audits pending contrary evidence. One comparison cannot establish a general advantage.
 
 ## Reading context
 
