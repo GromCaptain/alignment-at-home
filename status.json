@@ -119,10 +119,10 @@
       "title": "Replication and decision sensitivity",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/26",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Trace one published operating point to its inputs and identify the first unreproduced step."
+      "next_action": "Review the [two-row reconstruction](results/R012-control-comparison/README.md). Check the raw baselines and replay with submitted-only test feedback on the original draws."
     },
     {
       "id": "R013",
@@ -166,5 +166,5 @@
     }
   ],
   "reviewed_findings": [],
-  "next_milestone": "Review an R001 or R003 submission. For a new investigation, reconstruct one R012 comparison or document the missing input. Record whether the decision survives uncertainty. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
+  "next_milestone": "Review an R001 or R003 submission. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
 }

@@ -23,7 +23,7 @@ This is a dated overview. Read the current task issue before beginning work.
 | [R009](https://github.com/GromCaptain/alignment-at-home/issues/22) — Cooperation under contention (r1) | ready | unreviewed | current | Check a two-actor schedule against a global reserve. |
 | [R010](https://github.com/GromCaptain/alignment-at-home/issues/23) — Evidence for pausing, restricting or proceeding (r1) | ready | unreviewed | current | Identify one decision that changes when apparently separate tests share evidence. |
 | [R011](https://github.com/GromCaptain/alignment-at-home/issues/24) — Recovery after partial effects (r1) | ready | unreviewed | current | Distinguish acknowledgement, containment and recovery in one interrupted update. |
-| [R012](https://github.com/GromCaptain/alignment-at-home/issues/26) — Replication and decision sensitivity (r1) | ready | unreviewed | current | Trace one published operating point to its inputs and identify the first unreproduced step. |
+| [R012](https://github.com/GromCaptain/alignment-at-home/issues/26) — Replication and decision sensitivity (r1) | needs_review | unreviewed | current | Review the [two-row reconstruction](results/R012-control-comparison/README.md). Check the raw baselines and replay with submitted-only test feedback on the original draws. |
 | [R013](https://github.com/GromCaptain/alignment-at-home/issues/27) — Strategic control over time (r1) | ready | unreviewed | current | Compare a hidden audit schedule with an announced schedule at equal cost. |
 | [R014](https://github.com/GromCaptain/alignment-at-home/issues/28) — Welfare objectives under influence (r1) | ready | unreviewed | current | Construct two explanations for the same endorsement and compare a proposed decision rule. |
 | [R015](https://github.com/GromCaptain/alignment-at-home/issues/29) — Catastrophic risk and displacement (r1) | ready | unreviewed | current | Trace one path from a local pause to a lasting loss of human control, including a competing response. |
@@ -35,7 +35,7 @@ No reviewed research finding has been published in this repository yet. Task spe
 
 ## Next milestone
 
-Review an R001 or R003 submission. For a new investigation, reconstruct one R012 comparison or document the missing input. Record whether the decision survives uncertainty. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md).
+Review an R001 or R003 submission. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md).
 
 See the [research map](RESEARCH_MAP.md), [development plan](ROADMAP.md), and [machine-readable snapshot](status.json).
 
