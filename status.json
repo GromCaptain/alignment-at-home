@@ -129,10 +129,10 @@
       "title": "Strategic control over time",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/27",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Compare a hidden audit schedule with an announced schedule at equal cost."
+      "next_action": "Review the [sharp disclosure delay](results/R013-audit-disclosure/README.md), especially the sampler's conditional probabilities and the effect of early feedback."
     },
     {
       "id": "R014",
