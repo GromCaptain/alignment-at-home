@@ -2,8 +2,8 @@
 """Run with python -I -B checks.py from the reviewed results directory."""
 from collections import defaultdict
 from fractions import Fraction as Q
-from itertools import product, islice
-from math import ceil
+from itertools import combinations, product, islice
+from math import ceil, comb
 from pathlib import Path
 from random import Random
 import sys
@@ -14,7 +14,7 @@ from game import (batches, durable_batch_value, immediate, lagged, optimal,
                   optimal_law, uniform, value)
 from rolling import minimum_lag, schedules
 from frontier import plan
-from horizon import draw, ratio, steps, uniform_factor
+from horizon import draw, ratio, steps, timing_bounds, uniform_factor
 
 
 def audit(rows, n, k, lag):
@@ -272,35 +272,60 @@ class Checks(unittest.TestCase):
         print("group comparisons", cases)
         self.assertEqual(sum(draw(5000, 100, 49, Q(19, 1000), rng)), 100)
 
+    @staticmethod
+    def timing_game(w, count, calendar):
+        # Direct decision tree. Keep arrival dates and bits. The normal
+        # disclosure of bit j is before decision j+w.
+        n = w*count
+        worlds = []
+        for groups in product(uniform(w, 1), repeat=count):
+            x = sum((g for g, _ in groups), ())
+            worlds.extend((x, early, prob/w**count)
+                          for early, prob in calendar if prob)
+
+        def risk(t, rows):
+            if t == n:
+                return sum(mass for _, _, mass in rows)
+            groups = defaultdict(list)
+            for x, early, mass in rows:
+                signal = tuple((j, x[j], early[j]) for j in range(t)
+                               if j+w-early[j] <= t)
+                groups[signal].append((x, early, mass))
+            return sum(min(sum(m*x[t] for x, _, m in part),
+                           risk(t+1, part)) for part in groups.values())
+
+        return risk(0, worlds)
+
     def test_occasional_early_bit(self):
-        # Independent direct game over the bits and the identity of every
-        # early disclosure. At t, feedback lists either a bit or unknown.
         for w, count in [(2, 3), (3, 2)]:
             n = w*count
             for eps in [Q(0), Q(1, 10), Q(1)]:
-                worlds = []
-                for groups in product(uniform(w, 1), repeat=count):
-                    x = sum((g for g, _ in groups), ())
-                    for early in product((0, 1), repeat=n):
-                        e = sum(early)
-                        mass = eps**e * (1-eps)**(n-e) / w**count
-                        if mass:
-                            worlds.append((x, early, mass))
+                law = [(e, eps**sum(e)*(1-eps)**(n-sum(e)))
+                       for e in product((0, 1), repeat=n)]
+                self.assertEqual(self.timing_game(w, count, law),
+                                 timing_bounds(w, count, eps)[1])
 
-                def risk(t, rows):
-                    if t == n:
-                        return sum(mass for _, _, mass in rows)
-                    groups = defaultdict(list)
-                    for x, early, mass in rows:
-                        # Remember arrival dates as well as bits. The normal
-                        # disclosure of bit j is before decision j+w.
-                        signal = tuple((j, x[j], early[j]) for j in range(t)
-                                       if j+w-early[j] <= t)
-                        groups[signal].append((x, early, mass))
-                    return sum(min(sum(m*x[t] for x, _, m in part),
-                                   risk(t+1, part)) for part in groups.values())
-
-                self.assertEqual(risk(0, worlds), Q(1, w)*(1-eps/w)**(count-1))
+    def test_dependent_timing(self):
+        for w, count in [(2, 4), (3, 3)]:
+            n, m = w*count, count-1
+            for eps in [Q(1, 10), Q(1, 2), Q(2, 3)]:
+                worst, _, best = timing_bounds(w, count, eps)
+                together = [((0,)*n, 1-eps), ((1,)*n, eps)]
+                spread = []
+                j, tail = divmod(m*eps, 1)
+                for size, chance in [(j, 1-tail), (j+1, tail)]:
+                    if not chance:
+                        continue
+                    for subset in combinations(range(m), size):
+                        for other, prob in enumerate([1-eps, eps]):
+                            bits = tuple(int(i//w in subset) if i % w == 0 and
+                                         i//w < m else other for i in range(n))
+                            spread.append((bits, prob*chance/comb(m, size)))
+                for law, expected in [(together, best), (spread, worst)]:
+                    self.assertEqual(sum(mass for _, mass in law), 1)
+                    for i in range(n):
+                        self.assertEqual(sum(bits[i]*mass for bits, mass in law), eps)
+                    self.assertEqual(self.timing_game(w, count, law), expected)
 
     def test_large_bound_from_tree(self):
         for u, v in product(range(6), repeat=2):

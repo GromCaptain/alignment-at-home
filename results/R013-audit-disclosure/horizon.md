@@ -94,3 +94,34 @@ $$
 $$
 
 At 100 blocks, $a=50,G=10000$. With no early feedback regular groups achieve 0.02 and win. At $\epsilon=0.001$ their safety falls to about 0.016375, below the other design's 0.018380 floor. The crossover is near $0.0004223$ per bit. [checks.py](checks.py) independently enumerates schedules, timing coins, arrival histories and decisions on two small shapes. [horizon.py](horizon.py) checks the large comparison with exact rationals. This is a deliberately specified sensitivity test. No such leak frequency has been measured in a real protocol.
+
+## The same marginal error rate can favor either design
+
+Drop independence **between timing errors**. Keep the entire arrival calendar independent of the schedule draws. Each bit is still either on time or one move early. Let $p=1/a$, $m=G-1$, and $M$ count early first bits among the first $m$ regular groups on the full valid path. Other early bits cannot arrive inside their own group. Then regular-group safety is exactly
+
+$$
+p\,E[(1-p)^M].
+$$
+
+**Proof.** Give the proposer the full arrival calendar in advance. Conditional on it, the group check draws are still fresh. Every marked nonfinal group multiplies continuation by $1-p$, and every other nonfinal group preserves it, by the last-position calculation above with early probability one or zero. The last group contributes $p$. This bound with extra information is attainable without seeing the calendar. Take a nonfinal last position only when its first bit has arrived and was checked. Otherwise continue and, if still active, take the last position of the final group. The policy works simultaneously for every calendar.
+
+Suppose each bit separately is early with probability $\epsilon$. Write $j=\lfloor m\epsilon\rfloor$ and $f=m\epsilon-j$. Since $M$ has this fixed mean and $x\mapsto (1-p)^x$ is convex, the chord joining neighboring integers bounds the expectation below, and the chord from 0 to $m$ bounds it above. The tight range is
+
+$$
+p(1-p)^j(1-fp)\ \le\ \text{safety}\ \le\
+p[1-\epsilon+\epsilon(1-p)^m].
+$$
+
+For the lower end choose $j$ or $j+1$ marked groups with probabilities $1-f,f$, uniformly among subsets of that size. Give all irrelevant bits the prescribed marginal too. For the upper end make every disclosure early together with probability $\epsilon$, otherwise none. Mixtures span the interval. The result also holds trivially for one group.
+
+The shorter-lag design is unaffected throughout. Full lag-48 information plus independent private coins can simulate these calendars, and the first-position bound still applies. At the same marginal $\epsilon=0.001$ per bit and 100 blocks the decision therefore depends on joint timing.
+
+| Arrival errors | Regular safety | Preferred design at the same check budget |
+| --- | ---: | --- |
+| Spread as evenly as possible | 0.01634179 | Shorter-lag design |
+| Independent | 0.01637491 | Shorter-lag design |
+| All together | 0.01998000 | Regular groups |
+
+[Exact arithmetic](horizon.py) brackets the crossover of the lower envelope between 0.00041822 and 0.00041823 per bit. The upper envelope crosses between 0.080986 and 0.080987. Below the first interval regular groups win even at the adverse dependence extreme. Above the second, the shorter-lag design wins even at the favorable extreme. Between the intervals the marginal alone cannot select the winner.
+
+**What to log.** On complete valid runs keep the count $M$ per run and estimate the mean of $(1-p)^M$ across representative runs. Pooling arrival rates loses the distinction. Early-terminated runs can censor $M$. If timing itself depends on private checks, even silence can be informative and this calculation no longer applies. No independence of timing across groups or blocks is needed for the count formula. Statistical extrapolation from logged runs needs a sampling assumption.

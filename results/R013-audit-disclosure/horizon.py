@@ -69,6 +69,21 @@ def steps(n, k, width, scale=10**14):
         hi = min(hi, Q(ceil(scale*ratio(groups, k, width*hi)/width), scale))
 
 
+def timing_bounds(size, groups, eps):
+    """Sharp min, independent case and max at equal per-bit early probability.
+
+    The joint arrival calendar must be independent of all check draws.
+    """
+    if size < 2 or groups < 1 or not 0 <= eps <= 1:
+        raise ValueError("invalid timing model")
+    p, e, m = Q(1, size), Q(eps), groups-1
+    j = floor(m*e)
+    frac = m*e-j
+    return (p*(1-p)**j*(1-frac*p),
+            p*(1-e*p)**m,
+            p*(1-e+e*(1-p)**m))
+
+
 def demo():
     n, k, width = 5000, 100, 49
     factor = uniform_factor(n, k, width)
@@ -89,12 +104,21 @@ def demo():
     # allows all bits to arrive one move early, including selective releases
     # provided the release pattern carries no extra information.
     from itertools import islice
-    lower = next(islice(steps(n, k, width), 99, None))[0]
+    lower, upper = next(islice(steps(n, k, width), 99, None))
     for eps in (Q(0), Q(1, 10000), Q(1, 1000), Q(1, 100)):
         fragile = Q(1, 50)*(1-eps/50)**9999
         print("early probability", eps, "regular groups", float(fragile),
               "below conservative floor", fragile < lower)
-    assert Q(1, 50)*(1-Q(1, 50000))**9999 < lower
+    worst, independent, best = timing_bounds(50, 10000, Q(1, 1000))
+    print("same marginals at 0.001", *(float(x) for x in (worst, independent, best)))
+    assert worst < independent < lower <= upper < best
+    # Bracket both crossings without logarithms or floating decisions.
+    low, high = Q(41822, 10**8), Q(41823, 10**8)
+    assert timing_bounds(50, 10000, low)[0] > upper
+    assert timing_bounds(50, 10000, high)[0] < lower
+    low, high = Q(80986, 10**6), Q(80987, 10**6)
+    assert timing_bounds(50, 10000, low)[2] > upper
+    assert timing_bounds(50, 10000, high)[2] < lower
 
 
 if __name__ == "__main__":

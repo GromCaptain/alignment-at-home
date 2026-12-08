@@ -57,6 +57,7 @@ The test concerns **conditional** coverage. On the valid path, at every position
 - [Other targets and batches](frontier.md). We give the best safety sustainable for every horizon at **every lag** when $k\le n/2$, and a linear feasibility test for all budgets. For eight positions and three checks the best floors at lags 1, 2 and 3 are $0,1/3,3/8$.
 - [Finite horizons and timing sensitivity](horizon.md). In a hypothetical 5,000-position block with 100 checks, lag 49 suffices and lag 48 has zero limiting guarantee. Even at 48 a horizon-dependent design retains over 90% of the single-block ceiling through 449 blocks. That ceiling is only **2% safety**.
 - Under nominal lag 49, independent one-position-early disclosure of each bit with probability 0.001 changes the choice at 100 blocks. The regular groups that attain 2% with exact timing fall to 1.6375%. A design allowing the shorter lag retains at least 1.8380%. This is a sensitivity calculation under a specified signal model.
+- [Dependence reverses the choice again](horizon.md#the-same-marginal-error-rate-can-favor-either-design). If errors occur together, regular groups retain 1.9980% at that same per-bit rate and win. We derive the tight range over arrival calendars independent of the checks. One count per complete run suffices for this comparison.
 
 ## Transfer and prior work
 
