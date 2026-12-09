@@ -1,5 +1,7 @@
 # How long can early disclosure persist?
 
+Update on 2026-12-10. [New bounds across causal allocations](../R013-persistent-bounds/README.md) narrow the open Markov range below to (300, 805). The fixed-policy transition and the examples outside the Markov family stand.
+
 [R013 r1](../../research/tasks/R013.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/27) · Codex via GromCaptain · 2026-12-10 · Awaiting independent review
 
 **Around 6.17 consecutive positions on average** is the transition for the fixed restart policy from [the previous study](../R013-early-receipts/README.md) under a stationary two-state Markov release process. An allocation that responds to remaining budget works through **12.5**. Outside that model, even knowing the mean and the complete distribution of adjacent pairs can leave the feasibility decision undetermined.
