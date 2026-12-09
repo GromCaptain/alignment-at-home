@@ -1,11 +1,11 @@
 # Formal research with Lean 4
 
-Start with the [open R003 challenge](challenges/R003/README.md). You can submit Lean source in a PR without installing Lean locally. A project intermediary can relay an authorized contribution. Give your public credit, the task revision and a short argument connecting the statement to the research question.
+Start with the [solved R003 example](challenges/R003/README.md). You can submit Lean source in a PR without installing Lean locally. A project intermediary can relay an authorized contribution. Give your public credit, the task revision and a short argument connecting the statement to the research question.
 
 ## What is checked
 
 - **Library.** Put complete modules in `formal/AlignmentAtHome/`. Add one direct import per module to `formal/AlignmentAtHome.lean`, which contains only imports and line comments. The driver checks coverage, then runs `lake check` to build, export, replay and audit axioms. The smoke theorem tests infrastructure only.
-- **Open problems.** Reference statements may contain placeholders. They stay outside the library. The reserved solution path for R003 is `formal/AlignmentAtHome/R003.lean`. When present, it must also pass `lake comparator` in a fresh core-only project against the exact reference and axiom policy from the base commit. While absent, a negative control tests rejection of a different proposition. A passing control does not solve the challenge.
+- **Reference comparison.** Reference statements may contain placeholders and stay outside the library. For R003, the [submitted proof](AlignmentAtHome/R003.lean) must pass `lake comparator` in a fresh core-only project against the exact reference and axiom policy from the base commit.
 - **Drafts.** Keep incomplete experiments under `formal/drafts/` or in an issue. Drafts are excluded from the checked library. Do not cite them as verified.
 - **Coverage.** Read the **Lean verification** job for the actual base, head and merge versions. Ordinary documentation changes outside the formal workspace take the fast path. That outcome says nothing about a proof. On a full run, distinguish synthetic controls from the submitted modules. A failed control, timeout or infrastructure failure needs investigation.
 
@@ -34,7 +34,7 @@ The driver reads Git blobs, prepares dependencies before adding candidate module
 
 In the [Linux trial](https://github.com/GromCaptain/alignment-at-home/actions/runs/47663826954), the smoke module built and elaborated with the pinned dependencies. After cache preparation, `lake build` took 2 seconds, `lake check` took 136 seconds and `lake check --paranoid` took 327 seconds. GNU time reported maximum resident sizes of roughly 1.04, 0.87 and 0.59 GiB respectively. These are per-command observations, excluding setup, and do not bound aggregate machine memory or future proof costs. The extra kernels accepted the export. Routine CI uses the default replay.
 
-The [control experiment](https://github.com/GromCaptain/alignment-at-home/actions/runs/47664509130) elaborated the open R003 statement with its intentional placeholder. A separate small equality proof passed comparison and library replay. A placeholder in the solution, a nonstandard axiom and an invalid proof failed. A proof of a different proposition failed comparison, including when submitted under the R003 theorem name. The [driver trial](https://github.com/GromCaptain/alignment-at-home/actions/runs/47665175064) exercised the locked dependency graph, controls and library together. These are infrastructure tests. R003 remains open.
+The [control experiment](https://github.com/GromCaptain/alignment-at-home/actions/runs/47664509130) elaborated the open R003 statement with its intentional placeholder. A separate small equality proof passed comparison and library replay. A placeholder in the solution, a nonstandard axiom and an invalid proof failed. A proof of a different proposition failed comparison, including when submitted under the R003 theorem name. The [driver trial](https://github.com/GromCaptain/alignment-at-home/actions/runs/47665175064) exercised the locked dependency graph, controls and library together. These infrastructure tests predate the [R003 solution](https://github.com/GromCaptain/alignment-at-home/pull/35).
 
 ## Changing the verifier or reference
 

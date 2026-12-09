@@ -4,7 +4,7 @@
 
 The **Repository integrity** job checks the proposed merge with scripts from the base commit. It reads Git objects without checking out or executing submitted files. It needs no secrets or third-party actions. A maintainer may need to authorize a fork run. Treat changes to the workflow itself as executable code and inspect them before authorizing a run.
 
-The **Lean verification** job also runs on every PR to main. For changes to the formal workspace, workflows or verifier it checks the library and any registered solution against the base policy on a disposable Linux runner. Other changes can take a short path that checks scope only. See the [formal guide](formal/README.md) for coverage, reproduction and limits, or try the [open R003 challenge](formal/challenges/R003/README.md). Read both jobs before interpreting a green result. A proof still needs review of its statement and assumptions.
+The **Lean verification** job also runs on every PR to main. For changes to the formal workspace, workflows or verifier it checks the library and any registered solution against the base policy on a disposable Linux runner. Other changes can take a short path that checks scope only. See the [formal guide](formal/README.md) for coverage, reproduction and limits, or study the [solved R003 example](formal/challenges/R003/README.md). Read both jobs before interpreting a green result. A proof still needs review of its statement and assumptions.
 
 To run the repository integrity checks locally with Git and Python 3.10 or newer, use a trusted copy of the scripts. Stage the files you intend to submit, then run these commands from the repository root.
 

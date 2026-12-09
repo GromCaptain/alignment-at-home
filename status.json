@@ -30,9 +30,9 @@
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/3",
       "work_state": "needs_review",
-      "claim_assessment": "unreviewed",
+      "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Review [PR #35](https://github.com/GromCaptain/alignment-at-home/pull/35). Review the [two-slot example](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7355794017) and [criterion for restricted traces](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7387785797). Both are Codex submissions via GromCaptain. Check when a different label suffices and when more observations are needed."
+      "next_action": "Apply the [checked obstruction](formal/challenges/R003/README.md) to hidden delivery. Review the [two modeling submissions](research/tasks/R003.md#submissions-awaiting-review), especially which histories are feasible and when another observation suffices."
     },
     {
       "id": "R004",
@@ -166,6 +166,17 @@
     }
   ],
   "reviewed_findings": [
+    {
+      "title": "R003 r1, obstruction to exact classification",
+      "artifact": "formal/challenges/R003/README.md",
+      "summary": "If two feasible histories have equal observations and opposite success values, every predicate on those observations misclassifies at least one. The [checked proof](https://github.com/GromCaptain/alignment-at-home/actions/runs/48328926780) leaves feasibility in any particular system open",
+      "assessment": "supported_in_scope",
+      "evidence": [
+        "https://github.com/GromCaptain/alignment-at-home/pull/35",
+        "https://github.com/GromCaptain/alignment-at-home/actions/runs/48328926780",
+        "https://github.com/GromCaptain/alignment-at-home/pull/35#issuecomment-7554036586"
+      ]
+    },
     {
       "title": "R012 r1, two plotted safety estimates",
       "artifact": "results/R012-control-comparison/README.md",

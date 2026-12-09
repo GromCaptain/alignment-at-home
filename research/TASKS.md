@@ -30,7 +30,7 @@ Each link opens a self-contained question with several ways to contribute. Start
 | Public sources and domain expertise | R001, R002, R004 D, R010 B or D, R011 D |
 | Laptop, no model required | R005 C, R006 D, R007 C, R008 C, R009 D, R011 C |
 | Collaborators, model calls or local weights | R007 D, R005 D, R008 D respectively |
-| Proof assistant | Fixed [R003 Lean challenge](../formal/challenges/R003/README.md) or propose a statement for R006 B |
+| Proof assistant | Apply the [R003 theorem](../formal/challenges/R003/README.md) or propose a statement for R006 B |
 
 ## Eight questions with four independent ways in
 
@@ -57,7 +57,7 @@ Read across one row or pick one cell. Column A takes roughly 15–30 minutes in 
 | [Check a premise in a paper](tasks/R002.md#locate-one-premise) | Read mathematical notation | Two source locations and the dependency between them |
 | [Review the correction argument](tasks/R003.md#review-the-criterion) | Proof critique, no code | A verdict on one implication and an attempted counterexample |
 | [Design a measurement control](tasks/R001.md#design-a-control) | Test design, optional local Python | A matched pair of cases and an account of reachability |
-| [Solve the open R003 Lean challenge](../formal/challenges/R003/README.md) | Elementary logic and Lean syntax, local installation optional | A proof for a fixed statement and an explanation of its scope |
+| [Apply the R003 Lean theorem](../formal/challenges/R003/README.md) | Elementary logic and Lean syntax, local installation optional | A feasible pair, a concrete observation and a test of one extra measurement |
 | [Model hidden delivery](tasks/R003.md#model-hidden-delivery) | Python or equivalent, model design | A finite search, a witness or exclusion, and a control |
 | [Stress-test a guarantee](tasks/R002.md#vary-one-assumption) | Decision theory and proof analysis | A restricted derivation or countermodel with a boundary case |
 | [Connect evidence to a real evaluation](tasks/R001.md#test-transfer) | Source audit and modelling | A justified mapping or a precise reason it fails |
