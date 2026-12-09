@@ -130,9 +130,9 @@
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/27",
       "work_state": "needs_review",
-      "claim_assessment": "unreviewed",
+      "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Review [PR #34](https://github.com/GromCaptain/alignment-at-home/pull/34). Review the [sharp disclosure delay](results/R013-audit-disclosure/README.md), especially the sampler's conditional probabilities and the effect of early feedback."
+      "next_action": "Test whether an extra timing signal changes the preferred schedule at fixed cost and service. See the [reviewed scope](research/tasks/R013.md)."
     },
     {
       "id": "R014",
@@ -185,6 +185,17 @@
       "evidence": [
         "https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010",
         "results/R012-control-comparison/sources.md"
+      ]
+    },
+    {
+      "title": "R013 r1, rolling disclosure in the fictional ledger",
+      "artifact": "results/R013-audit-disclosure/README.md",
+      "summary": "The [review](results/R013-review-vladmesh/README.md) checked all 275 block size and check count pairs through 22 slots. At the stated lag the conditional check probability equals the scheduled fraction at every visible history. A [separate game calculation](https://github.com/GromCaptain/alignment-at-home/pull/34#issuecomment-7554055107) used that fraction as the value of waiting out the block. Disclosing checks one slot earlier reduced safety in all 231 positive-lag cases. Both assume that only the specified prefix is visible",
+      "assessment": "supported_in_scope",
+      "evidence": [
+        "results/R013-review-vladmesh/README.md",
+        "https://github.com/GromCaptain/alignment-at-home/pull/34#issuecomment-7554055107",
+        "results/R013-audit-disclosure/rolling.md"
       ]
     }
   ],

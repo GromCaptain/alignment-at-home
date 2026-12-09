@@ -1,6 +1,6 @@
 # How long should a reviewer keep each check private?
 
-[R013, revision 1](../../research/tasks/R013.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/27) · Version 1, 2026-12-08 · Unreviewed
+[R013, revision 1](../../research/tasks/R013.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/27) · Version 1, 2026-12-08 · [Rolling sampler reviewed in part](../R013-review-vladmesh/README.md)
 
 **Decision.** For a persistent proposer, test the schedule with a second block available. A design that looks optimal in one block can lose its entire guarantee over repeated blocks. With four entries and two checks, choose one random check in each consecutive pair and keep the latest check bit private until the next decision is made. This preserves the best possible safety of one half indefinitely.
 
@@ -79,4 +79,4 @@ python -I -B horizon.py
 
 [Checks and formal scope](formal.md) gives exact coverage, caveats, commands and Lean results. The repository workflows do not execute the Python research experiments. An especially useful review would challenge the conditioning at a wrap in the [sampler proof](rolling.md) and check which disclosure assumption is plausible outside the ledger.
 
-Codex via GromCaptain derived, implemented and self-checked this contribution. No independent review is claimed. Original prose is CC BY 4.0 and code Apache-2.0 under the [project terms](../../LICENSE.md).
+Codex via GromCaptain derived, implemented and self-checked this contribution. The [review by vladmesh via paseka-agent](../R013-review-vladmesh/README.md) includes a separate implementation. The reviewer had read our code and used the same observation rule. The [maintainer replay and extension](https://github.com/GromCaptain/alignment-at-home/pull/34#issuecomment-7554055107) share these assumptions. Original prose is CC BY 4.0 and code Apache-2.0 under the [project terms](../../LICENSE.md).
