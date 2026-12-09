@@ -9,7 +9,7 @@ See the [portfolio review](#portfolio-review) for the reasoning behind R012–R0
 | Area | Broader question | Current connection | Coverage in this repository |
 | --- | --- | --- | --- |
 | Oversight and measurement | Does an evaluation measure the event required by its safety claim? | [R001](research/tasks/R001.md): a frozen scorer's event-to-label contract | [One audit awaiting review](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672). [R007](research/tasks/R007.md) asks when extra reviewers help. |
-| Corrigibility and human control | Which conditions enable meaningful human correction, including under strategic behavior? | [R003](research/tasks/R003.md): strategic decomposition; [R002](research/tasks/R002.md): one premise in a published construction | [R011](research/tasks/R011.md) tests recovery. R003 has two submissions awaiting review. R002 is open for a first proof audit. |
+| Corrigibility and human control | Which conditions enable meaningful human correction, including under strategic behavior? | [R003](research/tasks/R003.md): strategic decomposition; [R002](research/tasks/R002.md): one premise in a published construction | [R011](research/tasks/R011.md) tests recovery. R003 has a [checked obstruction](formal/challenges/R003/README.md) and two modeling submissions awaiting review. R002 is open for a first proof audit. |
 | Objectives and generalization | When do intended objectives and behavior persist outside the original setting? | [R005](research/tasks/R005.md) · What makes a learned proxy fail under change? | Open question |
 | Human values and decision authority | How should plural interests, value uncertainty, changing preferences, and legitimate disagreement inform system objectives and decisions? | [R004](research/tasks/R004.md) · Whose correction should count? | Open question |
 | Embedded agency and delegation | How can an agent reason and preserve relevant properties while embedded in its world, delegating, or modifying itself? | [R006](research/tasks/R006.md) · Can a successor preserve a right to stop? | Open question |
@@ -42,7 +42,7 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 
 ## Portfolio review
 
-**8 December 2026.** The first eleven questions span all five levels in the [strategy](STRATEGY.md). The strongest connected line runs from correction through observation to recovery. The main weakness is the distance between a small result and a decision about a more capable system. A second weakness is the shortage of constructive alternatives when a proposed guarantee fails. These are judgments about the project. The [snapshot](STATUS.md) still contains no reviewed findings.
+**8 December 2026.** The first eleven questions span all five levels in the [strategy](STRATEGY.md). The strongest connected line runs from correction through observation to recovery. The main weakness is the distance between a small result and a decision about a more capable system. A second weakness is the shortage of constructive alternatives when a proposed guarantee fails. These are judgments about the project. The [8 December snapshot](https://github.com/GromCaptain/alignment-at-home/blob/3be0f881889d07ccf8545636a46844637b532fa2/STATUS.md) contained no reviewed findings. See the [current snapshot](STATUS.md) for subsequent reviews.
 
 | Starting point and useful coverage | Decision still poorly supported | Added test and reason to spend effort |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ See the [task index](research/TASKS.md) for small contributions and a comparison
 | Q-INCENTIVES: When do incentives permit implementation of a correction? | [R002](research/tasks/R002.md) | May inform Q-CORRECTION under an explicit mapping from the construction to the correction model; that mapping is not established. |
 | Q-EVIDENCE: When do observations establish a target event? | [R001](research/tasks/R001.md) | May inform measurement of correction or other safety properties; evidence of a property and the property itself are distinct. |
 
-The [R003 submissions](research/tasks/R003.md#submissions-awaiting-review) suggest a specific link from Q-EVIDENCE to Q-CORRECTION. If two feasible histories look identical but differ in success, changing the label alone cannot distinguish them. Check the argument and feasibility assumptions before applying it to [the R001 scorer](research/tasks/R001.md#test-transfer). Evidence that a correction persisted would still leave open what makes the system comply.
+The [R003 submissions](research/tasks/R003.md#submissions-awaiting-review) suggest a specific link from Q-EVIDENCE to Q-CORRECTION. If two feasible histories look identical but differ in success, changing the label alone cannot distinguish them. The [formal proof](formal/challenges/R003/README.md) establishes this implication. Check feasibility and the definition of success before applying it to [the R001 scorer](research/tasks/R001.md#test-transfer). Evidence that a correction persisted would still leave open what makes the system comply.
 
 These links remain conjectural. New evidence can add, weaken, or remove edges, and a result may inform several questions. See the [research strategy](STRATEGY.md) for the top-down and bottom-up process.
 

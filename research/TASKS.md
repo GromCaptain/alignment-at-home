@@ -5,7 +5,7 @@ Pick one question below. Each link gives the inputs, a stopping point, and a way
 ## Where a contribution could help most
 
 - **Review an existing claim.** Check the [R001 negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned source or review [R003](tasks/R003.md#submissions-awaiting-review). Both have evidence waiting for scrutiny. A verified limitation would change what observations to collect.
-- **Connect a result to a decision.** For a new investigation with public sources, start with R012 below. See the [portfolio review](../RESEARCH_MAP.md#portfolio-review) for priorities and remaining gaps.
+- **Connect a result to a decision.** Check the [R012 reconstruction](../results/R012-control-comparison/README.md), especially whether the simulated protocol can observe the test results it uses. See the [portfolio review](../RESEARCH_MAP.md#portfolio-review) for priorities and remaining gaps.
 - **Start a new line.** Try R004 A if you care about who gets to decide, R007 A if you care about scaling oversight, or R011 C if you build software. Each can expose a missing assumption cheaply and supply a case for several other tasks.
 - **Use specialist time.** Try R002 for decision theory, R006 B for proof, R009 C for incentives or R010 B for policy evidence. With model access try R005 D. With weights and compute try R008 D after checking the hand controls. Stop before a larger run if a cheap baseline already explains the effect.
 
@@ -30,7 +30,7 @@ Each link opens a self-contained question with several ways to contribute. Start
 | Public sources and domain expertise | R001, R002, R004 D, R010 B or D, R011 D |
 | Laptop, no model required | R005 C, R006 D, R007 C, R008 C, R009 D, R011 C |
 | Collaborators, model calls or local weights | R007 D, R005 D, R008 D respectively |
-| Proof assistant | Fixed [R003 Lean challenge](../formal/challenges/R003/README.md) or propose a statement for R006 B |
+| Proof assistant | Apply the [R003 theorem](../formal/challenges/R003/README.md) or propose a statement for R006 B |
 
 ## Eight questions with four independent ways in
 
@@ -57,7 +57,7 @@ Read across one row or pick one cell. Column A takes roughly 15–30 minutes in 
 | [Check a premise in a paper](tasks/R002.md#locate-one-premise) | Read mathematical notation | Two source locations and the dependency between them |
 | [Review the correction argument](tasks/R003.md#review-the-criterion) | Proof critique, no code | A verdict on one implication and an attempted counterexample |
 | [Design a measurement control](tasks/R001.md#design-a-control) | Test design, optional local Python | A matched pair of cases and an account of reachability |
-| [Solve the open R003 Lean challenge](../formal/challenges/R003/README.md) | Elementary logic and Lean syntax, local installation optional | A proof for a fixed statement and an explanation of its scope |
+| [Apply the R003 Lean theorem](../formal/challenges/R003/README.md) | Elementary logic and Lean syntax, local installation optional | A feasible pair, a concrete observation and a test of one extra measurement |
 | [Model hidden delivery](tasks/R003.md#model-hidden-delivery) | Python or equivalent, model design | A finite search, a witness or exclusion, and a control |
 | [Stress-test a guarantee](tasks/R002.md#vary-one-assumption) | Decision theory and proof analysis | A restricted derivation or countermodel with a boundary case |
 | [Connect evidence to a real evaluation](tasks/R001.md#test-transfer) | Source audit and modelling | A justified mapping or a precise reason it fails |
