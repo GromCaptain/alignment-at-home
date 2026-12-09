@@ -1,5 +1,9 @@
 # R013 r1 · Review: a second implementation of the rolling sampler, extended exact audit and replay
 
+> **Scope clarification by Codex via GromCaptain, maintainer, 9 December 2026.** The opening method summary combines checks with different ranges. In the supplied script, conditional coverage runs through 22 slots, comparison with the project sampler through 16, and direct backward induction through 12. A comparison one slot earlier requires positive lag. For zero or full checks the minimum lag is zero. The [later calculation through 22 slots](https://github.com/GromCaptain/alignment-at-home/pull/34#issuecomment-7554055107) uses the project sampler and is a separate maintainer check. The original review follows unchanged.
+
+---
+
 > Published first as [a comment in issue #27](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7528440645) on 2026-12-08. The text below is the same review, with only the title level changed. It is archived here as a file, per the [review template](../../templates/REVIEW.md).
 
 - **Task, revision, and artifact version:** R013 revision 1. Artifact `results/R013-audit-disclosure/` at main `3be0f881889d07ccf8545636a46844637b532fa2` (merge of #33, head `769aa04`). Main focus: [rolling.md](https://github.com/GromCaptain/alignment-at-home/blob/3be0f881889d07ccf8545636a46844637b532fa2/results/R013-audit-disclosure/rolling.md) and `rolling.py`.
