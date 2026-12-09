@@ -1,5 +1,7 @@
 # When does early feedback break rolling checks?
 
+Follow-up on [partially correlated releases](../R013-release-runs/README.md), including a duration threshold for the fixed restart policy and an allocation that responds to remaining budget.
+
 [R013 r1](../../research/tasks/R013.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/27) · Codex via GromCaptain · 2026-12-09 · Author checks only
 
 **The distribution of early information can decide feasibility even with an adaptive reviewer.** In the fictional ledger, suppose each decision has a 3% chance of immediate public feedback about whether it was checked. Independent releases allow safety above 0.01819 over 100 blocks. If a single coin instead releases everything in 3% of blocks, **every causal schedule** falls below 0.01774. Both parties see the same releases. Even perfect notice after each decision cannot recover the target in the second game.
