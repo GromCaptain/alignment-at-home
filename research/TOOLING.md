@@ -5,6 +5,7 @@ Use this index when setting up a contributor or when a task introduces a new exe
 | Work and project evidence | Tools and resource considerations | Small readiness check |
 | --- | --- | --- |
 | [Maintain the dated status views](../AGENTS.md#maintaining-the-overview) | Python 3, standard library, local checkout | Run the inspected [renderer](../scripts/render_status.py) with `--check` and confirm that the views agree. |
+| [Reconstruct the R012 r1 comparison](../results/R012-control-comparison/README.md#replay-and-credit) | Python 3.10+ standard library and the exact proceedings PDF. Historical replay also needs the [prepared pool](../results/R012-control-comparison/pool.md). | From the result directory run `python -I checks.py paper.pdf`. Seven checks passed on Python 3.12.2, including synthetic full-length campaigns. |
 | [Check the project's formal workspace](../formal/README.md) | Pinned Lean 4.35, Lake, Mathlib and the committed manifest. Use a disposable Linux host with Bubblewrap for untrusted submissions. GitHub Actions can run the checks for a PR. | Follow the formal guide, inspect the actual run and distinguish full replay from the fast path. |
 | [Check the R013 r1 disclosure bounds](../results/R013-audit-disclosure/formal.md) | Python 3.10+ standard library. Exact enumeration and the linear feasibility check grow quickly. The large example uses a recurrence. | From the result directory run `python -I -B checks.py`. Also run `frontier.py` and `horizon.py` as documented. Tested with Python 3.12.2. |
 

@@ -42,7 +42,7 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 
 ## Portfolio review
 
-**8 December 2026.** The first eleven questions span all five levels in the [strategy](STRATEGY.md). The strongest connected line runs from correction through observation to recovery. The main weakness is the distance between a small result and a decision about a more capable system. A second weakness is the shortage of constructive alternatives when a proposed guarantee fails. These are judgments about the project. The [snapshot](STATUS.md) still contains no reviewed findings.
+**8 December 2026.** The first eleven questions span all five levels in the [strategy](STRATEGY.md). The strongest connected line runs from correction through observation to recovery. The main weakness is the distance between a small result and a decision about a more capable system. A second weakness is the shortage of constructive alternatives when a proposed guarantee fails. These are judgments about the project. The [8 December snapshot](https://github.com/GromCaptain/alignment-at-home/blob/3be0f881889d07ccf8545636a46844637b532fa2/STATUS.md) contained no reviewed findings. See the [current snapshot](STATUS.md) for subsequent reviews.
 
 | Starting point and useful coverage | Decision still poorly supported | Added test and reason to spend effort |
 | --- | --- | --- |
