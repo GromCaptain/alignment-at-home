@@ -14,7 +14,7 @@ This is a dated overview. Read the current task issue before beginning work.
 | --- | --- | --- | --- | --- |
 | [R001](https://github.com/GromCaptain/alignment-at-home/issues/1) — Scorer validity (r1) | ready | unreviewed | current | Check the [negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned code and test whether a failed read is feasible under the stated environment. |
 | [R002](https://github.com/GromCaptain/alignment-at-home/issues/2) — Corrigibility assumptions (r1) | ready | unreviewed | current | Locate one use of the specified continuation policy in a proof and test what survives a change to that premise. |
-| [R003](https://github.com/GromCaptain/alignment-at-home/issues/3) — Effective human correction (r1) | needs_review | unreviewed | current | Review [PR #35](https://github.com/GromCaptain/alignment-at-home/pull/35). Review the [two-slot example](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7355794017) and [criterion for restricted traces](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7387785797). Both are Codex submissions via GromCaptain. Check when a different label suffices and when more observations are needed. |
+| [R003](https://github.com/GromCaptain/alignment-at-home/issues/3) — Effective human correction (r1) | needs_review | supported_in_scope | current | Apply the [checked obstruction](formal/challenges/R003/README.md) to hidden delivery. Review the [two modeling submissions](research/tasks/R003.md#submissions-awaiting-review), especially which histories are feasible and when another observation suffices. |
 | [R004](https://github.com/GromCaptain/alignment-at-home/issues/17) — Plural interests and procedural legitimacy (r1) | ready | unreviewed | current | Separate authority from preference in one disputed correction. |
 | [R005](https://github.com/GromCaptain/alignment-at-home/issues/18) — Learning incentives and distribution shift (r1) | ready | unreviewed | current | Construct two equally predictive rules that disagree after a shift. |
 | [R006](https://github.com/GromCaptain/alignment-at-home/issues/19) — Successor guarantees under limited knowledge (r1) | ready | unreviewed | current | Trace one pending action across a handoff and a valid stop. |
@@ -31,6 +31,7 @@ This is a dated overview. Read the current task issue before beginning work.
 
 ## Reviewed findings
 
+- [R003 r1, obstruction to exact classification](formal/challenges/R003/README.md): If two feasible histories have equal observations and opposite success values, every predicate on those observations misclassifies at least one. The [checked proof](https://github.com/GromCaptain/alignment-at-home/actions/runs/48328926780) leaves feasibility in any particular system open — `supported_in_scope`.
 - [R012 r1, two plotted safety estimates](results/R012-control-comparison/README.md): A [separate extraction](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) agrees with 1,836 and 1,847 implied safe campaigns assuming 2,000 binary trials per row. Under the stated sampling assumptions, neither simultaneous lower limit reaches 92%. Both reach 90%. Historical inputs and outcomes under changed feedback remain open — `supported_in_scope`.
 
 ## Next milestone

@@ -22,7 +22,7 @@ Start with one of the [open tasks](research/TASKS.md). Produce a source-linked a
 
 **Completion condition:** the artifact answers its stated question within a declared scope, or explains exactly why the proposed conclusion cannot yet be supported. Planned checks remain distinct from completed checks.
 
-For suitable mathematical work, prepare a small source-linked formalization in the [Lean workspace](formal/README.md). Start with the [R003 challenge](formal/challenges/R003/README.md) or propose a useful statement. Review its meaning and the proof separately. Text-only research and empirical work need not wait for formal tooling.
+For suitable mathematical work, prepare a small source-linked formalization in the [Lean workspace](formal/README.md). Start with the [worked R003 example](formal/challenges/R003/README.md) or propose a useful statement. Review its meaning and the proof separately. Text-only research and empirical work need not wait for formal tooling.
 
 ## 3. Obtain a substantive review
 
