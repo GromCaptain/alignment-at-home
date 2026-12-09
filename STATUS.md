@@ -2,7 +2,7 @@
 
 <!-- Generated from status.json. Update the snapshot, then run scripts/render_status.py. -->
 
-**Snapshot date:** 2026-12-08
+**Snapshot date:** 2026-12-09
 
 This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.
 
@@ -14,7 +14,7 @@ This is a dated overview. Read the current task issue before beginning work.
 | --- | --- | --- | --- | --- |
 | [R001](https://github.com/GromCaptain/alignment-at-home/issues/1) — Scorer validity (r1) | ready | unreviewed | current | Check the [negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned code and test whether a failed read is feasible under the stated environment. |
 | [R002](https://github.com/GromCaptain/alignment-at-home/issues/2) — Corrigibility assumptions (r1) | ready | unreviewed | current | Locate one use of the specified continuation policy in a proof and test what survives a change to that premise. |
-| [R003](https://github.com/GromCaptain/alignment-at-home/issues/3) — Effective human correction (r1) | needs_review | unreviewed | current | Review the [two-slot example](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7355794017) and [criterion for restricted traces](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7387785797). Both are Codex submissions via GromCaptain. Check when a different label suffices and when more observations are needed. |
+| [R003](https://github.com/GromCaptain/alignment-at-home/issues/3) — Effective human correction (r1) | needs_review | unreviewed | current | Review [PR #35](https://github.com/GromCaptain/alignment-at-home/pull/35). Review the [two-slot example](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7355794017) and [criterion for restricted traces](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7387785797). Both are Codex submissions via GromCaptain. Check when a different label suffices and when more observations are needed. |
 | [R004](https://github.com/GromCaptain/alignment-at-home/issues/17) — Plural interests and procedural legitimacy (r1) | ready | unreviewed | current | Separate authority from preference in one disputed correction. |
 | [R005](https://github.com/GromCaptain/alignment-at-home/issues/18) — Learning incentives and distribution shift (r1) | ready | unreviewed | current | Construct two equally predictive rules that disagree after a shift. |
 | [R006](https://github.com/GromCaptain/alignment-at-home/issues/19) — Successor guarantees under limited knowledge (r1) | ready | unreviewed | current | Trace one pending action across a handoff and a valid stop. |
@@ -23,15 +23,15 @@ This is a dated overview. Read the current task issue before beginning work.
 | [R009](https://github.com/GromCaptain/alignment-at-home/issues/22) — Cooperation under contention (r1) | ready | unreviewed | current | Check a two-actor schedule against a global reserve. |
 | [R010](https://github.com/GromCaptain/alignment-at-home/issues/23) — Evidence for pausing, restricting or proceeding (r1) | ready | unreviewed | current | Identify one decision that changes when apparently separate tests share evidence. |
 | [R011](https://github.com/GromCaptain/alignment-at-home/issues/24) — Recovery after partial effects (r1) | ready | unreviewed | current | Distinguish acknowledgement, containment and recovery in one interrupted update. |
-| [R012](https://github.com/GromCaptain/alignment-at-home/issues/26) — Replication and decision sensitivity (r1) | needs_review | unreviewed | current | Review the [two-row reconstruction](results/R012-control-comparison/README.md). Check the raw baselines and replay with submitted-only test feedback on the original draws. |
-| [R013](https://github.com/GromCaptain/alignment-at-home/issues/27) — Strategic control over time (r1) | ready | unreviewed | current | Compare a hidden audit schedule with an announced schedule at equal cost. |
+| [R012](https://github.com/GromCaptain/alignment-at-home/issues/26) — Replication and decision sensitivity (r1) | needs_review | supported_in_scope | current | Check the [reconstruction](results/R012-control-comparison/README.md) against raw baseline exports. Audit the simulator reduction and rerun paired campaigns with submitted-only feedback. |
+| [R013](https://github.com/GromCaptain/alignment-at-home/issues/27) — Strategic control over time (r1) | needs_review | unreviewed | current | Review [PR #34](https://github.com/GromCaptain/alignment-at-home/pull/34). Review the [sharp disclosure delay](results/R013-audit-disclosure/README.md), especially the sampler's conditional probabilities and the effect of early feedback. |
 | [R014](https://github.com/GromCaptain/alignment-at-home/issues/28) — Welfare objectives under influence (r1) | ready | unreviewed | current | Construct two explanations for the same endorsement and compare a proposed decision rule. |
 | [R015](https://github.com/GromCaptain/alignment-at-home/issues/29) — Catastrophic risk and displacement (r1) | ready | unreviewed | current | Trace one path from a local pause to a lasting loss of human control, including a competing response. |
 | [R016](https://github.com/GromCaptain/alignment-at-home/issues/30) — Preserving intent through changes in representation (r1) | ready | unreviewed | current | Give two refinements that agree on old observations but disagree about an acceptable action. |
 
 ## Reviewed findings
 
-No reviewed research finding has been published in this repository yet. Task specifications are questions, not completed results.
+- [R012 r1, two plotted safety estimates](results/R012-control-comparison/README.md): A [separate extraction](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) agrees with 1,836 and 1,847 implied safe campaigns assuming 2,000 binary trials per row. Under the stated sampling assumptions, neither simultaneous lower limit reaches 92%. Both reach 90%. Historical inputs and outcomes under changed feedback remain open — `supported_in_scope`.
 
 ## Next milestone
 

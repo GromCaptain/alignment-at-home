@@ -57,7 +57,28 @@ It decreases through zero for q > 0. Bisect, then search integer u. Only **804**
 
 Dropping the prose rounding condition, enumerating all 0 ≤ t < 804 using just E20 and D20 gives **321**. With these baselines all eleven other curve points also land on the two integer grids, with unique counts. Substituting 5,175,022 and 4,825,713 into the forward scale gives 0.942553416 and 0.834072360. These agree with Table 5 after rounding.
 
-**Unresolved normalization detail.** Bare T would be 21.4%, which rounds to 21%. The [trusted baseline using its labor allowance](https://github.com/rgreenblatt/control-evaluations/blob/f8076e28863a560222ae7ddcc4442118e09d023d/monitoring/experiments_setup_notebook.py#L1711-L1726) would be 0.98 × 21.4% + 0.02 × 53.6% = 22.044%, compatible with the printed 22%. This is a possible explanation. Request the two unscaled baseline counts and the six relevant export records (two anchors, two attack and two honest rows). A different pool, horizon, optimizer or shared normalization can invalidate the inferred raw levels. The safety reversal uses none of those raw levels.
+**What the grid identifies.** Following the [review](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010), we checked every integer pair with 0 ≤ t < u ≤ 1,500, dropping both the analytical anchor and prose rounding. All 13 usefulness intervals admit integer counts for **537 pairs**. Every surviving t is divisible by three. The gaps u − t are 483 (340 pairs), 966 (179) and 1,449 (18). Thus agreement across panels and rows alone leaves even the scale ambiguous. At fixed gap, shifting both endpoints by three adds 20,000 to each total and leaves the difference unchanged. Doubling the gap doubles the implied difference. The reported gain of 174.65 per campaign uses gap 483. Selecting the absolute levels relies on the additional anchor assumptions above.
+
+To repeat the grid check beside `reconstruct.py` with the pinned PDF, run this Python snippet. For each row the smallest possible integer must fit below the upper endpoint.
+
+```python
+from collections import Counter
+from math import ceil, floor
+from pathlib import Path
+from reconstruct import figure, points
+
+rows, _ = points(figure(Path("paper.pdf")))
+print(Counter(
+    (gap, t % 3)
+    for gap in range(1, 1501)
+    for t in range(1501 - gap)
+    if all(ceil((t + gap * lo) * 10**7 / 1500) <=
+           floor((t + gap * hi) * 10**7 / 1500)
+           for _, (lo, hi) in rows.values())
+))
+```
+
+**Unresolved normalization detail.** Bare T would be 21.4%, which rounds to 21%. The [trusted baseline using its labor allowance](https://github.com/rgreenblatt/control-evaluations/blob/f8076e28863a560222ae7ddcc4442118e09d023d/monitoring/experiments_setup_notebook.py#L1711-L1726) would be 0.98 × 21.4% + 0.02 × 53.6% = 22.044%, compatible with the printed 22%. This is a possible explanation. Request the two unscaled baseline counts and the six relevant export records (two anchors, two attack and two honest rows). A different pool, horizon, optimizer or shared normalization can invalidate the inferred raw levels. The safety counts and the ordering of scaled usefulness survive this ambiguity.
 
 ## Which campaign distribution?
 

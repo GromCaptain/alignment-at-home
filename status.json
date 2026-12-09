@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ALIGNMENT@HOME",
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "scope": "This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.",
   "tasks": [
     {
@@ -32,7 +32,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Review the [two-slot example](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7355794017) and [criterion for restricted traces](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7387785797). Both are Codex submissions via GromCaptain. Check when a different label suffices and when more observations are needed."
+      "next_action": "Review [PR #35](https://github.com/GromCaptain/alignment-at-home/pull/35). Review the [two-slot example](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7355794017) and [criterion for restricted traces](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7387785797). Both are Codex submissions via GromCaptain. Check when a different label suffices and when more observations are needed."
     },
     {
       "id": "R004",
@@ -120,19 +120,19 @@
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/26",
       "work_state": "needs_review",
-      "claim_assessment": "unreviewed",
+      "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Review the [two-row reconstruction](results/R012-control-comparison/README.md). Check the raw baselines and replay with submitted-only test feedback on the original draws."
+      "next_action": "Check the [reconstruction](results/R012-control-comparison/README.md) against raw baseline exports. Audit the simulator reduction and rerun paired campaigns with submitted-only feedback."
     },
     {
       "id": "R013",
       "title": "Strategic control over time",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/27",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Compare a hidden audit schedule with an announced schedule at equal cost."
+      "next_action": "Review [PR #34](https://github.com/GromCaptain/alignment-at-home/pull/34). Review the [sharp disclosure delay](results/R013-audit-disclosure/README.md), especially the sampler's conditional probabilities and the effect of early feedback."
     },
     {
       "id": "R014",
@@ -165,6 +165,17 @@
       "next_action": "Give two refinements that agree on old observations but disagree about an acceptable action."
     }
   ],
-  "reviewed_findings": [],
+  "reviewed_findings": [
+    {
+      "title": "R012 r1, two plotted safety estimates",
+      "artifact": "results/R012-control-comparison/README.md",
+      "summary": "A [separate extraction](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) agrees with 1,836 and 1,847 implied safe campaigns assuming 2,000 binary trials per row. Under the stated sampling assumptions, neither simultaneous lower limit reaches 92%. Both reach 90%. Historical inputs and outcomes under changed feedback remain open",
+      "assessment": "supported_in_scope",
+      "evidence": [
+        "https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010",
+        "results/R012-control-comparison/sources.md"
+      ]
+    }
+  ],
   "next_milestone": "Review an R001 or R003 submission. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
 }

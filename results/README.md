@@ -1,8 +1,8 @@
 # Research results
 
-No reviewed result has been published here yet. Current questions are listed in [research/TASKS.md](../research/TASKS.md).
+Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
-Awaiting review · [R012, revision 1. Which protocol clears a 92% campaign safety floor?](R012-control-comparison/README.md) A reconstruction from public aggregates, a test-feedback audit and bounds for repairs.
+[Reviewed in part](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) · [R012, revision 1. Which protocol clears a 92% campaign safety floor?](R012-control-comparison/README.md) A reconstruction from public aggregates, a test-feedback audit and bounds for repairs.
 
 For a substantive result, use a clearly named directory containing a report and the evidence or reproduction instructions it needs. Link the task and exact revision, source versions, assumptions, actual checks, limitations, contributor credit, and applicable rights. The [result template](../templates/RESULT.md) is a starting point.
 
