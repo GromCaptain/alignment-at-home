@@ -1,0 +1,61 @@
+--- drift
+A
+both can drift 8421361/312500000 269483553/10000000000
+fair fixed 22994131/500000000 459882621/10000000000
+r 0 null 0 M 4 fair,tilt,optimal B3 0.275 0.3 0.361111111 optimal B100 grid 333333333333333/1000000000000000 66666666666667/200000000000000
+r 1/250 null 0 M 101/24 fair,tilt,optimal B3 0.272 0.3 0.359101662 optimal B100 grid 81929008118067/250000000000000 327716032472271/1000000000000000
+r 1/200 null 0 M 81/19 fair,tilt,optimal B3 0.27125 0.3 0.358598268 optimal B100 grid 326291782126871/1000000000000000 522066851403/1600000000000
+r 1/100 null 0 M 41/9 fair,tilt,optimal B3 0.2675 0.3 0.356075027 optimal B100 grid 319042897259329/1000000000000000 79760724314833/250000000000000
+r 3/100 null 0 M 43/7 fair,tilt,optimal B3 0.2525 0.2919832 0.345873616 optimal B100 grid 7187049703401/25000000000000 71870497034011/250000000000000
+r 1/10 null 1/2 M None fair,tilt,optimal B3 0.2 0.21675 0.30861244 optimal B100 grid 4831822608431/250000000000000 19327290433757/1000000000000000
+empirical counts proportional to row, n=10000, drift=.01, r 871517/31250000
+optimal x, first to last 1451867201868711/4184549028737422 36628483/93750000 1/2
+fair, tilt, guaranteed 0.254083592 0.2942171840919459 0.34695906103572977
+oracle upper via least informative law 0.37494621371228576
+all fixed x upper, nominal and most favorable at r 0.33377621971070764 0.3525092501728845
+all fixed x robust upper 0.3057851719905622
+B
+both can drift 63240861/2500000000 50592689/2000000000
+fair fixed 396494117/10000000000 198247059/5000000000
+r 0 null 0 M 99 fair,tilt,optimal B3 0.265 0.2221992 0.335553705 optimal B100 grid 91332325584917/1000000000000000 91332325584927/1000000000000000
+r 1/250 null 0 M 499 fair,tilt,optimal B3 0.2615 0.217840768 0.332852036 optimal B100 grid 21877685248607/500000000000000 8751074099447/200000000000000
+r 1/200 null 1/2 M None fair,tilt,optimal B3 0.260625 0.21675 0.332175122 optimal B100 grid 19413532613093/1000000000000000 19413532613129/1000000000000000
+r 1/100 null 101/200 M None fair,tilt,optimal B3 0.2578875 0.215985675 0.330468349 optimal B100 grid 3845339787469/200000000000000 19226698937381/1000000000000000
+r 3/100 null 21/40 M None fair,tilt,optimal B3 0.2470625 0.212941875 0.323718614 optimal B100 grid 9256841755469/500000000000000 18513683510973/1000000000000000
+r 1/10 null 119/200 M None fair,tilt,optimal B3 0.2 0.202458675 0.300998769 optimal B100 grid 16383431882141/1000000000000000 655337275287/40000000000000
+empirical counts proportional to row, n=10000, drift=.01, r 871517/31250000
+optimal x, first to last 1144640093750000/3528206692024961 36628483/93750000 1/2
+fair, tilt, guaranteed 0.24819588284160998 0.2132621976750539 0.3244254641705957
+oracle upper via least informative law 0.35413720246091934
+all fixed x upper, nominal and most favorable at r 0.273784560367465 0.29912539810090455
+all fixed x robust upper 0.25855136903201204
+All strict reversal witnesses verified with stationary channels.
+--- dominance
+covered all 40 mixture intervals, leaves 405 max refinement depth 5
+minimum lower bound 3916549/12500000 strict advantage 1/1000
+oracle regret upper bound 25063712043769/716177800000000
+--- checks
+28 two-slot LP optima and 140 fixed-law tree values
+900 binary uncertainty comparisons
+switching vs fixed 51/160 289/800 53/160
+calibration acceptance, refusal, and uninformative control passed
+shared / independent erasure loss at c=1/10000 533346667/133346667
+336 support classifications, exact clean construction at its endpoint
+9 exact boundary designs attain the lower loss bound
+LP 3 1 2 a 1 normalized loss, optimum and construction 0.9999 1.01
+LP 3 1 2 a 1/2 normalized loss, optimum and construction 0.99995 1.01
+LP 3 1 2 a 2/7 normalized loss, optimum and construction 0.9999714 1.01
+LP 4 1 2 a 1 normalized loss, optimum and construction 0.9998 1.009998
+LP 4 1 2 a 1/2 normalized loss, optimum and construction 0.9999 1.009998
+LP 4 1 2 a 2/7 normalized loss, optimum and construction 0.9999429 1.009998
+LP 4 2 1 a 1 normalized loss, optimum and construction 0.9998 1.0299947
+LP 4 2 1 a 1/2 normalized loss, optimum and construction 0.9999 1.0299947
+LP 4 2 1 a 2/7 normalized loss, optimum and construction 1.0002286 1.0299947
+LP 5 2 2 a 1 normalized loss, optimum and construction 0.9999 1.109984
+LP 5 2 2 a 1/2 normalized loss, optimum and construction 0.99995 1.109984
+LP 5 2 2 a 2/7 normalized loss, optimum and construction 0.9999714 1.109984
+LP 6 2 2 a 1 normalized loss, optimum and construction 0.9998333 1.0699787
+LP 6 2 2 a 1/2 normalized loss, optimum and construction 0.9999167 1.0699787
+6-slot three-symbol channel, construction only 2.6203559222857145e-13
+14 noisy or exact rolling LP optima bracketed
+Completed with assertions enabled.
