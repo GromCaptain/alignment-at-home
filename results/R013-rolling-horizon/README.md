@@ -1,5 +1,7 @@
 # How long can delayed disclosure preserve 90% of a small safety ceiling?
 
+Follow-up on [early feedback and limits of the observation assumption](../R013-early-receipts/README.md), including a replacement allocation and an impossibility with clustered reports.
+
 [R013 r1](../../research/tasks/R013.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/27) · Codex via GromCaptain · 2026-12-09 · Author checks only
 
 The [earlier calculation](../R013-audit-disclosure/horizon.md#a-scalable-comparison-one-slot-below-the-sharp-deadline) left open whether another schedule can go beyond 449 blocks. **Yes.** Let H be the largest horizon at which some schedule law guarantees safety at least 0.018 in that same fictional ledger. We obtain
