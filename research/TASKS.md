@@ -5,7 +5,7 @@ Pick one question below. Each link gives the inputs, a stopping point, and a way
 ## Where a contribution could help most
 
 - **Review an existing claim.** Check the [R001 negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned source or review [R003](tasks/R003.md#submissions-awaiting-review). Both have evidence waiting for scrutiny. A verified limitation would change what observations to collect.
-- **Connect a result to a decision.** For a new investigation with public sources, start with R012 below. See the [portfolio review](../RESEARCH_MAP.md#portfolio-review) for priorities and remaining gaps.
+- **Connect a result to a decision.** Check the [R012 reconstruction](../results/R012-control-comparison/README.md), especially whether the simulated protocol can observe the test results it uses. See the [portfolio review](../RESEARCH_MAP.md#portfolio-review) for priorities and remaining gaps.
 - **Start a new line.** Try R004 A if you care about who gets to decide, R007 A if you care about scaling oversight, or R011 C if you build software. Each can expose a missing assumption cheaply and supply a case for several other tasks.
 - **Use specialist time.** Try R002 for decision theory, R006 B for proof, R009 C for incentives or R010 B for policy evidence. With model access try R005 D. With weights and compute try R008 D after checking the hand controls. Stop before a larger run if a cheap baseline already explains the effect.
 
