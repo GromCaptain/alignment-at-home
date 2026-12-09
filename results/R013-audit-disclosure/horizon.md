@@ -71,7 +71,7 @@ For this particular design the bound is tight even with less disclosure. The fir
 | 10 | 0.00031352 | 0.019065 |
 | 100 | $2.81\times10^{-22}$ | 0.018380 |
 
-[Replay](horizon.py) encloses the ideal comparison recurrence on a $10^{-14}$ rational grid. Monotonicity in the outside option justifies rounding down and up separately after each step. The lower sequence is itself guaranteed by using the rounded-down continuation for the draw. At 449 blocks it still certifies 90% of the single-block ceiling, or safety 0.018. At 450 even the upper enclosure of **this recurrence** falls below 0.018. Whether another design extends that horizon is open here.
+[Replay](horizon.py) encloses the ideal comparison recurrence on a $10^{-14}$ rational grid. Monotonicity in the outside option justifies rounding down and up separately after each step. The lower sequence is itself guaranteed by using the rounded-down continuation for the draw. At 449 blocks it still certifies 90% of the single-block ceiling, or safety 0.018. At 450 even the upper enclosure of **this recurrence** falls below 0.018. A [subsequent construction and upper bound](../R013-rolling-horizon/README.md) extend the horizon with variable group lengths. The comparisons below retain the original design. The follow-up also gives a [changed timing decision](../R013-rolling-horizon/README.md#a-decision-that-changes-at-100-blocks).
 
 Both designs have very high absolute worst-case failure. None of these numbers estimates the safety of a system that also uses scoring, selective routing, imperfect review or a different termination rule.
 
