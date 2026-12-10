@@ -2,6 +2,8 @@
 
 [Overview](README.md) · [Full tables and grounding](recursive-grounding.md) · [Grid](routes.md) · [Tests and a repair](transfer.md)
 
+**Scope update.** The selected-equilibrium qualification below is essential. See the [diagonal obstruction](../R002-review/audit-source.md#a-stronger-quantifier-makes-this-world-impossible), [alternative model](../R002-review/audit-closure.md) and [tests of different lookups](../R002-review/audit-recursive.md).
+
 ## Which claim is at issue?
 
 In [Hudson, arXiv:2510.15395v2, §3.3, p. 7](https://arxiv.org/pdf/2510.15395v2#page=7), Theorem 3.6 starts with a basic goal $G$. In addition to recursive corrigibility it asserts two properties under Condition 1, for each original optimal profile. Write $P=G_P$ for the intermediate penalized goal and $D=G_{RC}$ for the recursive output. For the first property, the policy at $D$ which takes the base distribution of the optimal policy at $P$ and always accepts must be optimal. Call the resulting profile $\pi'$, unchanged elsewhere. The second property as printed is

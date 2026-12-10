@@ -22,7 +22,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Review the [two-path test](results/R002-exact/recursive.md) of Theorem 3.6. Check which active goal the intermediate reward sees against the [Lean witness](results/R002-exact/formal.md)."
+      "next_action": "Try to break the [new closure argument](results/R002-review/audit-closure.md) for Theorem 3.6. The [internal review](results/R002-review/README.md) found a diagonal obstruction in the earlier example."
     },
     {
       "id": "R003",

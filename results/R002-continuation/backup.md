@@ -1,5 +1,7 @@
 # A sampled critic target can favor the route that removes an earlier request
 
+The [review](../R002-review/audit-numerics.md#read-the-sampled-critic-update-literally) checks the arithmetic, paired flags, deduplication and which transitions the printed loop actually processes.
+
 **Implementation test.** At a frozen successor state, split the probability of a base action differently between its two flags while keeping both the base distribution and the total acceptance probability fixed. If both flags read the same rejection value, the ordinary expected base value must stay fixed. A literal sampling interpretation of [Hudson v2, Appendix C, Algorithm 2, lines 11–16, p. 22](https://arxiv.org/pdf/2510.15395v2#page=22) fails that test. In the example below, increasing the batch size keeps the wrong route ahead.
 
 ## What quantity is estimated?
