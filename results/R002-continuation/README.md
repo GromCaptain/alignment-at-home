@@ -2,6 +2,8 @@
 
 [R002, revision 1](../../research/tasks/R002.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/2) · 10 December 2026 · Author checks, awaiting review
 
+**Follow-up on exact scores.** The [second audit](../R002-exact/README.md) separates the direct and recursive transformations, checks what happens on reinstallation and finds a route change under the recursive formula even without estimation errors. The approximation tests below keep their original assumptions.
+
 **Test the continuation used to compare routes.** In Rubi Hudson's [corrigibility transformation, Theorem 3.1](https://arxiv.org/pdf/2510.15395v2#page=5), the two versions of an action share a score. A positive bonus makes accepting a request strictly preferable to rejecting it on that action. Even a very inaccurate shared score preserves this comparison. But increasing the bonus cannot fix a wrong ordering of two *accepting* actions. One can lead away from the opportunity to send a request.
 
 We audited the theorem's claim about a **particular** policy, then varied the continuation value in Algorithm 1. We also found a concrete way to change route rankings when estimating that value. Under independent draws from a frozen policy as read from Algorithm 2, the expected critic target in our fixture favors the costly bypass at **every** permitted batch size. A change to the averaging rule removes that reversal. A [second family](backup.md#does-the-effect-require-a-poor-exploratory-policy) shows that the opportunity for an immediate request can disappear even as successor policies approach optimal behavior, provided the route cost can shrink. The experiment code and learned predictions would be needed to say whether this occurred in the reported runs.

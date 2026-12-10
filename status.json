@@ -22,7 +22,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Review the [continuation audit](results/R002-continuation/README.md). Check how an implementation samples and weights joint actions against the [two-route test](results/R002-continuation/backup.md)."
+      "next_action": "Review the [two-path test](results/R002-exact/recursive.md) of Theorem 3.6. Check which active goal the intermediate reward sees against the [Lean witness](results/R002-exact/formal.md)."
     },
     {
       "id": "R003",
