@@ -2,7 +2,7 @@
 
 Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
-[Protecting the original people](R014-fixed/README.md) · R014 r1, awaiting review. Includes an exact audit from separate records, a lottery solver, a veto frontier and a test that counts people who decline further questions.
+[Protecting the original people](R014-fixed/README.md) · R014 r1, awaiting review. Includes an exact audit from separate records, a lottery solver and protection under changing behavior. For repeated decisions see [which evidence would change the decision](R014-fixed/decisions.md), including private refusal and errors in the meaning of loss.
 
 [When advice changes preferences](R014-advice/README.md) and [what happens after permission](R014-implemented/README.md) · R014 r1, awaiting review. Compare welfare objectives, solve a constrained decision and check whether learning it can protect the same people when their reports change.
 

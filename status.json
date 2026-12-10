@@ -142,7 +142,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Challenge [recognition of deployment](results/R014-fixed/drift-gate.md) or narrow the [limits on cumulative protection](results/R014-fixed/hard.md)."
+      "next_action": "Try to break [protection across repeated decisions](results/R014-fixed/decisions.md) when asking changes behavior or the recorded criterion of loss is wrong."
     },
     {
       "id": "R015",

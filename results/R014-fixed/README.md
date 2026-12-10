@@ -6,6 +6,10 @@ An assistant changes its advice. The same fraction of members now choose each pl
 
 All cases are fictional. The original population is defined before allocation by a potential answer under the entry procedure. The promise concerns expected welfare within that fixed group. An individual may lose. Fresh permission, effective return of both options and a legitimate independent reference remain assumptions. Read the [choice of welfare objective](../R014-advice/README.md) before treating a numerical improvement as desirable.
 
+## When the same person faces several decisions
+
+Start with [which evidence would change the decision?](decisions.md). In one example a reported 79.3% risk hides 86.5% for an original group. Even every untagged trajectory and all the local tables by group can agree. The [solver](long.md) finds a policy that survives every compatible history. The [private audits](private.md) price learning enough to change it. Two limits matter even with excellent records. [Asking can change the report](asking.md), and [the recorded definition of loss can be mistaken](mistakes.md).
+
 ## Can we dispense with membership labels?
 
 Yes, if we can [change what gets implemented](universal.md). Require an independent check against a pre-existing plan. Count protected faults and ordinary misses separately. Under explicit rate bounds, **every** pre-draw group of mass at least half gains in expectation, even against a fallback that knows each protected outcome. This covers the original members only while they are represented at that size. See the [sharp proof](gate-formal.md) and [limits for smaller groups](coverage.md).
@@ -56,6 +60,22 @@ From this directory use Python 3.10+ and the standard library with assertions en
 | `python -I -B fast.py` | Faster rule and limits on clean histories. |
 | `python -I -B hard.py` | Two adverse changes constrain progress. |
 | `python -I -B study.py` | Replay controls for both sequential rules. |
+
+### Repeated decisions
+
+Use the same Python command in this directory with these filenames. Each runs its checks without arguments.
+
+| File | What to check |
+| --- | --- |
+| [long.py](long.md) and [long_audit.py](long-audit.md) | Worst trajectories, policy optimization and original label costs. |
+| [private.py](private.md) and [horizon.py](horizon.md) | Sharp private reply and history caps under different restrictions. |
+| [collect.py and audit.py](collect.md) | Collection policy, message allocation and ordered replay. |
+| [asking.py](asking.md) and [ask_cost.py](ask-cost.md) | Measurement effects, refusal and enrollment near the limit. See the [Lean guide](question-formal.md). |
+| [fresh.py](fresh.md) and [paired.py](paired.md) | Private studies without exact historical tables. |
+| [mistakes.py](mistakes.md) | Joint error in the original group and the assessment of loss. |
+| [crosscheck.py](crosscheck.py) | Compare independent constructions of the same population, private factors and both planning reductions. |
+
+### Two-stream replay
 
 For a fictional partial record, save `{"design":"cap","protected":"","trial":""}` as UTF-8 and pass its path to study.py. Choose cap or mean at the outset. Append one 0 or 1 to the requested stream per step. A terminal output ends that simulation. The script cannot check permissions or the data assumptions.
 
