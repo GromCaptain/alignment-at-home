@@ -2,6 +2,8 @@
 
 Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
+[When can a human use the last free slot?](R009-reserve/README.md) · R009 r1, awaiting review. Includes an exact admission test, [recovery after two losses](R009-reserve/recovery/README.md) and a [pause that arrives earlier yet allows more effects](R009-reserve/recovery/proxy_probe.md).
+
 [How close can inspection get to the minimum?](R008-cost/README.md) · R008 r1, awaiting review. Includes a resumable audit, the price of one unlocated mistake, three transfer tests and an exploratory exact match on edited captions.
 
 [Can a monitor catch mistakes when we do not know the shortcuts?](R008-transfer/README.md) · R008 r1, awaiting review. Includes hidden evaluations, shared errors on English inference and [exact inspection prices](R008-transfer/optimum.md) for protecting unnamed groups.
