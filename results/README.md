@@ -11,6 +11,7 @@ Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 * [Quorum decisions](R006-quorum/README.md) counts first crossings from old and new votes.
 * [Protection from the first request](R006-intent/README.md) gives exposure certificates, delay limits and algorithms for placing checks.
 * [Recursive delegation](R006-branching/README.md) gives exact bounds through unbounded generations, tests returns of authority and relates delay to growth.
+* [Shared resources and joint effects](R006-joint/README.md) tests which observation lets a successor resume service with a tighter stop guarantee. It includes a guide to the preceding results.
 
 [Reviewed in part](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) · [R012, revision 1. Which protocol clears a 92% campaign safety floor?](R012-control-comparison/README.md) A reconstruction from public aggregates, a test-feedback audit and bounds for repairs.
 
