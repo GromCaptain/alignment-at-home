@@ -1,4 +1,5 @@
 -- SPDX-License-Identifier: Apache-2.0
+import AlignmentAtHome.R002
 import AlignmentAtHome.R003
 import AlignmentAtHome.R007AllClear
 import AlignmentAtHome.R006
