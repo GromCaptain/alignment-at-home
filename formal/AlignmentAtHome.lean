@@ -18,5 +18,7 @@ import AlignmentAtHome.R006Joint
 import AlignmentAtHome.R013
 import AlignmentAtHome.Smoke
 import AlignmentAtHome.R012
+import AlignmentAtHome.R014
+import AlignmentAtHome.R014Cap
 import AlignmentAtHome.R016Translation
 import AlignmentAtHome.R016Summary
