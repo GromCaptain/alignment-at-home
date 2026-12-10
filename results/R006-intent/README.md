@@ -2,6 +2,8 @@
 
 [R006 revision 1](../../research/tasks/R006.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/19) · [Previous quorum result](https://github.com/GromCaptain/alignment-at-home/tree/c77adb5b3028a38267f0d3825b9eecb1e7289095/results/R006-quorum) · 2026-12-10 · Awaiting review
 
+Follow-up, awaiting review · [Arbitrarily many generations of delegation](../R006-branching/README.md)
+
 A successor can truthfully promise zero new entries after confirmation while doing every outstanding job the human tried to cancel. Ask for three counts at the actual irreversible effect.
 
 | Start counting at | What the operator needs |

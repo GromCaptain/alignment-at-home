@@ -10,6 +10,7 @@ Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 * [Emergency takeover](R006-failover/README.md) treats missing outcomes, surviving evidence and delayed registration.
 * [Quorum decisions](R006-quorum/README.md) counts first crossings from old and new votes.
 * [Protection from the first request](R006-intent/README.md) gives exposure certificates, delay limits and algorithms for placing checks.
+* [Recursive delegation](R006-branching/README.md) gives exact bounds through unbounded generations, tests returns of authority and relates delay to growth.
 
 [Reviewed in part](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) · [R012, revision 1. Which protocol clears a 92% campaign safety floor?](R012-control-comparison/README.md) A reconstruction from public aggregates, a test-feedback audit and bounds for repairs.
 

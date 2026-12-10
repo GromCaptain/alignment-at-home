@@ -4,6 +4,7 @@ import AlignmentAtHome.R006
 import AlignmentAtHome.R006Recovery
 import AlignmentAtHome.R006Quorum
 import AlignmentAtHome.R006Intent
+import AlignmentAtHome.R006Branching
 import AlignmentAtHome.R013
 import AlignmentAtHome.Smoke
 import AlignmentAtHome.R012
