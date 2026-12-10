@@ -142,7 +142,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [two-order experiment](results/R014-advice/orders.md). Can the protected choice be measured and refusal honored under the [decision rule](results/R014-advice/README.md)?"
+      "next_action": "Check [who stays protected](results/R014-implemented/moving.md). Can a [comparison across announcements](results/R014-implemented/bridge.md) detect enough switches without compromising refusal?"
     },
     {
       "id": "R015",

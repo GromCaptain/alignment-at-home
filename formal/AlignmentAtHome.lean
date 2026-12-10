@@ -21,5 +21,8 @@ import AlignmentAtHome.Smoke
 import AlignmentAtHome.R012
 import AlignmentAtHome.R014
 import AlignmentAtHome.R014Cap
+import AlignmentAtHome.R014Implemented
+import AlignmentAtHome.R014Barrier
+import AlignmentAtHome.R014Moving
 import AlignmentAtHome.R016Translation
 import AlignmentAtHome.R016Summary
