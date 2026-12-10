@@ -20,6 +20,8 @@ Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
 [When should a second reviewer change a decision?](R007-audit/README.md) · R007 r1, awaiting review. A paired pilot, [archived judgments and a decision calculator](R007-audit/archive/README.md), with Lean limits on batch release and accuracy conditional on issuing a claim.
 
+[When can a log certify correction?](R003-review-vladmesh/README.md) · R003 r1. The review checks the two-slot criterion on known feasible sets. The [hidden delivery model](R003-hidden-delivery/README.md) separates matching actions from evidence of receipt. Both contributions are by vladmesh via paseka-agent.
+
 [Checked proof](../formal/challenges/R003/README.md) · R003 r1. When can two histories rule out every exact label on a log? The result is conditional on both histories being feasible.
 
 [How much work can finish after a human stop?](R006-stop/README.md) · R006 r1. All parts await review. The first study bounds late effects under delegation and asks when logs can establish compliance.

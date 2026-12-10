@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ALIGNMENT@HOME",
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "scope": "This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.",
   "tasks": [
     {
@@ -32,7 +32,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Apply the [checked obstruction](formal/challenges/R003/README.md) to hidden delivery. Review the [two modeling submissions](research/tasks/R003.md#submissions-awaiting-review), especially which histories are feasible and when another observation suffices."
+      "next_action": "[Test a concrete log](research/tasks/R003.md#test-a-concrete-log) against the [hidden delivery model](results/R003-hidden-delivery/README.md). Can the same record arise with and without delivery when both actions match?"
     },
     {
       "id": "R004",
@@ -178,6 +178,16 @@
       ]
     },
     {
+      "title": "R003 r1, exact labels in the binary two-slot model",
+      "artifact": "results/R003-review-vladmesh/README.md",
+      "summary": "The [review](https://github.com/GromCaptain/alignment-at-home/pull/55) checks all 255 nonempty feasible sets. Given the complete set, the target and first action admit an exact label in 143 cases. First-action agreement itself works in 63. A sample can miss a conflicting pair",
+      "assessment": "supported_in_scope",
+      "evidence": [
+        "https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7387785797",
+        "https://github.com/GromCaptain/alignment-at-home/pull/55"
+      ]
+    },
+    {
       "title": "R012 r1, two plotted safety estimates",
       "artifact": "results/R012-control-comparison/README.md",
       "summary": "A [separate extraction](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) agrees with 1,836 and 1,847 implied safe campaigns assuming 2,000 binary trials per row. Under the stated sampling assumptions, neither simultaneous lower limit reaches 92%. Both reach 90%. Historical inputs and outcomes under changed feedback remain open",
@@ -199,5 +209,5 @@
       ]
     }
   ],
-  "next_milestone": "Review an R001 or R003 submission. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
+  "next_milestone": "Review the R001 scorer audit or test the R003 criterion on a concrete log. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
 }
