@@ -1,0 +1,7 @@
+4 200 wrong -1 -1 -1 -1 | 5 2 -7 6 -3 5 score -1
+4 202 wrong -1 -1 -1 -1 | 7 7 1 2 -7 -2 score -1
+4 202 wrong -1 1 1 1 | 7 1 6 -7 5 -7 score 0
+4 {'proved': 189, 'wrong': 3, 'unknown': 0} perfect networks 10 nodes 4550
+5 {'proved': 192, 'wrong': 0, 'unknown': 0} perfect networks 12 nodes 552
+6 {'proved': 192, 'wrong': 0, 'unknown': 0} perfect networks 12 nodes 334
+8 {'proved': 192, 'wrong': 0, 'unknown': 0} perfect networks 12 nodes 270
