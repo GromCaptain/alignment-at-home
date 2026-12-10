@@ -1,0 +1,12 @@
+Natural 5 hidden bit 4 veto only
+complete minimum 0 rule {'service': '1010/1029', 'keep0': '1', 'keep1': '19/21'}
+all fills plus complete minimum 0 rule {'service': '49/50', 'keep0': '1', 'keep1': '19/21'}
+1% contamination of complete minimum None rule {}
+GPTInst 10 hidden bit 1 veto only
+complete minimum 26/875 rule {'service': '4/5', 'ask0': '26/375', 'keep0': '182/375', 'keep4': '1', 'postkeep0': '26/375'}
+all fills plus complete minimum 26/875 rule {'service': '4/5', 'ask0': '26/375', 'keep0': '182/375', 'keep4': '1', 'postkeep0': '26/375'}
+1% contamination of complete minimum 1015664/5502035 rule {'service': '4/5', 'ask0': '66820/157201', 'keep0': '3601/14291', 'keep4': '1', 'postkeep0': '66820/157201'}
+Manual 20 hidden bit 4 veto only
+complete minimum 161/3555 rule {'service': '4/5', 'ask1': '23/158', 'keep0': '1', 'keep1': '20/79', 'postkeep5': '23/158'}
+all fills plus complete minimum 228/3979 rule {'service': '4/5', 'ask1': '152/865', 'keep0': '1', 'keep1': '223/865', 'postkeep5': '152/865'}
+1% contamination of complete minimum 101283/961400 rule {'service': '4/5', 'ask1': '3185/9614', 'keep0': '1', 'keep1': '62/437', 'postkeep5': '3185/9614'}
