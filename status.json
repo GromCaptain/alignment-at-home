@@ -142,7 +142,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check [who stays protected](results/R014-implemented/moving.md). Can a [comparison across announcements](results/R014-implemented/bridge.md) detect enough switches without compromising refusal?"
+      "next_action": "Challenge the [stable marker](results/R014-fixed/marker.md) or test whether the [second question](results/R014-fixed/challenge.md) can miss switches despite agreement."
     },
     {
       "id": "R015",
