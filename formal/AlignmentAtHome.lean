@@ -10,6 +10,9 @@ import AlignmentAtHome.R003
 import AlignmentAtHome.R007AllClear
 import AlignmentAtHome.R007Conditional
 import AlignmentAtHome.R008Audit
+import AlignmentAtHome.R009
+import AlignmentAtHome.R009Calendar
+import AlignmentAtHome.R009Restart
 import AlignmentAtHome.R006
 import AlignmentAtHome.R006Recovery
 import AlignmentAtHome.R006Quorum

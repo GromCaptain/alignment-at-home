@@ -89,10 +89,10 @@
       "title": "Cooperation under contention",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/22",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check a two-actor schedule against a global reserve."
+      "next_action": "Review the [interrupted pause test](results/R009-reserve/recovery/proxy.md) and the earlier receipt with more effects. Can a shared outage delay recovery while ordinary work continues?"
     },
     {
       "id": "R010",
