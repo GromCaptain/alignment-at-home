@@ -1,5 +1,7 @@
 # When a network can read the right answer and still choose the wrong one
 
+Follow-up on English inference. [Can a monitor catch mistakes when we do not know the shortcuts?](../R008-transfer/README.md)
+
 [R008 r1](../../research/tasks/R008.md) · [R005 r1](../../research/tasks/R005.md) · [R007 r1 application](votes.md) · 10 December 2026 · Awaiting review
 
 **Test joint failures before trusting a monitor.** We trained small

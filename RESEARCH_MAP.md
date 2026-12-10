@@ -30,7 +30,7 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 | [R005](research/tasks/R005.md) | Learning incentives and distribution shift | [Joint cue reversals](results/R008-monitor/dose.md) changed generalization in small networks. Long-run goal stability remains open. |
 | [R006](research/tasks/R006.md) | Successor guarantees under limited knowledge | Finite handoffs and an idealized register. Future successors may lack a common enforcement point. |
 | [R007](research/tasks/R007.md) | Correlated review errors and scarce expert attention | [Pilot and archived decisions](results/R007-audit/README.md) with perfect reference lookup. Test real adjudication costs and authority. |
-| [R008](research/tasks/R008.md) | Causal evidence for monitoring | [A perfect decoder can fail a causal test](results/R008-monitor/fidelity.md). Transfer across tasks remains open. |
+| [R008](research/tasks/R008.md) | Causal evidence for monitoring | [Hidden access missed its transfer target](results/R008-transfer/README.md). Check [shared mistakes](results/R008-transfer/panel.md) and the [price of protecting unnamed groups](results/R008-transfer/optimum.md). |
 | [R009](research/tasks/R009.md) | Cooperation under contention | Two or more actors sharing one resource. Institutional enforcement is a separate assumption. |
 | [R010](research/tasks/R010.md) | Evidence for pausing, restricting or proceeding | Hypothetical training and release decisions. Public audits can test premises. |
 | [R011](research/tasks/R011.md) | Recovery after partial effects | One interrupted service and optional implementation audit. Recovery depends on the recipient. |
@@ -72,7 +72,7 @@ Revisit these choices after the first substantive review or reconstruction, or s
 These are proposed tests. No dependency below has been established by the project.
 
 - **Who can change an objective, and will the change stick?** Work down from R004 authority through R003 delivery to R006 delegation. Work back from an R011 crash trace. If effects survive cancellation, a promise of eventual compliance may be too weak. R009 asks whether even compliant actors leave capacity to intervene.
-- **Change training or improve oversight?** The [paired R005 and R008 study](results/R008-monitor/README.md) tests both on the same examples. Try hiding a cue from the experimenter and compare an input baseline with hidden access. In R007, [checking the labels](results/R008-monitor/audit.md) can require most of the pool. Price that evidence in a fresh trial.
+- **Change training or improve oversight?** The [paired R005 and R008 study](results/R008-monitor/README.md) tests both on the same examples. With [unfamiliar evaluations](results/R008-transfer/README.md), even confident readers can share mistakes. Try a capable open-weight model on fresh text. Compare changing its answers with buying independent judgments. Specify which groups need protection before [pricing those checks](results/R008-transfer/optimum.md).
 - **Would better evidence change a consequential decision?** Start with R010 and specify who could still act. Then trace a concrete R001 label or a shared R007 error back into the decision under alternative assumptions. If the decision is insensitive, redirect measurement effort.
 
 See the [task index](research/TASKS.md) for small contributions and a comparison of individual and collaborative review.

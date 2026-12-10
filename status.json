@@ -82,7 +82,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [two-pair obstruction](results/R008-monitor/fidelity.md). Compare a context-dependent edit and an input baseline on a new shift."
+      "next_action": "Check [transfer and shared mistakes](results/R008-transfer/README.md) or the [inspection prices](results/R008-transfer/optimum.md). Compare hidden access with fitted scores on fresh, independently judged text."
     },
     {
       "id": "R009",
