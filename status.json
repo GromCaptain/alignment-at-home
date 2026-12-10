@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [quorum bounds](results/R006-quorum/README.md). How much can finish from the first stop signal if the final writer stalls?"
+      "next_action": "Check the [request bounds](results/R006-intent/README.md). Can a successor certify the graph and delay assumptions across retries and dynamically spawned work?"
     },
     {
       "id": "R007",

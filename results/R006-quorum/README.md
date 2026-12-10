@@ -2,6 +2,8 @@
 
 [R006 revision 1](../../research/tasks/R006.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/19) · 2026-12-10 · Awaiting review
 
+Follow-up, awaiting review · [Protection from the first request](../R006-intent/README.md)
+
 A stop acknowledgement from a majority can coexist with a later irreversible decision, even if every winning vote set intersects that majority. A voter can acknowledge freeze **after** contributing its share of a still incomplete decision. If the last required share arrives elsewhere later, the threshold crosses after registration.
 
 **Decision for the operator.** First identify the event that actually matters. If accumulating durable approvals makes an effect final, include old partial approvals when certifying a stop. A reply count alone can miss all the exposure. With full responder records one can compute a sharp bound. With control over the original assignment of voters one can reduce the worst bound, at a service cost outside the promised outage range. Neither route generally gives a strict stop when one voter can remain unreachable.

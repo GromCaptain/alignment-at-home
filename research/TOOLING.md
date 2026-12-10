@@ -4,6 +4,7 @@ Use this index when setting up a contributor or when a task introduces a new exe
 
 | Work and project evidence | Tools and resource considerations | Small readiness check |
 | --- | --- | --- |
+| [Bound R006 effects from a request](../results/R006-intent/README.md#replay) | Python 3.11+ with SQLite, temporary storage and child processes for the latch experiment. | Start with `python -I check_width.py` in the result directory. See the report for the delay, placement and threshold checks. |
 | [Check R006 quorum decisions](../results/R006-quorum/README.md#replay-and-provenance) | Python 3.11+ with SQLite, temporary storage and child processes. | Run `python -I design.py` and `python -I replicas.py` in the result directory. Allow about a minute for the latter on the author setup. |
 | [Test R006 emergency takeover](../results/R006-failover/README.md#replay-and-credit) | Python 3.11+ with SQLite, child processes and temporary storage. The new proof uses the pinned Lean toolchain. | Run `python -I ledger.py` for two-process contention and abrupt exits. One author run took about 17 seconds. |
 | [Replay R006 migration](../results/R006-handoff/README.md#executable-evidence) | Python 3.11+ with SQLite error codes and writable temporary storage. Tested on CPython 3.12.2 and SQLite 3.43.1. | Run `python -I handoff.py` in the result directory to check writer exclusion and both transfers. |
