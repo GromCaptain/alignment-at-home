@@ -4,6 +4,8 @@ Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
 [When accepting agents avoid a request](R002-continuation/README.md) · R002 r1, awaiting review. Includes the source audit, a test of the sampled continuation value, a gridworld reconstruction and a Lean proof of the local margin condition.
 
+[When should a second reviewer change a decision?](R007-audit/README.md) · R007 r1, awaiting review. A paired pilot, exact audit allocations and a Lean limit on releasing a whole batch under hidden errors.
+
 [Checked proof](../formal/challenges/R003/README.md) · R003 r1. When can two histories rule out every exact label on a log? The result is conditional on both histories being feasible.
 
 [How much work can finish after a human stop?](R006-stop/README.md) · R006 r1. All parts await review. The first study bounds late effects under delegation and asks when logs can establish compliance.
