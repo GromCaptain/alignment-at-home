@@ -1,0 +1,53 @@
+name: R016 BagIt reference experiment
+
+on:
+  push:
+    branches: [r016/test-receipts-across-bagit-migrations]
+    paths: [.github/workflows/r016-bagit-replay.yml]
+  pull_request:
+    types: [opened]
+    branches: [main]
+    paths: [.github/workflows/r016-bagit-replay.yml]
+
+permissions: {}
+
+jobs:
+  compare:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch and verify the two public inputs
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p study/vendor/bagit-1.9.0.dist-info
+          git init --bare --quiet review.git
+          git -C review.git fetch --quiet --depth=1 --no-tags https://github.com/GromCaptain/alignment-at-home.git "$GITHUB_SHA"
+          for file in bagit_fixture.py compare_validator.py; do
+            git -C review.git cat-file blob "$GITHUB_SHA:results/R016-translation/bagit/$file" > "study/$file"
+          done
+          curl --fail --silent --show-error --retry 2 -o release.tar.gz https://files.pythonhosted.org/packages/a1/a0/8866b4c6f894af0eb10e4964157f3241dd4117700fc010e7825471d51a13/bagit-1.9.0.tar.gz
+          echo '9455006c2d1df88be95ec1fccabc5ea623389589ea4c85b3d85bd256f29d7656  release.tar.gz' | sha256sum -c
+          tar -xOzf release.tar.gz bagit-1.9.0/bagit.py > study/vendor/bagit.py
+          tar -xOzf release.tar.gz bagit-1.9.0/PKG-INFO > study/vendor/bagit-1.9.0.dist-info/METADATA
+          cd study
+          echo '1c851d04fb8ebdc28e5ad2ffc484569575a1f3922ed83abccd61edd3ee26f80a  vendor/bagit.py' | sha256sum -c
+          echo 'b84d5db1978c95fb1aebca7bcbde82d1c8d644ebe2849d3c7c08778c6d7e7b67  vendor/bagit-1.9.0.dist-info/METADATA' | sha256sum -c
+          sha256sum bagit_fixture.py compare_validator.py
+      - name: Compare eight generated bags without network or credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v bwrap; then
+            sudo apt-get update -qq
+            sudo apt-get install -y bubblewrap
+          fi
+          bwrap --unshare-all --die-with-parent --new-session --clearenv \
+            --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+            --symlink usr/bin /bin --dir /etc --dev /dev --proc /proc --tmpfs /tmp \
+            --ro-bind "$RUNNER_TEMP/study" /study --chdir /tmp \
+            --setenv PATH /usr/bin --setenv HOME /tmp \
+            /usr/bin/python3 -I -S -B -c 'import sys,runpy; sys.path.insert(0,"/study/vendor"); runpy.run_path("/study/compare_validator.py",run_name="__main__")'
