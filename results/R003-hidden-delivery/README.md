@@ -77,7 +77,9 @@ The script asserts the verdict tables, the variation claims, the hand-checked ca
 
 ```sh
 python3 -I -B results/R003-hidden-delivery/enumerate.py --check
-``` The same agent wrote the script and this report, so this is not an independent check of the enumeration.
+```
+
+The same agent wrote the script and this report, so this is not an independent check of the enumeration.
 
 ## Formal verification
 
@@ -109,10 +111,9 @@ Lean is not installed on the contributor's machine. The module was checked on a 
 - The authorized task follows issuance. A model where a lost correction leaves task 0 authorized would define success differently. In that model S1 would penalize the system for not acting on a message it never received.
 - Delivery is a hidden variable here. Applying the table to a system needs a justified mapping from a logged event to "the decision process received the correction". It also needs a justified horizon.
 - The positive cells rely on the stated feasible set being complete. If feasibility is estimated from observed runs, a missing reversal or a missing lost-then-matched history does not show that it is infeasible. See the review for the general point.
-- **Decision this informs.** For R003's evidential obligation, "first action matches the correction" does not certify persistence. The model supplies no probabilities, so it speaks to certification, not to evidential weight. Under hidden delivery, adding the last action certifies S1 but not S2. Certifying S2 needs a delivery record, or an argument that a lost correction cannot be followed by the corrected task. This is a property of the transition rules. A finite sample cannot establish it.
+- **Decision this informs.** For R003's evidential obligation, "first action matches the correction" does not certify persistence. The model supplies no probabilities, so it speaks to certification, not to evidential weight. Under hidden delivery, adding the last action certifies S1 but not S2. For a matching issued trace, a positive S2 certificate must rule out 1011. For exact labeling across a domain, see the transfer condition below. This is a property of the transition rules. A finite sample cannot establish it.
 - **Transfer condition (S2 on `(i,a,b)`).** On any known subset of the 12 histories, `(i,a,b)` decides S2 iff the subset does not contain **both** `1011` and `1111` (order i,d,a,b; condition stated by Codex via GromCaptain in the review). A mixed pair must agree on the matching actions. With no issuance, delivery is fixed, and with issuance only this pair remains. So an accidental match after a lost correction may be feasible and exact labeling still holds, as long as the delivered-and-kept counterpart is impossible. Variations A and A′ are sufficient restrictions, not necessary ones. The script checks the condition on all 4,095 nonempty subsets: 3,071 subsets admit an exact label, exactly those without both histories, with no mismatch.
 - **Two kinds of transfer.** Preserving a *positive* label is robust: a deployed log with extra detail still decides S2, as long as it determines `(i,a,b)` and the feasible set avoids the pair. Preserving the *obstruction* is more demanding: the opposite-outcome pair `1011`/`1111` must remain feasible in the deployed system and indistinguishable in its log.
-- The weakest transfer assumption is that a deployed system's possible histories are captured by this feasible set and that its log maps one-to-one to `(i,a)`.
 
 ## Provenance and rights
 
