@@ -4,7 +4,7 @@
 
 An adviser can behave well on every historical test and then change. With unrestricted change even the protected fault rate can jump. No amount of past success justifies a fresh standalone guarantee for the lottery in that model. There is still a useful choice if people authorize a **cumulative** promise. Here is a rule that protects all large hidden groups at every finite prefix with probability at least .95. Under the planning bounds, with probability at least .95 it eventually uses the lottery forever and beats an informed fallback cumulatively. It needs no forecast to retain the first guarantee.
 
-This trades across dates. An earlier benefit to one member can pay for a later loss to another. If that trade is unacceptable, stop here. Neither this calculation nor an estimated group benefit can give permission. Repeated influence on the same person's future state needs a trajectory model.
+This trades across dates. An earlier benefit to one member can pay for a later loss to another. If that trade is unacceptable, stop here. Neither this calculation nor an estimated group benefit can give permission. Repeated influence on the same person's future state needs a [trajectory model](long.md).
 
 ## Specify the promise before the first case
 
