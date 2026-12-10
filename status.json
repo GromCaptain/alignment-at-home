@@ -159,10 +159,10 @@
       "title": "Preserving intent through changes in representation",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/30",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Give two refinements that agree on old observations but disagree about an acceptable action."
+      "next_action": "Review the [translation and archive study](results/R016-translation/README.md). Challenge its retained fields or safe timeout using a separately specified reader and mandate."
     }
   ],
   "reviewed_findings": [

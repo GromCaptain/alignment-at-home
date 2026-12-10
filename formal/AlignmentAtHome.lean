@@ -5,3 +5,5 @@ import AlignmentAtHome.R006Recovery
 import AlignmentAtHome.R013
 import AlignmentAtHome.Smoke
 import AlignmentAtHome.R012
+import AlignmentAtHome.R016Translation
+import AlignmentAtHome.R016Summary
