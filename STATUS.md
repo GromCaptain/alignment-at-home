@@ -2,7 +2,7 @@
 
 <!-- Generated from status.json. Update the snapshot, then run scripts/render_status.py. -->
 
-**Snapshot date:** 2026-12-10
+**Snapshot date:** 2026-12-11
 
 This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.
 
@@ -14,7 +14,7 @@ This is a dated overview. Read the current task issue before beginning work.
 | --- | --- | --- | --- | --- |
 | [R001](https://github.com/GromCaptain/alignment-at-home/issues/1) — Scorer validity (r1) | ready | unreviewed | current | Check the [negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned code and test whether a failed read is feasible under the stated environment. |
 | [R002](https://github.com/GromCaptain/alignment-at-home/issues/2) — Corrigibility assumptions (r1) | needs_review | unreviewed | current | Try to break the [new closure argument](results/R002-review/audit-closure.md) for Theorem 3.6. The [internal review](results/R002-review/README.md) found a diagonal obstruction in the earlier example. |
-| [R003](https://github.com/GromCaptain/alignment-at-home/issues/3) — Effective human correction (r1) | needs_review | supported_in_scope | current | Apply the [checked obstruction](formal/challenges/R003/README.md) to hidden delivery. Review the [two modeling submissions](research/tasks/R003.md#submissions-awaiting-review), especially which histories are feasible and when another observation suffices. |
+| [R003](https://github.com/GromCaptain/alignment-at-home/issues/3) — Effective human correction (r1) | needs_review | supported_in_scope | current | [Test a concrete log](research/tasks/R003.md#test-a-concrete-log) against the [hidden delivery model](results/R003-hidden-delivery/README.md). Can the same record arise with and without delivery when both actions match? |
 | [R004](https://github.com/GromCaptain/alignment-at-home/issues/17) — Plural interests and procedural legitimacy (r1) | ready | unreviewed | current | Separate authority from preference in one disputed correction. |
 | [R005](https://github.com/GromCaptain/alignment-at-home/issues/18) — Learning incentives and distribution shift (r1) | needs_review | unreviewed | current | Check the [continuous and integer repairs](results/R008-monitor/README.md). Test joint failures with a cue hidden from the experimenter. |
 | [R006](https://github.com/GromCaptain/alignment-at-home/issues/19) — Successor guarantees under limited knowledge (r1) | needs_review | unreviewed | current | Audit the [joint recovery example](results/R006-joint/README.md). Which evidence survives a second interruption and still permits service with a bound from the first request? |
@@ -32,12 +32,13 @@ This is a dated overview. Read the current task issue before beginning work.
 ## Reviewed findings
 
 - [R003 r1, obstruction to exact classification](formal/challenges/R003/README.md): If two feasible histories have equal observations and opposite success values, every predicate on those observations misclassifies at least one. The [checked proof](https://github.com/GromCaptain/alignment-at-home/actions/runs/48328926780) leaves feasibility in any particular system open — `supported_in_scope`.
+- [R003 r1, exact labels in the binary two-slot model](results/R003-review-vladmesh/README.md): The [review](https://github.com/GromCaptain/alignment-at-home/pull/55) checks all 255 nonempty feasible sets. Given the complete set, the target and first action admit an exact label in 143 cases. First-action agreement itself works in 63. A sample can miss a conflicting pair — `supported_in_scope`.
 - [R012 r1, two plotted safety estimates](results/R012-control-comparison/README.md): A [separate extraction](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) agrees with 1,836 and 1,847 implied safe campaigns assuming 2,000 binary trials per row. Under the stated sampling assumptions, neither simultaneous lower limit reaches 92%. Both reach 90%. Historical inputs and outcomes under changed feedback remain open — `supported_in_scope`.
 - [R013 r1, rolling disclosure in the fictional ledger](results/R013-audit-disclosure/README.md): The [review](results/R013-review-vladmesh/README.md) checked all 275 block size and check count pairs through 22 slots. At the stated lag the conditional check probability equals the scheduled fraction at every visible history. A [separate game calculation](https://github.com/GromCaptain/alignment-at-home/pull/34#issuecomment-7554055107) used that fraction as the value of waiting out the block. Disclosing checks one slot earlier reduced safety in all 231 positive-lag cases. Both assume that only the specified prefix is visible — `supported_in_scope`.
 
 ## Next milestone
 
-Review an R001 or R003 submission. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md).
+Review the R001 scorer audit or test the R003 criterion on a concrete log. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md).
 
 See the [research map](RESEARCH_MAP.md), [development plan](ROADMAP.md), and [machine-readable snapshot](status.json).
 
