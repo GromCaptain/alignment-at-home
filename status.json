@@ -69,10 +69,10 @@
       "title": "Correlated review errors and scarce expert attention",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/20",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Test whether a second reviewer adds information on a shared error."
+      "next_action": "Review the [audit bounds and paired pilot](results/R007-audit/README.md). Can a good read expose a fault elsewhere, and who can act on it?"
     },
     {
       "id": "R008",
