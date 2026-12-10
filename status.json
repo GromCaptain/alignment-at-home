@@ -142,7 +142,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [two-order experiment](results/R014-advice/orders.md). Can the protected choice be measured and refusal honored under the [decision rule](results/R014-advice/README.md)?"
+      "next_action": "Check the [protected drift limits](results/R014-implemented/drift.md). Can the [two-count criterion](results/R014-implemented/release.md) survive changes to the report groups?"
     },
     {
       "id": "R015",

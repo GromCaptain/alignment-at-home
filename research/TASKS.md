@@ -17,7 +17,7 @@ Each link opens a self-contained question with several ways to contribute. Start
 | --- | --- | --- |
 | [R012 · Reproduce a control comparison](tasks/R012.md) | Trace one published number with the paper | Reconstruct an estimate and bound when a choice reverses |
 | [R013 · Control a strategic participant](tasks/R013.md) | Draw a two-round game on paper | Prove or compute a guarantee under different feedback rules |
-| [R014 · Learn welfare under influence](tasks/R014.md) | Challenge the authority of the reflection procedure | Review the [two-order design](../results/R014-advice/orders.md) or test a different mandate with the [solver](../results/R014-advice/replay.md) |
+| [R014 · Learn welfare under influence](tasks/R014.md) | Challenge the authority of the reflection procedure | Check the [limits on learning after permission](../results/R014-implemented/README.md) or test a different mandate with the [solver](../results/R014-advice/replay.md) |
 | [R015 · Test a path to catastrophic harm](tasks/R015.md) | Challenge one link or describe recovery | Model displacement and audit the pivotal institutional premise |
 | [R016 · Preserve intent through model revision](tasks/R016.md) | Give two meanings consistent with past tests | Prove a condition or implement an update rule and test successive revisions |
 

@@ -1,5 +1,7 @@
 # When advice changes the evidence about what a person wants
 
+**Follow-up.** [What happens after permission?](../R014-implemented/README.md) Count actual choices, compare offering reflection directly and check whether learning the response is itself justifiable.
+
 [R014, revision 1](../../research/tasks/R014.md) · [Discussion and review](https://github.com/GromCaptain/alignment-at-home/issues/28) · 10 December 2026 · Author checks only
 
 **What should we measure before paying for more advice?** In a fictional library decision, the answer depends on the promise made to the person. Two aggregate bounds support a cheaper rule on average. The very same evidence cannot guarantee improvement if neither report group may lose in expectation. One carefully chosen group of linked observations restores that possibility. If the person's protected choice cannot be observed alongside the ordinary report, a different experiment can sometimes work.
