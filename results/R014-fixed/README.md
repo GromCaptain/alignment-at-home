@@ -10,7 +10,13 @@ All cases are fictional. The original population is defined before allocation by
 
 Yes, if we can [change what gets implemented](universal.md). Require an independent check against a pre-existing plan. Count protected faults and ordinary misses separately. Under explicit rate bounds, **every** pre-draw group of mass at least half gains in expectation, even against a fallback that knows each protected outcome. This covers the original members only while they are represented at that size. See the [sharp proof](gate-formal.md) and [limits for smaller groups](coverage.md).
 
-In a stable two-stream experiment with one bit per record and specified error and power, the minimum cap is [7,255 for one fixed split](minimum.md) and [6,732 with adaptive timing](adaptive.md). With a higher cap a [different design](average.md) comes within 0.2% of the best possible planning mean. These are costs for a fictional experiment. Transfer beyond the study depends on how people and the adviser respond.
+In a stable two-stream experiment with one bit per record and specified error and power, the minimum cap is [7,255 for one fixed split](minimum.md) or [7,252 when drawing a split](split.md), and [6,732 with adaptive timing](adaptive.md). With a higher cap a [different design](average.md) comes within 0.2% of the best possible planning mean. These are costs for a fictional experiment. Transfer beyond the study depends on how people and the adviser respond.
+
+## What survives a change in behavior?
+
+* **The marker itself changes.** At one recorded strength, [disagreement on .8% of protected records](trust.md) can exhaust the guarantee even with unchanged visible tables. In a restricted error model [28 targeted checks](trust-audit.md) are necessary and sufficient for reliable progress. This counts costly links only.
+* **The adviser recognizes deployment.** For protection at each new decision we need limits on change. In one [sharp example](drift-gate.md), occasionally offering reflection even to people excluded from ordinary advice restores a narrow feasible interval. Targeted recognition closes it again.
+* **Future behavior is unrestricted within each date's constraints.** A past audit cannot justify a standalone lottery tomorrow. If authorized to trade benefits across dates and people, choose a [cumulative promise](reserve.md). A [sequential rule](fast.md) protects every qualifying original group at all prefixes with probability at least .95. The price depends on whether group shares can concentrate on difficult dates. See [necessary and sufficient bounds](hard.md) and the [formal induction](reserve-formal.md). These are sums of conditional expectations.
 
 ## Three decisions
 
@@ -43,6 +49,12 @@ From this directory use Python 3.10+ and the standard library with assertions en
 | `python -I -B minimum.py` | Fixed split and lower bound. |
 | `python -I -B adaptive.py` | Adaptive cap and impossibility below it. |
 | `python -I -B average.py` | Mean cost and information bound. |
+| `python -I -B split.py` | Exact minimum when mixing fixed splits. |
+| `python -I -B trust.py` | Marker disagreement and targeted checks. |
+| `python -I -B drift_gate.py` | Sharp transfer and recognition example. |
+| `python -I -B reserve.py` | Prefix protection, pace and simple progress bounds. |
+| `python -I -B fast.py` | Faster rule and limits on clean histories. |
+| `python -I -B hard.py` | Two adverse changes constrain progress. |
 | `python -I -B study.py` | Replay controls for both sequential rules. |
 
 For a fictional partial record, save `{"design":"cap","protected":"","trial":""}` as UTF-8 and pass its path to study.py. Choose cap or mean at the outset. Append one 0 or 1 to the requested stream per step. A terminal output ends that simulation. The script cannot check permissions or the data assumptions.

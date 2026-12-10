@@ -4,7 +4,7 @@
 
 In a specific experiment the smallest budget with one deterministic split is **6,455 protected records followed, on passage, by 800 trial records**. This includes learning whether to try and whether the trial beats an oracle fallback for every fixed group of mass at least half. It does not require estimating any person's group. The [adaptive design](adaptive.md) lowers the cap to 6,732.
 
-A random choice between different splits before sampling is outside this minimum. Its errors and power can average across splits. The adaptive lower bound allows this randomization. Choose a design before reading any bits.
+A random choice between different splits before sampling is outside this minimum. Its errors and power can average across splits. The [exact minimum with this randomization](split.md) is 7,252. The adaptive lower bound allows it too. Choose a design before reading any bits.
 
 ## Information and errors
 
