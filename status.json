@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [emergency takeover results](results/R006-failover/README.md). Can a delayed write at an unavailable replica still make an effect final after a quorum confirms stop?"
+      "next_action": "Check the [quorum bounds](results/R006-quorum/README.md). How much can finish from the first stop signal if the final writer stalls?"
     },
     {
       "id": "R007",

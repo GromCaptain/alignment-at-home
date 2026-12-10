@@ -2,6 +2,8 @@
 
 [R006 r1](../../research/tasks/R006.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/19) · [Starting point at c570452](https://github.com/GromCaptain/alignment-at-home/tree/c57045216f8ea6615c233405ffc1be779d6690f1/results/R006-handoff) · 2026-12-10 · Awaiting review
 
+Follow-up, awaiting review · [Quorum decisions](../R006-quorum/README.md)
+
 A human replaces a worker that stopped responding. Its last request may already have taken effect. The worker may resume with a genuine queued request after its successor takes over. Can the successor keep serving authorized work, prevent repeats and still obey a stop?
 
 **Yes in a ledger with a surviving trusted final writer.** Serialize replacement and stop there, and retain the result of each first decision at the same commit that makes it final. The [two-process experiment](ledger.md) survives worker loss even between commit and reply. Removing one premise at a time breaks different guarantees. If the final writer itself disappears, perfect exclusion of its future writes can still leave the successor unable to tell whether retrying is safe. We quantify what information would have to survive elsewhere.

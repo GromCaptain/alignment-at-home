@@ -2,6 +2,7 @@
 import AlignmentAtHome.R003
 import AlignmentAtHome.R006
 import AlignmentAtHome.R006Recovery
+import AlignmentAtHome.R006Quorum
 import AlignmentAtHome.R013
 import AlignmentAtHome.Smoke
 import AlignmentAtHome.R012
