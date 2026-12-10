@@ -11,6 +11,8 @@ The two modules use Lean 4.35.0 core only. The project library uses the unchange
 
 The minimum number of lookup keys follows from the definition of a proper coloring of the finite graph. Enumeration of the chromatic number, the retention-field counts, the economic frontier and the archive reader are outside the Lean statements. There is no separate reference challenge for R016.
 
+The [full library run for PR 47](https://github.com/GromCaptain/alignment-at-home/actions/runs/48478463721/job/148919762763) tested head `a37b1185` and merge `c940e9e2`. Both modules were included. The exported library passed kernel replay in Lean 4.35.0. All 18 public R016 theorems printed their transitive axioms. The graph equivalence uses `propext`, `Classical.choice` and `Quot.sound`. The joint-path equivalence and both concrete two-bit theorems have no axiom dependencies. The [maintainer's self-review](https://github.com/GromCaptain/alignment-at-home/pull/47#issuecomment-7576019892) records the model limits and leaves scientific assessment open.
+
 For a trusted checkout with the dependencies ready, run these commands in `formal/`.
 
 ~~~sh

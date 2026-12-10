@@ -15,6 +15,8 @@ Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
 [R013 rolling disclosure](R013-audit-disclosure/README.md) · The [external review](R013-review-vladmesh/README.md) checks the constructed schedule under delayed feedback. See the [replay and extended game calculation](https://github.com/GromCaptain/alignment-at-home/pull/34#issuecomment-7554055107) for the exact ranges.
 
+[Preserving intent through changes in representation](R016-translation/README.md) · R016 r1, awaiting review. Includes the [checked condition for merging interpretations](R016-translation/formal.md), a [BagIt reference validation](R016-translation/bagit/reference.md) and [exact information requirements for partial service](R016-translation/bagit/witness_budget.md).
+
 For a substantive result, use a clearly named directory containing a report and the evidence or reproduction instructions it needs. Link the task and exact revision, source versions, assumptions, actual checks, limitations, contributor credit, and applicable rights. The [result template](../templates/RESULT.md) is a starting point.
 
 An artifact's presence in this directory is distinct from its scientific assessment. Preserve corrections and link superseded versions. Do not execute a submitted artifact merely because it is stored in the repository.

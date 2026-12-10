@@ -27,7 +27,7 @@ This is a dated overview. Read the current task issue before beginning work.
 | [R013](https://github.com/GromCaptain/alignment-at-home/issues/27) — Strategic control over time (r1) | needs_review | supported_in_scope | current | Test whether an extra timing signal changes the preferred schedule at fixed cost and service. See the [reviewed scope](research/tasks/R013.md). |
 | [R014](https://github.com/GromCaptain/alignment-at-home/issues/28) — Welfare objectives under influence (r1) | ready | unreviewed | current | Construct two explanations for the same endorsement and compare a proposed decision rule. |
 | [R015](https://github.com/GromCaptain/alignment-at-home/issues/29) — Catastrophic risk and displacement (r1) | ready | unreviewed | current | Trace one path from a local pause to a lasting loss of human control, including a competing response. |
-| [R016](https://github.com/GromCaptain/alignment-at-home/issues/30) — Preserving intent through changes in representation (r1) | needs_review | unreviewed | current | Review the [translation and archive study](results/R016-translation/README.md). Challenge its retained fields or safe timeout using a separately specified reader and mandate. |
+| [R016](https://github.com/GromCaptain/alignment-at-home/issues/30) — Preserving intent through changes in representation (r1) | needs_review | unreviewed | current | Review the [receipt experiment](results/R016-translation/bagit/README.md) with a separately specified reader. Freeze the original receipt, then test identity and timely access after migration. |
 
 ## Reviewed findings
 
