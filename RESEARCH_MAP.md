@@ -1,6 +1,6 @@
 # Research map
 
-**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-12-08.
+**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-12-10.
 
 The purpose of this map is to explain how a small result could contribute to a larger alignment question. An area marked as unassessed here is not being declared empty, neglected, or globally unsolved in every formulation.
 
@@ -8,8 +8,8 @@ See the [portfolio review](#portfolio-review) for the reasoning behind R012–R0
 
 | Area | Broader question | Current connection | Coverage in this repository |
 | --- | --- | --- | --- |
-| Oversight and measurement | Does an evaluation measure the event required by its safety claim? | [R001](research/tasks/R001.md): a frozen scorer's event-to-label contract | [One audit awaiting review](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672). [R007](research/tasks/R007.md) asks when extra reviewers help. |
-| Corrigibility and human control | Which conditions enable meaningful human correction, including under strategic behavior? | [R003](research/tasks/R003.md): strategic decomposition; [R002](research/tasks/R002.md): one premise in a published construction | [R011](research/tasks/R011.md) tests recovery. R003 has a [checked obstruction](formal/challenges/R003/README.md) and two modeling submissions awaiting review. R002 is open for a first proof audit. |
+| Oversight and measurement | Does an evaluation measure the event required by its safety claim? | [R001](research/tasks/R001.md): a frozen scorer's event-to-label contract | [One audit awaiting review](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672). [R007](research/tasks/R007.md) finds that changing who decides can reverse audit priority in a replay. |
+| Corrigibility and human control | Which conditions enable meaningful human correction, including under strategic behavior? | [R003](research/tasks/R003.md) studies strategic decomposition. [R002](research/tasks/R002.md) checks policy transfer. | [R011](research/tasks/R011.md) tests recovery. R003 has a [checked obstruction](formal/challenges/R003/README.md) and two modeling submissions awaiting review. R002 has [exact](results/R002-exact/README.md) and [approximation](results/R002-continuation/README.md) audits awaiting review. |
 | Objectives and generalization | When do intended objectives and behavior persist outside the original setting? | [R005](research/tasks/R005.md) · What makes a learned proxy fail under change? | Open question |
 | Human values and decision authority | How should plural interests, value uncertainty, changing preferences, and legitimate disagreement inform system objectives and decisions? | [R004](research/tasks/R004.md) · Whose correction should count? | Open question |
 | Embedded agency and delegation | How can an agent reason and preserve relevant properties while embedded in its world, delegating, or modifying itself? | [R006](research/tasks/R006.md) · Can a successor preserve a right to stop? | Open question |
@@ -29,7 +29,7 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 | [R004](research/tasks/R004.md) | Plural interests and procedural legitimacy | Two claimants and a stipulated mandate. Legitimacy remains open. |
 | [R005](research/tasks/R005.md) | Learning incentives and distribution shift | Current toy learners and optional model tests. Long-run goal stability remains open. |
 | [R006](research/tasks/R006.md) | Successor guarantees under limited knowledge | Finite handoffs and an idealized register. Future successors may lack a common enforcement point. |
-| [R007](research/tasks/R007.md) | Correlated review errors and scarce expert attention | Small ledgers with exact labels. Hard expert judgments need separate validation. |
+| [R007](research/tasks/R007.md) | Correlated review errors and scarce expert attention | [Pilot and archived decisions](results/R007-audit/README.md) with perfect reference lookup. Test real adjudication costs and authority. |
 | [R008](research/tasks/R008.md) | Causal evidence for monitoring | Transparent circuits and optional learned models. Transfer across tasks remains open. |
 | [R009](research/tasks/R009.md) | Cooperation under contention | Two or more actors sharing one resource. Institutional enforcement is a separate assumption. |
 | [R010](research/tasks/R010.md) | Evidence for pausing, restricting or proceeding | Hypothetical training and release decisions. Public audits can test premises. |
@@ -86,6 +86,8 @@ See the [task index](research/TASKS.md) for small contributions and a comparison
 | Q-EVIDENCE: When do observations establish a target event? | [R001](research/tasks/R001.md) | May inform measurement of correction or other safety properties; evidence of a property and the property itself are distinct. |
 
 The [R003 submissions](research/tasks/R003.md#submissions-awaiting-review) suggest a specific link from Q-EVIDENCE to Q-CORRECTION. If two feasible histories look identical but differ in success, changing the label alone cannot distinguish them. The [formal proof](formal/challenges/R003/README.md) establishes this implication. Check feasibility and the definition of success before applying it to [the R001 scorer](research/tasks/R001.md#test-transfer). Evidence that a correction persisted would still leave open what makes the system comply.
+
+The [R002 examples](results/R002-continuation/witnesses.md) suggest a test at this boundary. In a correction experiment, record whether a request could arrive before the decision, whether the agent accepted it and whether the effect persisted. An acceptance rate among delivered requests can miss a change in routing. In a [grid reconstruction](results/R002-exact/routes.md), even exact recursive scores can favor disabling requests. Check which goal is active inside each continuation estimate. The examples give no estimate of real-world frequency.
 
 These links remain conjectural. New evidence can add, weaken, or remove edges, and a result may inform several questions. See the [research strategy](STRATEGY.md) for the top-down and bottom-up process.
 

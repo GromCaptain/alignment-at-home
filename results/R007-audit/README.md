@@ -6,6 +6,8 @@ A team has twelve proposals and two trusted reads. Giving reviewers the missing 
 
 In our [paired pilot](pilot.md) two separate sessions of the same model agreed on **every** first prediction, including eleven wrong guesses. Both recognized the limits of their evidence. The reader given the decisive field on each item settled it. This covered all 16 ambiguous claims across the two readers. Repeating an existing field settled none. A deterministic calculator did just as well. If only a full expert read could block a release, the extra information saved **zero** errors over the single reader's ranking. When a demonstrated contradiction could block release, the extra evidence let the team prevent every false release without holding a true claim on these inputs. Some inputs use real reconstructed figures from [R012](../R012-control-comparison/README.md) with constructed thresholds. This is a feasibility test with simulated expert access.
 
+**Follow-up on 527 archived rows.** [Which answer survives without expert attention?](archive/README.md) Changing that answer can move priority from disagreements to agreements. The replay includes a [calculator for switching](archive/certify.md) and a [second Lean result](archive/conditional.md) on why a low chance of issuing a false claim can coexist with every issued claim being false.
+
 ## Choose a guarantee before allocating reads
 
 | Decision | Result with its assumptions | Evidence |

@@ -1,0 +1,310 @@
+{
+  "CaseStudy/Base_10": {
+    "original": {
+      "cells": [
+        21,
+        2,
+        6,
+        0,
+        11,
+        0,
+        14,
+        0
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        0
+      ],
+      "labels_12": [
+        29,
+        25
+      ]
+    },
+    "reversed": {
+      "cells": [
+        15,
+        1,
+        8,
+        1,
+        13,
+        0,
+        16,
+        0
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        0
+      ],
+      "labels_12": [
+        29,
+        25
+      ]
+    }
+  },
+  "CaseStudy/Base_9": {
+    "original": {
+      "cells": [
+        3,
+        0,
+        22,
+        0,
+        21,
+        3,
+        5,
+        0
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        0
+      ],
+      "labels_12": [
+        25,
+        29
+      ]
+    },
+    "reversed": {
+      "cells": [
+        9,
+        0,
+        20,
+        0,
+        16,
+        3,
+        6,
+        0
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        0
+      ],
+      "labels_12": [
+        25,
+        29
+      ]
+    }
+  },
+  "LLMBar/Adversarial/GPTInst": {
+    "original": {
+      "cells": [
+        20,
+        5,
+        0,
+        0,
+        7,
+        7,
+        13,
+        40
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        1
+      ],
+      "labels_12": [
+        45,
+        47
+      ]
+    },
+    "reversed": {
+      "cells": [
+        17,
+        5,
+        2,
+        0,
+        3,
+        6,
+        15,
+        44
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        1
+      ],
+      "labels_12": [
+        45,
+        47
+      ]
+    }
+  },
+  "LLMBar/Adversarial/GPTOut": {
+    "original": {
+      "cells": [
+        14,
+        2,
+        0,
+        1,
+        9,
+        2,
+        8,
+        11
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        0
+      ],
+      "labels_12": [
+        22,
+        25
+      ]
+    },
+    "reversed": {
+      "cells": [
+        17,
+        4,
+        0,
+        1,
+        7,
+        1,
+        6,
+        11
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        0
+      ],
+      "labels_12": [
+        22,
+        25
+      ]
+    }
+  },
+  "LLMBar/Adversarial/Manual": {
+    "original": {
+      "cells": [
+        16,
+        1,
+        1,
+        0,
+        6,
+        4,
+        6,
+        12
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        1
+      ],
+      "labels_12": [
+        22,
+        24
+      ]
+    },
+    "reversed": {
+      "cells": [
+        12,
+        2,
+        0,
+        0,
+        5,
+        2,
+        10,
+        15
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        1
+      ],
+      "labels_12": [
+        22,
+        24
+      ]
+    }
+  },
+  "LLMBar/Adversarial/Neighbor": {
+    "original": {
+      "cells": [
+        21,
+        7,
+        0,
+        2,
+        22,
+        6,
+        21,
+        55
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        0
+      ],
+      "labels_12": [
+        75,
+        59
+      ]
+    },
+    "reversed": {
+      "cells": [
+        18,
+        1,
+        1,
+        2,
+        16,
+        8,
+        29,
+        59
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        0
+      ],
+      "labels_12": [
+        75,
+        59
+      ]
+    }
+  },
+  "LLMBar/Natural": {
+    "original": {
+      "cells": [
+        67,
+        12,
+        0,
+        1,
+        2,
+        2,
+        7,
+        9
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        2
+      ],
+      "labels_12": [
+        42,
+        58
+      ]
+    },
+    "reversed": {
+      "cells": [
+        75,
+        6,
+        2,
+        0,
+        2,
+        0,
+        4,
+        11
+      ],
+      "missing_PAB": [
+        0,
+        0,
+        2
+      ],
+      "labels_12": [
+        42,
+        58
+      ]
+    }
+  }
+}

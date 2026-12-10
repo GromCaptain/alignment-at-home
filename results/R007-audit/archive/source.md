@@ -1,0 +1,21 @@
+# Checking the order of the archived votes
+
+## What survives extraction
+
+The archive already maps a reversed presentation's winner back to the original candidate number. A second reversal would corrupt the replay. This optional check was added after the main analysis.
+
+At [Princeton NLP revision 900616bff90b6c6c8e1681f7d079250637c55992](https://github.com/princeton-nlp/LLMBar/tree/900616bff90b6c6c8e1681f7d079250637c55992), the [parser](https://github.com/princeton-nlp/LLMBar/blob/900616bff90b6c6c8e1681f7d079250637c55992/LLMEvaluator/evaluate.py#L264-L271) uses the configured regular expressions to select a displayed position. The [Vanilla evaluation branch](https://github.com/princeton-nlp/LLMBar/blob/900616bff90b6c6c8e1681f7d079250637c55992/LLMEvaluator/evaluate.py#L336-L368) swaps the candidates for the second presentation and exchanges the two parsed labels before storing that winner. Null stays null. The [summary code](https://github.com/princeton-nlp/LLMBar/blob/900616bff90b6c6c8e1681f7d079250637c55992/LLMEvaluator/evaluate.py#L524-L533) compares both stored winners directly with the same reference.
+
+Run `python -B verify_source.py --online` beside `counts.json` with standard-library Python. Alternatively use `python -B verify_source.py --root PATH_TO_LLMBAR` with a trusted copy of that revision preserving original file bytes. The script reads three Vanilla configurations, 21 result logs and 21 summary files. It checks the bundled SHA-256 values for the result logs. The other files are pinned by revision. No archived code is executed. No prompts or completions are written or displayed.
+
+Reparsing matched all 3,162 stored decisions (527 rows × three judges × two orders), the joint frequency table and 84 published integer summaries across 21 logs. The four counts per log are correct in the original order, correct in the reversed order, correct in both and identical across orders. No completion matched both positions. For example, [ChatGPT on Base 9](https://github.com/princeton-nlp/LLMBar/blob/900616bff90b6c6c8e1681f7d079250637c55992/Dataset/CaseStudy/Base_9/evaluators/ChatGPT/Vanilla/statistics.json) gives 25, 29, 0 and 0 out of 54.
+
+Eight PaLM2 completions were empty after trimming, with null winner in both orders of the same four rows. One-based row numbers are 55 and 58 in Natural, 17 in GPTInst and 32 in Manual. Their cause is unknown. The upstream equality count includes paired nulls. For example, [PaLM2 on Natural](https://github.com/princeton-nlp/LLMBar/blob/900616bff90b6c6c8e1681f7d079250637c55992/Dataset/LLMBar/Natural/evaluators/PaLM2/Vanilla/statistics.json) has 80 equal records but only 78 equal valid choices. The replay treats missing review choices as objections. This check verifies internal consistency. It cannot validate the original model calls, identify an omitted choice or establish that a reference preference was correct.
+
+## A scoring discrepancy to avoid when reusing the archive
+
+The [next lines of the pinned evaluator](https://github.com/princeton-nlp/LLMBar/blob/900616bff90b6c6c8e1681f7d079250637c55992/LLMEvaluator/evaluate.py#L535-L552) change the category coding for Cohen's κ. They map winner 2 and a missing winner to 0, keep winner 1, and retain reference labels 1 and 2. This removes every match on choice 2 when comparing with the reference.
+
+For original-order Natural PaLM2, references 1 and 2 have vote counts (33,9,0) and (11,45,2) respectively in columns (1,2,missing). With the script's coding, observed matches are 33/100 and chance agreement is 1848/10000. Thus κ = (observed − chance)/(1 − chance) = 363/2038, reproducing the stored `kappa_False` of about .1781. Keeping both candidate identities and treating missing as a separate outcome gives 78/100 matches, chance 4980/10000 and κ = 141/251, about .5618. Excluding the two missing choices gives 99/169 on 98 rows and changes the population. Run `python -I crosscheck.py` for all three.
+
+The ordinary correctness counts are computed before that recoding. Our reanalysis uses the individual choices. Neither depends on the κ field. This finding is confined to the linked code and statistic. We did not establish that a published conclusion depends on it.

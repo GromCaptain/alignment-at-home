@@ -19,10 +19,10 @@
       "title": "Corrigibility assumptions",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/2",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Locate one use of the specified continuation policy in a proof and test what survives a change to that premise."
+      "next_action": "Review the [two-path test](results/R002-exact/recursive.md) of Theorem 3.6. Check which active goal the intermediate reward sees against the [Lean witness](results/R002-exact/formal.md)."
     },
     {
       "id": "R003",
@@ -72,7 +72,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Review the [audit bounds and paired pilot](results/R007-audit/README.md). Can a good read expose a fault elsewhere, and who can act on it?"
+      "next_action": "Check the [priority reversal and certification limits](results/R007-audit/archive/README.md). Test both queues on new judgments with measured costs and a fixed default."
     },
     {
       "id": "R008",
