@@ -4,7 +4,7 @@ Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
 [Can a monitor catch mistakes when we do not know the shortcuts?](R008-transfer/README.md) · R008 r1, awaiting review. Includes hidden evaluations, shared errors on English inference and [exact inspection prices](R008-transfer/optimum.md) for protecting unnamed groups.
 
-[Protecting the original people](R014-fixed/README.md) · R014 r1, awaiting review. Includes an exact audit from separate records, a lottery solver and protection under changing behavior. For repeated decisions see [which evidence would change the decision](R014-fixed/decisions.md), including private refusal and errors in the meaning of loss.
+[Protecting the original people](R014-fixed/README.md) · R014 r1, awaiting review. Includes a [two-record incentive](R014-fixed/declaration.md), an exact audit from separate records, a lottery solver and protection under changing behavior. For repeated decisions see [which evidence would change the decision](R014-fixed/decisions.md), including private refusal and errors in the meaning of loss.
 
 [When advice changes preferences](R014-advice/README.md) and [what happens after permission](R014-implemented/README.md) · R014 r1, awaiting review. Compare welfare objectives, solve a constrained decision and check whether learning it can protect the same people when their reports change.
 

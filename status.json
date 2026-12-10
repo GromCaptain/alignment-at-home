@@ -142,7 +142,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Try to break [protection across repeated decisions](results/R014-fixed/decisions.md) when asking changes behavior or the recorded criterion of loss is wrong."
+      "next_action": "Challenge [incentives under hidden learning](results/R014-fixed/regime.md). Which private risks should count, and can the [price test](results/R014-fixed/hidden.md) be made practical?"
     },
     {
       "id": "R015",

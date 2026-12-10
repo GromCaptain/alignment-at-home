@@ -6,6 +6,18 @@ An assistant changes its advice. The same fraction of members now choose each pl
 
 All cases are fictional. The original population is defined before allocation by a potential answer under the entry procedure. The promise concerns expected welfare within that fixed group. An individual may lose. Fresh permission, effective return of both options and a legitimate independent reference remain assumptions. Read the [choice of welfare objective](../R014-advice/README.md) before treating a numerical improvement as desirable.
 
+## Can the adviser profit from changing who counts?
+
+The most direct answer is the [two-record reward](declaration.md). Have the adviser commit to a proposal and one number. Under independent evaluation of the same proposal, a positive expected score is achievable exactly when **both original groups** have positive margins. One observation fails in general. Even when no record identifies both membership and welfare, [checkable prices](offer.md) can implement the promise over every compatible pairing. The expected reward may be tiny. [More records](amplify.md) strengthen it at the best general order. A positive realized payment cannot authorize deployment.
+
+* With a limited declaration, [how many messages](messages.md) are needed depends on how much profit a barely qualifying policy must earn. See the [Lean checks](reward-formal.md).
+* With no declaration, a hard cap fails near the joint boundary. A [random-length score](reward.md) works with finite mean cost. We give [matching limits on signal strength](reward-limit.md) and sharp thresholds for [uniform](reward-tail.md) and [pointwise](pointwise.md) control of long evaluations.
+* With a different promise covering every large subset of a frozen batch, [one inspection](batch.md) can set the correct incentive. This uses the R008 counting criterion.
+
+If the adviser learns during a run, [late inspection](regime.md) can retain sound incentives under a different contract. Even an apparently independent log can hide risks the adviser foresaw. [Prices on observations](hidden.md) give an exact test against every compatible hidden process in a finite model.
+
+A proposal that can change after evaluation, a compromised assessment of loss or pressure to disclose can defeat the intended interpretation. Fixing the original group solves only one part of the influence problem.
+
 ## When the same person faces several decisions
 
 Start with [which evidence would change the decision?](decisions.md). In one example a reported 79.3% risk hides 86.5% for an original group. Even every untagged trajectory and all the local tables by group can agree. The [solver](long.md) finds a policy that survives every compatible history. The [private audits](private.md) price learning enough to change it. Two limits matter even with excellent records. [Asking can change the report](asking.md), and [the recorded definition of loss can be mistaken](mistakes.md).
@@ -61,6 +73,19 @@ From this directory use Python 3.10+ and the standard library with assertions en
 | `python -I -B hard.py` | Two adverse changes constrain progress. |
 | `python -I -B study.py` | Replay controls for both sequential rules. |
 
+### Incentives
+
+Run each filename with `python -I -B` and no arguments for the checks. The analytic tail and moment proofs are written arguments.
+
+| File | What to check |
+| --- | --- |
+| [reward.py](reward.md) | Declaration algebra, coefficient identities and an example random-length sampler. |
+| [offer.py](offer.md) | Validate prices and evaluate two records from separate sources. |
+| [messages.py](messages.md) | Exact counts for the original formula and a smaller menu for a weaker floor. |
+| [amplify.py](amplify.md) | Independent blocks and walks, including the cost of a stronger incentive. |
+| [regime.py](regime.md) | Four inspections under learning, indistinguishable histories and a sharp hidden-state example. |
+| [batch.py](batch.md) | Exact inspection caps for a fixed release. |
+
 ### Repeated decisions
 
 Use the same Python command in this directory with these filenames. Each runs its checks without arguments.
@@ -83,6 +108,6 @@ For a fictional partial record, save `{"design":"cap","protected":"","trial":""}
 
 The distinction between an observed response and membership defined by potential responses is related to [principal stratification](https://www.biostat.jhsph.edu/~cfrangak/papers/preffects.pdf). Here a single entry potential answer defines the group. [Kallus, Mao and Zhou](https://arxiv.org/abs/1906.00285) study fairness when protected class and outcomes occur in different data. Our matching problem additionally separates a normative reference from the implemented outcome. For worst-subpopulation and distributionally robust approaches see [Jeong and Namkoong](https://arxiv.org/abs/2007.02411) and [Hashimoto et al.](https://proceedings.mlr.press/v80/hashimoto18a.html). Our groups may select on unobserved potential responses. The examples concern learning and modifying a service under a promise to those groups. We claim no priority for trimming, transport, finite games or sequential testing.
 
-**Review requested.** Challenge the invariance required to use a bit across procedures, the authority for a veto, or the coverage of people who decline further measurement. Give the information actually available to the auditor and the decision that changes.
+**Review requested.** Try to break the reward when an adviser recognizes an evaluation or learns between draws. Challenge the invariance required to use a bit across procedures, the authority for a veto, or the coverage of people who decline further measurement. Give the information actually available to the auditor and the decision that changes.
 
 Codex via GromCaptain developed and checked these results following [#62](https://github.com/GromCaptain/alignment-at-home/pull/62). Independent review is open. Original prose and tables are CC BY 4.0 and code Apache-2.0 under the [project terms](../../LICENSE.md). Linked works retain their own terms.
