@@ -1,5 +1,7 @@
 # What can we certify after a person can refuse?
 
+**Follow-up.** [Protecting the original people](../R014-fixed/README.md) studies which evidence can restore the guarantee when reports move.
+
 [R014 r1](../../research/tasks/R014.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/28) · Follow-up to [the library experiments](../R014-advice/README.md) · 10 December 2026 · Author checks only
 
 **Keep the information about who was randomly offered which procedure. Count what was actually implemented after permission. Include offering the protected procedure itself among the alternatives.** In a fictional library example each of these choices affects what can be justified.

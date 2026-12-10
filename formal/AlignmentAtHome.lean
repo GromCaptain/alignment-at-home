@@ -24,5 +24,7 @@ import AlignmentAtHome.R014Cap
 import AlignmentAtHome.R014Implemented
 import AlignmentAtHome.R014Barrier
 import AlignmentAtHome.R014Moving
+import AlignmentAtHome.R014Trim
+import AlignmentAtHome.R014Transport
 import AlignmentAtHome.R016Translation
 import AlignmentAtHome.R016Summary
