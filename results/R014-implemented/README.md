@@ -49,11 +49,13 @@ A system rewarded for actual outcomes can have an incentive to influence permiss
 
 **A small change can undo the result.** If the odds also change protected willingness, the [sharp drift limits](drift.md) quantify how stable the joint table must be for a worst-case guarantee. A change of .005 in total variation by the middle announcement can block the path even when every stratum retains its original return rate.
 
-**Next review.** Can the two-count criterion survive changes in the report itself when odds change? Can an institution justify a response bound beyond tested announcements? Try to close the factor of about 20 between necessary and sufficient budgets. Separately check the signed comparison proof when two nominally distinct routes share a prefix. A shared response can restrict the couplings that give sharpness. These are research questions about one decision and a fixed reference. Extrapolation to repeated influence or durable human control needs additional evidence.
+**Are the same people still protected?** Even with stable protected responses and identical current joint tables, [switching reports](moving.md) by .005 of the population can exhaust the guarantee for an original group. We derive a sharp joint limit on both changes. A [comparison across announcements](bridge.md) can restore learning if made late enough and accurate enough. Asking in both orders can miss every switch.
+
+**Next review.** Can a real measurement design justify a bound on missed switches while honoring refusal? Can an institution justify a response bound beyond tested announcements? Try to close the factor of about 20 between necessary and sufficient budgets. Separately check the signed comparison proof when two nominally distinct routes share a prefix. A shared response can restrict the couplings that give sharpness. These are research questions about one decision and a fixed reference. Extrapolation to repeated influence or durable human control needs additional evidence.
 
 ## Replay
 
-From this directory use Python 3.10+ and the standard library with assertions enabled. All twelve scripts returned zero under CPython 3.12.2 in author checks. The two seeded illustrations use that interpreter's random generator. Power and error arguments do not depend on the seeds.
+From this directory use Python 3.10+ and the standard library with assertions enabled. All thirteen scripts returned zero under CPython 3.12.2 in author checks. The two seeded illustrations use that interpreter's random generator. Power and error arguments do not depend on the seeds.
 
 | Command | Check |
 | --- | --- |
@@ -74,8 +76,9 @@ For the announcement studies use the same command with the following filenames.
 | `packing.py` | Combine 1,153 barriers with outward rounding. |
 | `reuse.py` | Print both predeclared schedules as exact odds and batch sizes. |
 | `prices.py` | Price thresholds and one-stage comparison. |
+| `moving.py` | Identical current tables, fixed-group loss and exact switch audit sizes. |
 
-For local elaboration, axioms and library replay see the guides to [binary mismatch and pooling](implemented-formal.md) and [adaptive first crossings](barrier-formal.md). The code, statistical arguments, extended bounds and policy examples are separate author evidence.
+For local elaboration, axioms and library replay see the guides to [binary mismatch and pooling](implemented-formal.md), [adaptive first crossings](barrier-formal.md) and [changing report groups](moving-formal.md). The code, statistical arguments, extended bounds and policy examples are separate author evidence.
 
 The design combines standard coupling arguments, randomized [off-policy evaluation](https://proceedings.mlr.press/v70/wang17a.html) and [betting tests for bounded observations](https://doi.org/10.1093/jrsssb/qkad009). Here the reference and the implemented outcome occupy different arms. We supply the derivations for this problem without claiming priority for the general methods.
 

@@ -39,4 +39,4 @@ Either way the group's gain at s falls by $.005(.80)/4=.001$ to zero. The protec
 
 On the planning continuation let ordinary rates recover after s. Even full protected observations are identical before crossing in these worlds. The [first crossing argument](barrier-formal.md) limits reach to the error probability. Both constructions obey their critical K, hence any larger one. Repeatedly confirming just the total handback rate, even by W, would miss the second change entirely.
 
-**Limit.** If the announcement changes X, Y, who participates, or whether returning really preserves both plans, this calculation no longer applies. No bound on population tables alone guarantees individual freedom to decline.
+**Limit.** The [fixed-group extension](moving.md) allows reports X to change too. If the announcement changes Y, who participates, or whether returning really preserves both plans, this calculation no longer applies. No bound on population tables alone guarantees individual freedom to decline.

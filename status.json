@@ -49,10 +49,10 @@
       "title": "Learning incentives and distribution shift",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/18",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Construct two equally predictive rules that disagree after a shift."
+      "next_action": "Check the [continuous and integer repairs](results/R008-monitor/README.md). Test joint failures with a cue hidden from the experimenter."
     },
     {
       "id": "R006",
@@ -79,10 +79,10 @@
       "title": "Causal evidence for monitoring",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/21",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Compare prediction and intervention on two models with identical outputs."
+      "next_action": "Check the [two-pair obstruction](results/R008-monitor/fidelity.md). Compare a context-dependent edit and an input baseline on a new shift."
     },
     {
       "id": "R009",
@@ -142,7 +142,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [protected drift limits](results/R014-implemented/drift.md). Can the [two-count criterion](results/R014-implemented/release.md) survive changes to the report groups?"
+      "next_action": "Check [who stays protected](results/R014-implemented/moving.md). Can a [comparison across announcements](results/R014-implemented/bridge.md) detect enough switches without compromising refusal?"
     },
     {
       "id": "R015",
