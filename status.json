@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [request bounds](results/R006-intent/README.md). Can a successor certify the graph and delay assumptions across retries and dynamically spawned work?"
+      "next_action": "Check the [recursive bounds](results/R006-branching/README.md). What evidence would preserve service and a sharp limit when two branches jointly release an effect or share a quota?"
     },
     {
       "id": "R007",
