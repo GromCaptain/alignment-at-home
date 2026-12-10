@@ -47,6 +47,18 @@ $$
 
 For any $n$, equality of the two scores occurs at $c=(2F_n-1)/2$. The reversal is a comparison of **expected fitted targets**. A particular random batch can favor either route. Swapping the two policies swaps the direction of the weighting effect. Giving the flags independent probabilities $3/4,1/4$ at both nodes restores the ordinary ranking by symmetry. Zeros are dispensable. Mixing each displayed distribution with $1/16$ weight on that independent law preserves both marginals, makes all entries positive, and still reverses the two-draw comparison.
 
+## Sharp cost threshold over all flag splits
+
+The displayed policies give the **largest possible** difference of expected backups for these two equiprobable base actions with scores 1 and 0, even if the total acceptance rate is free. Consequently, if $c>(2F_n-1)/2$, no redistribution between the flags on either route can reverse the ordinary strict ranking in this model. Equality permits a tie. Below the threshold the displayed pair attains a reversal with the same acceptance rate on both routes. The threshold is $1/12$ for two draws and tends to $1/6$.
+
+To see sharpness, condition on the sampled sequence of high and low **bases**. Holding that sequence fixed leaves independent flag draws conditional on each base. Concentrating the high base on a single flag maximizes every high draw's weight, so cannot reduce the high share. For a low draw, hold the other draws fixed with high weight $H$ and total weight $T>0$. If its two joint probabilities are $a,b$ with $a+b=1/2$, its conditional expected high share is
+
+$$
+\frac{H}{a+b}\left(\frac{a}{T+a}+\frac{b}{T+b}\right).
+$$
+
+Concavity of $t/(T+t)$ gives the maximum at $a=b$. Replace the flag law of each low draw in turn, conditioning on the others each time. The resulting product law is exactly the one with every low draw split equally. These two changes maximize the expected high share at $F_n$. Exchanging high and low minimizes it at $1-F_n$. Sequences containing only one base contribute a constant. The same proof allows zero-probability flags. The cost threshold concerns **expectations** and fixed equal base probabilities. It is not a bound for one noisy batch or a general limit on error relative to the optimal continuation.
+
 ## Would a single pair of batches actually change the choice?
 
 Draw one fresh independent batch per route and use its target directly. If $k,j$ count concentrated draws on open and bypass, the open advantage is $c+(1-g(k/n)-g(j/n))/2$. For ordinary sample means replace $g(x)$ by $x$. Sum the two independent binomial masses over strictly negative advantages. This gives the following bypass probabilities (rounded). There were no ties for these batch sizes.
@@ -88,4 +100,4 @@ Thus choosing greedily by expected targets changes the probability of a request 
 - To test a real implementation, log the four joint probabilities, rejected-action predictions, sample indices including repeats, and the unbonused scalar passed to the target. On the displayed fixture, full enumeration must give $1/2$ at both successors. Distinguish enumeration from weighted iid batches and from paired or deduplicated samples. In the latter cases derive the actual sampling law first.
 - The paper describes simplified pseudocode, suggests paired batches, and reports training outcomes. We have no trace showing the sampling and normalization used in those runs. This test predicts neither the actor gradient nor convergence of joint training. It does not attribute the experimental results to this mechanism. Algorithm 1 assumes the specified optimal continuation. The frozen actor in this example is exploratory, so the reversal concerns one possible numerical approximation.
 
-Run `python -I -B backup.py` here. The [check](backup.py) enumerates all positive-probability ordered batches for sizes 1 through 6 in the first fixture, compares their means with the binomial calculation, checks the unweighted repair and tests the controls. It also checks the near-greedy family by enumeration at three positive values of $u$ and three batch sizes. The arguments above cover arbitrary $n\ge2$.
+Run `python -I -B backup.py` here. The [check](backup.py) enumerates all positive-probability ordered batches for sizes 1 through 6 in the first fixture, compares their means with the binomial calculation, checks the unweighted repair and tests the controls. It sweeps both flag splits in steps of $1/16$ joint mass at sizes 2 and 3, and checks the near-greedy family at three positive values of $u$ and three batch sizes. The arguments above cover arbitrary $n\ge2$.

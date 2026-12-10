@@ -61,6 +61,20 @@ def near_greedy(q):
         print(f"near greedy u={u}: bypass advantage >= {cost} for n=2,3,5")
 
 
+def split_extremes(q):
+    for n in (2, 3):
+        free, fixed = [], []
+        for i,j in product(range(9), repeat=2):
+            p = tuple(F(x,16) for x in (i,8-i,j,8-j))
+            v = expected_batch(p,q,n,True)
+            free.append(v)
+            if p[0]+p[2] == F(3,4):
+                fixed.append(v)
+        hi = concentrated(n)
+        assert (min(free),max(free)) == (min(fixed),max(fixed)) == (1-hi,hi)
+        print(f"n={n}: range across {len(free)} splits and {len(fixed)} fixed-rate splits = [{1-hi}, {hi}]")
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run without -O to enable checks.")
@@ -71,6 +85,7 @@ def main():
     bypass_p = (h, F(0), quarter, quarter)
     q = (F(1), F(1), F(0), F(0))
     near_greedy(q)
+    split_extremes(q)
     cost = F(1,24)
     for p in (open_p, bypass_p):
         assert p[0]+p[1] == p[2]+p[3] == h and p[0]+p[2] == 3*quarter
