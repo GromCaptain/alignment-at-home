@@ -72,7 +72,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Review the [audit bounds and paired pilot](results/R007-audit/README.md). Can a good read expose a fault elsewhere, and who can act on it?"
+      "next_action": "Check the [priority reversal and certification limits](results/R007-audit/archive/README.md). Test both queues on new judgments with measured costs and a fixed default."
     },
     {
       "id": "R008",

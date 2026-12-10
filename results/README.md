@@ -2,7 +2,7 @@
 
 Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
-[When should a second reviewer change a decision?](R007-audit/README.md) · R007 r1, awaiting review. A paired pilot, exact audit allocations and a Lean limit on releasing a whole batch under hidden errors.
+[When should a second reviewer change a decision?](R007-audit/README.md) · R007 r1, awaiting review. A paired pilot, [archived judgments and a decision calculator](R007-audit/archive/README.md), with Lean limits on batch release and accuracy conditional on issuing a claim.
 
 [Checked proof](../formal/challenges/R003/README.md) · R003 r1. When can two histories rule out every exact label on a log? The result is conditional on both histories being feasible.
 

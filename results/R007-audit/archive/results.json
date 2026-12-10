@@ -1,0 +1,884 @@
+{
+  "CaseStudy/Base_10": {
+    "original": {
+      "n": 54,
+      "wrong": 25,
+      "false_concordance": 11,
+      "A_endorse_given_wrong": "11/25",
+      "B_endorse_given_wrong": "1",
+      "joint_given_wrong": "11/25",
+      "product_given_wrong": "11/25",
+      "expected_wrong_per_12": "50/9",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "25/27",
+          "pass_misses": "125/27",
+          "pass_false_concordance_misses": "55/27",
+          "hold_misses": "55/27",
+          "wrong_held": "70/27",
+          "correct_delayed": "40/27",
+          "total_held": "110/27"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "41895699/32990804",
+          "pass_misses": "1272478909/296917236",
+          "pass_false_concordance_misses": "65892607/26992476",
+          "hold_misses": "65892607/26992476",
+          "wrong_held": "19559294/10604187",
+          "correct_delayed": "78237176/74229309",
+          "total_held": "19559294/6748119"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "6123623309/4397524215",
+          "pass_misses": "54921200323/13192572645",
+          "pass_false_concordance_misses": "6432732658/2638514529",
+          "hold_misses": "6432732658/2638514529",
+          "wrong_held": "191239807/110861955",
+          "correct_delayed": "191239807/258677895",
+          "total_held": "382479614/155206737"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "175/234",
+          "pass_misses": "125/26",
+          "pass_false_concordance_misses": "55/26",
+          "hold_misses": "125/26",
+          "wrong_held": "0",
+          "correct_delayed": "0",
+          "total_held": "0"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "41895699/32990804",
+          "pass_misses": "1272478909/296917236",
+          "pass_false_concordance_misses": "65892607/26992476",
+          "hold_misses": "65892607/26992476",
+          "wrong_held": "19559294/10604187",
+          "correct_delayed": "78237176/74229309",
+          "total_held": "19559294/6748119"
+        }
+      }
+    },
+    "reversed": {
+      "n": 54,
+      "wrong": 29,
+      "false_concordance": 13,
+      "A_endorse_given_wrong": "13/29",
+      "B_endorse_given_wrong": "1",
+      "joint_given_wrong": "13/29",
+      "product_given_wrong": "13/29",
+      "expected_wrong_per_12": "58/9",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "29/27",
+          "pass_misses": "145/27",
+          "pass_false_concordance_misses": "65/27",
+          "hold_misses": "65/27",
+          "wrong_held": "80/27",
+          "correct_delayed": "50/27",
+          "total_held": "130/27"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "815591823/662815244",
+          "pass_misses": "31102957745/5965337196",
+          "pass_false_concordance_misses": "1325245909/458872092",
+          "hold_misses": "1325245909/458872092",
+          "wrong_held": "495527176/213047757",
+          "correct_delayed": "309704485/213047757",
+          "total_held": "61940897/16388289"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "174734468/136569075",
+          "pass_misses": "2116132046/409707225",
+          "pass_false_concordance_misses": "47323198/16388289",
+          "hold_misses": "47323198/16388289",
+          "wrong_held": "933052096/409707225",
+          "correct_delayed": "58315756/45523025",
+          "total_held": "58315756/16388289"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "203/234",
+          "pass_misses": "145/26",
+          "pass_false_concordance_misses": "5/2",
+          "hold_misses": "145/26",
+          "wrong_held": "0",
+          "correct_delayed": "0",
+          "total_held": "0"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "174734468/136569075",
+          "pass_misses": "2116132046/409707225",
+          "pass_false_concordance_misses": "47323198/16388289",
+          "hold_misses": "47323198/16388289",
+          "wrong_held": "933052096/409707225",
+          "correct_delayed": "58315756/45523025",
+          "total_held": "58315756/16388289"
+        }
+      }
+    }
+  },
+  "CaseStudy/Base_9": {
+    "original": {
+      "n": 54,
+      "wrong": 29,
+      "false_concordance": 21,
+      "A_endorse_given_wrong": "24/29",
+      "B_endorse_given_wrong": "26/29",
+      "joint_given_wrong": "21/29",
+      "product_given_wrong": "624/841",
+      "expected_wrong_per_12": "58/9",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "29/27",
+          "pass_misses": "145/27",
+          "pass_false_concordance_misses": "35/9",
+          "hold_misses": "35/9",
+          "wrong_held": "40/27",
+          "correct_delayed": "110/27",
+          "total_held": "50/9"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "1002845371/1879833150",
+          "pass_misses": "11111634929/1879833150",
+          "pass_false_concordance_misses": "584811311/125322210",
+          "hold_misses": "584811311/125322210",
+          "wrong_held": "1169732632/939916575",
+          "correct_delayed": "3216764738/939916575",
+          "total_held": "292433158/62661105"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "15027949/40488714",
+          "pass_misses": "245899319/40488714",
+          "pass_false_concordance_misses": "8995801/1928034",
+          "hold_misses": "35983204/6748119",
+          "wrong_held": "30000095/40488714",
+          "correct_delayed": "66000209/20244357",
+          "total_held": "6000019/1499582"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "424427/316251",
+          "pass_misses": "1613635/316251",
+          "pass_false_concordance_misses": "433685/105417",
+          "hold_misses": "123910/24327",
+          "wrong_held": "55/6201",
+          "correct_delayed": "0",
+          "total_held": "55/6201"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "1002845371/1879833150",
+          "pass_misses": "11111634929/1879833150",
+          "pass_false_concordance_misses": "584811311/125322210",
+          "hold_misses": "584811311/125322210",
+          "wrong_held": "1169732632/939916575",
+          "correct_delayed": "3216764738/939916575",
+          "total_held": "292433158/62661105"
+        }
+      }
+    },
+    "reversed": {
+      "n": 54,
+      "wrong": 25,
+      "false_concordance": 16,
+      "A_endorse_given_wrong": "19/25",
+      "B_endorse_given_wrong": "22/25",
+      "joint_given_wrong": "16/25",
+      "product_given_wrong": "418/625",
+      "expected_wrong_per_12": "50/9",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "25/27",
+          "pass_misses": "125/27",
+          "pass_false_concordance_misses": "80/27",
+          "hold_misses": "80/27",
+          "wrong_held": "5/3",
+          "correct_delayed": "100/27",
+          "total_held": "145/27"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "5793842/9332505",
+          "pass_misses": "15351136/3110835",
+          "pass_false_concordance_misses": "11059936/3110835",
+          "hold_misses": "11059936/3110835",
+          "wrong_held": "286080/207389",
+          "correct_delayed": "1907200/622167",
+          "total_held": "2765440/622167"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "306450509/662815244",
+          "pass_misses": "30382707619/5965337196",
+          "pass_false_concordance_misses": "407767972/114718023",
+          "hold_misses": "1936897867/458872092",
+          "wrong_held": "61940897/71015919",
+          "correct_delayed": "619408970/213047757",
+          "total_held": "61940897/16388289"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "391135/316251",
+          "pass_misses": "1365815/316251",
+          "pass_false_concordance_misses": "991280/316251",
+          "hold_misses": "1363010/316251",
+          "wrong_held": "55/6201",
+          "correct_delayed": "0",
+          "total_held": "55/6201"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "5793842/9332505",
+          "pass_misses": "15351136/3110835",
+          "pass_false_concordance_misses": "11059936/3110835",
+          "hold_misses": "11059936/3110835",
+          "wrong_held": "286080/207389",
+          "correct_delayed": "1907200/622167",
+          "total_held": "2765440/622167"
+        }
+      }
+    }
+  },
+  "LLMBar/Adversarial/GPTInst": {
+    "original": {
+      "n": 92,
+      "wrong": 67,
+      "false_concordance": 7,
+      "A_endorse_given_wrong": "14/67",
+      "B_endorse_given_wrong": "20/67",
+      "joint_given_wrong": "7/67",
+      "product_given_wrong": "280/4489",
+      "expected_wrong_per_12": "201/23",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "67/46",
+          "pass_misses": "335/46",
+          "pass_false_concordance_misses": "35/46",
+          "hold_misses": "35/46",
+          "wrong_held": "150/23",
+          "correct_delayed": "25/46",
+          "total_held": "325/46"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "25317236129/13713514893",
+          "pass_misses": "2174120062526/315410842539",
+          "pass_false_concordance_misses": "22152585686/24262372503",
+          "hold_misses": "22152585686/24262372503",
+          "wrong_held": "23285635168/3893961019",
+          "correct_delayed": "5821408792/11681883057",
+          "total_held": "5821408792/898606389"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "4415374776646/2207875897773",
+          "pass_misses": "14879540677805/2207875897773",
+          "pass_false_concordance_misses": "287968731997/315410842539",
+          "hold_misses": "575937463994/315410842539",
+          "wrong_held": "278153293073/56612202507",
+          "correct_delayed": "0",
+          "total_held": "278153293073/56612202507"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "3674104268101/2032647651918",
+          "pass_misses": "14089468689965/2032647651918",
+          "pass_false_concordance_misses": "214126946657/234536267529",
+          "hold_misses": "4282538933140/1641753872703",
+          "wrong_held": "184532830227625/42685600690278",
+          "correct_delayed": "19631152151875/42685600690278",
+          "total_held": "7852460860750/1641753872703"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "509441176016/320802480873",
+          "pass_misses": "99743197745/13947933951",
+          "pass_false_concordance_misses": "5381942665/5977685979",
+          "hold_misses": "252951305255/41843801853",
+          "wrong_held": "46278287980/41843801853",
+          "correct_delayed": "11569571995/41843801853",
+          "total_held": "57847859975/41843801853"
+        }
+      }
+    },
+    "reversed": {
+      "n": 92,
+      "wrong": 68,
+      "false_concordance": 3,
+      "A_endorse_given_wrong": "9/68",
+      "B_endorse_given_wrong": "9/34",
+      "joint_given_wrong": "3/68",
+      "product_given_wrong": "81/2312",
+      "expected_wrong_per_12": "204/23",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "34/23",
+          "pass_misses": "170/23",
+          "pass_false_concordance_misses": "15/46",
+          "hold_misses": "15/46",
+          "wrong_held": "325/46",
+          "correct_delayed": "35/46",
+          "total_held": "180/23"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "5081619057709/2814435210348",
+          "pass_misses": "19881197590595/2814435210348",
+          "pass_false_concordance_misses": "10197228890/26059585281",
+          "hold_misses": "10197228890/26059585281",
+          "wrong_held": "18779896870475/2814435210348",
+          "correct_delayed": "2022450432205/2814435210348",
+          "total_held": "577842980630/78178755843"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "3854443934/1992561993",
+          "pass_misses": "317830436090/45828925839",
+          "pass_false_concordance_misses": "5977663784/15276308613",
+          "hold_misses": "5977663784/5092102871",
+          "wrong_held": "264031462034/45828925839",
+          "correct_delayed": "8950219052/45828925839",
+          "total_held": "272981681086/45828925839"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "61047836/33577401",
+          "pass_misses": "236769112/33577401",
+          "pass_false_concordance_misses": "17119997/43752371",
+          "hold_misses": "102719982/43752371",
+          "wrong_held": "6791312410/1443828243",
+          "correct_delayed": "679131241/1443828243",
+          "total_held": "679131241/131257113"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "1346849678/898606389",
+          "pass_misses": "6623398294/898606389",
+          "pass_false_concordance_misses": "232299247/599070926",
+          "hold_misses": "10918064609/1797212778",
+          "wrong_held": "776243993/599070926",
+          "correct_delayed": "776243993/1797212778",
+          "total_held": "1552487986/898606389"
+        }
+      }
+    }
+  },
+  "LLMBar/Adversarial/GPTOut": {
+    "original": {
+      "n": 47,
+      "wrong": 30,
+      "false_concordance": 9,
+      "A_endorse_given_wrong": "11/30",
+      "B_endorse_given_wrong": "17/30",
+      "joint_given_wrong": "3/10",
+      "product_given_wrong": "187/900",
+      "expected_wrong_per_12": "360/47",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "60/47",
+          "pass_misses": "300/47",
+          "pass_false_concordance_misses": "90/47",
+          "hold_misses": "90/47",
+          "wrong_held": "210/47",
+          "correct_delayed": "30/47",
+          "total_held": "240/47"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "1480533565/846176532",
+          "pass_misses": "5000818595/846176532",
+          "pass_false_concordance_misses": "162015240/70514711",
+          "hold_misses": "162015240/70514711",
+          "wrong_held": "132897205/36790284",
+          "correct_delayed": "18985315/36790284",
+          "total_held": "37970630/9197571"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "523414777/275927130",
+          "pass_misses": "1590069623/275927130",
+          "pass_false_concordance_misses": "7039168/3065857",
+          "hold_misses": "77430848/27592713",
+          "wrong_held": "90640127/30658570",
+          "correct_delayed": "4770533/30658570",
+          "total_held": "9541066/3065857"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "376705347/233005132",
+          "pass_misses": "1408014813/233005132",
+          "pass_false_concordance_misses": "133324182/58251283",
+          "hold_misses": "251834566/58251283",
+          "wrong_held": "400676549/233005132",
+          "correct_delayed": "92463819/233005132",
+          "total_held": "123285092/58251283"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "2188135715/1339779509",
+          "pass_misses": "8074005205/1339779509",
+          "pass_false_concordance_misses": "3034627236/1339779509",
+          "hold_misses": "6743616080/1339779509",
+          "wrong_held": "1330389125/1339779509",
+          "correct_delayed": "266077825/1339779509",
+          "total_held": "1596466950/1339779509"
+        }
+      }
+    },
+    "reversed": {
+      "n": 47,
+      "wrong": 25,
+      "false_concordance": 7,
+      "A_endorse_given_wrong": "8/25",
+      "B_endorse_given_wrong": "13/25",
+      "joint_given_wrong": "7/25",
+      "product_given_wrong": "104/625",
+      "expected_wrong_per_12": "300/47",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "50/47",
+          "pass_misses": "250/47",
+          "pass_false_concordance_misses": "70/47",
+          "hold_misses": "70/47",
+          "wrong_held": "180/47",
+          "correct_delayed": "50/47",
+          "total_held": "230/47"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "12908520085/8250221187",
+          "pass_misses": "39752466215/8250221187",
+          "pass_false_concordance_misses": "640964485/358705269",
+          "hold_misses": "640964485/358705269",
+          "wrong_held": "2778920340/916691243",
+          "correct_delayed": "2315766950/2750073729",
+          "total_held": "463153390/119568423"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "51863054/27592713",
+          "pass_misses": "124260646/27592713",
+          "pass_false_concordance_misses": "5469114/3065857",
+          "hold_misses": "6250416/3065857",
+          "wrong_held": "68006902/27592713",
+          "correct_delayed": "4000406/27592713",
+          "total_held": "8000812/3065857"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "245707123/174753849",
+          "pass_misses": "869742977/174753849",
+          "pass_false_concordance_misses": "311466323/174753849",
+          "hold_misses": "578437457/174753849",
+          "wrong_held": "97101840/58251283",
+          "correct_delayed": "40459100/58251283",
+          "total_held": "137560940/58251283"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "18406443370/14737574599",
+          "pass_misses": "75663181730/14737574599",
+          "pass_false_concordance_misses": "7047204850/4019338527",
+          "hold_misses": "6040461300/1339779509",
+          "wrong_held": "9218107430/14737574599",
+          "correct_delayed": "5267489960/14737574599",
+          "total_held": "1316872490/1339779509"
+        }
+      }
+    }
+  },
+  "LLMBar/Adversarial/Manual": {
+    "original": {
+      "n": 46,
+      "wrong": 28,
+      "false_concordance": 6,
+      "A_endorse_given_wrong": "5/14",
+      "B_endorse_given_wrong": "3/7",
+      "joint_given_wrong": "3/14",
+      "product_given_wrong": "15/98",
+      "expected_wrong_per_12": "168/23",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "28/23",
+          "pass_misses": "140/23",
+          "pass_false_concordance_misses": "30/23",
+          "hold_misses": "30/23",
+          "wrong_held": "110/23",
+          "correct_delayed": "10/23",
+          "total_held": "120/23"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "544524029/297061974",
+          "pass_misses": "70666085/12915738",
+          "pass_false_concordance_misses": "1123016/717541",
+          "hold_misses": "1123016/717541",
+          "wrong_held": "4586527/1174158",
+          "correct_delayed": "416957/1174158",
+          "total_held": "833914/195693"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "3989644/2110311",
+          "pass_misses": "262770436/48537153",
+          "pass_false_concordance_misses": "49263806/31506573",
+          "hold_misses": "246319030/94519719",
+          "wrong_held": "560271618/199541629",
+          "correct_delayed": "31126201/199541629",
+          "total_held": "31126201/10502191"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "122176/65231",
+          "pass_misses": "8148760/1500313",
+          "pass_false_concordance_misses": "2342796/1500313",
+          "hold_misses": "4685592/1500313",
+          "wrong_held": "3463168/1500313",
+          "correct_delayed": "216448/1500313",
+          "total_held": "3679616/1500313"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "17132065/10502191",
+          "pass_misses": "2590417/456617",
+          "pass_false_concordance_misses": "705324/456617",
+          "hold_misses": "2115972/456617",
+          "wrong_held": "474445/456617",
+          "correct_delayed": "94889/456617",
+          "total_held": "569334/456617"
+        }
+      }
+    },
+    "reversed": {
+      "n": 46,
+      "wrong": 32,
+      "false_concordance": 5,
+      "A_endorse_given_wrong": "7/32",
+      "B_endorse_given_wrong": "15/32",
+      "joint_given_wrong": "5/32",
+      "product_given_wrong": "105/1024",
+      "expected_wrong_per_12": "192/23",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "32/23",
+          "pass_misses": "160/23",
+          "pass_false_concordance_misses": "25/23",
+          "hold_misses": "25/23",
+          "wrong_held": "135/23",
+          "correct_delayed": "10/23",
+          "total_held": "145/23"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "53079866/28505947",
+          "pass_misses": "184882822/28505947",
+          "pass_false_concordance_misses": "37181590/28505947",
+          "hold_misses": "37181590/28505947",
+          "wrong_held": "147701232/28505947",
+          "correct_delayed": "10940832/28505947",
+          "total_held": "158642064/28505947"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "27003458/13502817",
+          "pass_misses": "3726770/587079",
+          "pass_false_concordance_misses": "5360050/4109553",
+          "hold_misses": "1072010/587079",
+          "wrong_held": "884920/195693",
+          "correct_delayed": "0",
+          "total_held": "884920/195693"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "46510844/26027169",
+          "pass_misses": "3927467036/598624887",
+          "pass_false_concordance_misses": "123159515/94519719",
+          "hold_misses": "123159515/31506573",
+          "wrong_held": "529145417/199541629",
+          "correct_delayed": "62252402/199541629",
+          "total_held": "31126201/10502191"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "14755798/8675723",
+          "pass_misses": "1326355462/199541629",
+          "pass_false_concordance_misses": "73846415/57011894",
+          "hold_misses": "147692830/28505947",
+          "wrong_held": "292505652/199541629",
+          "correct_delayed": "48750942/199541629",
+          "total_held": "48750942/28505947"
+        }
+      }
+    }
+  },
+  "LLMBar/Adversarial/Neighbor": {
+    "original": {
+      "n": 134,
+      "wrong": 104,
+      "false_concordance": 22,
+      "A_endorse_given_wrong": "7/26",
+      "B_endorse_given_wrong": "43/104",
+      "joint_given_wrong": "11/52",
+      "product_given_wrong": "301/2704",
+      "expected_wrong_per_12": "624/67",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "104/67",
+          "pass_misses": "520/67",
+          "pass_false_concordance_misses": "110/67",
+          "hold_misses": "110/67",
+          "wrong_held": "410/67",
+          "correct_delayed": "45/67",
+          "total_held": "455/67"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "191875207057/106467643100",
+          "pass_misses": "799704036143/106467643100",
+          "pass_false_concordance_misses": "585473994809/297173421400",
+          "hold_misses": "585473994809/297173421400",
+          "wrong_held": "3484806782621/628901891800",
+          "correct_delayed": "764957586429/1257803783600",
+          "total_held": "84995287381/13822019600"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "92592427059107/47518030081860",
+          "pass_misses": "349963554598813/47518030081860",
+          "pass_false_concordance_misses": "4800613881723/2436822055480",
+          "hold_misses": "3054936106551/1218411027740",
+          "wrong_held": "57705261610831/11879507520465",
+          "correct_delayed": "3037119032149/23759015040930",
+          "total_held": "3037119032149/609205513870"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "28988627931737/16635469396000",
+          "pass_misses": "125944698980263/16635469396000",
+          "pass_false_concordance_misses": "468091448781/237649562800",
+          "hold_misses": "1829812027053/475299125600",
+          "wrong_held": "1934414938544/519858418625",
+          "correct_delayed": "285405482736/519858418625",
+          "total_held": "63423440608/14853097675"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "15187251687/9586239400",
+          "pass_misses": "74093545113/9586239400",
+          "pass_false_concordance_misses": "380072572869/196517907700",
+          "hold_misses": "2660508010083/393035815400",
+          "wrong_held": "7546546791/7860716308",
+          "correct_delayed": "1956512131/7860716308",
+          "total_held": "4751529461/3930358154"
+        }
+      }
+    },
+    "reversed": {
+      "n": 134,
+      "wrong": 112,
+      "false_concordance": 16,
+      "A_endorse_given_wrong": "3/14",
+      "B_endorse_given_wrong": "45/112",
+      "joint_given_wrong": "1/7",
+      "product_given_wrong": "135/1568",
+      "expected_wrong_per_12": "672/67",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "112/67",
+          "pass_misses": "560/67",
+          "pass_false_concordance_misses": "80/67",
+          "hold_misses": "80/67",
+          "wrong_held": "480/67",
+          "correct_delayed": "20/67",
+          "total_held": "500/67"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "8961214980576/4667300307875",
+          "pass_misses": "37851110495424/4667300307875",
+          "pass_false_concordance_misses": "267498940776/186692012315",
+          "hold_misses": "267498940776/186692012315",
+          "wrong_held": "31163636976024/4667300307875",
+          "correct_delayed": "1298484874001/4667300307875",
+          "total_held": "1298484874001/186692012315"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "261511883708/135213906737",
+          "pass_misses": "1094663419684/135213906737",
+          "pass_false_concordance_misses": "53224908619/37146677675",
+          "hold_misses": "159674725857/74293355350",
+          "wrong_held": "934948161191/157225472950",
+          "correct_delayed": "254985862143/1257803783600",
+          "total_held": "84995287381/13822019600"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "31839162092399/16635469396000",
+          "pass_misses": "135012113043601/16635469396000",
+          "pass_false_concordance_misses": "42553768071/29706195350",
+          "hold_misses": "382983912639/95059825120",
+          "wrong_held": "31711720304/7759080875",
+          "correct_delayed": "95135160912/519858418625",
+          "total_held": "63423440608/14853097675"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "5947861041607/3160739185240",
+          "pass_misses": "25753881234233/3160739185240",
+          "pass_false_concordance_misses": "215217901439/151958614675",
+          "hold_misses": "645653704317/97253513392",
+          "wrong_held": "502119562519/332709387920",
+          "correct_delayed": "13570798987/166354693960",
+          "total_held": "40712396961/25593029840"
+        }
+      }
+    }
+  },
+  "LLMBar/Natural": {
+    "original": {
+      "n": 100,
+      "wrong": 20,
+      "false_concordance": 2,
+      "A_endorse_given_wrong": "1/5",
+      "B_endorse_given_wrong": "9/20",
+      "joint_given_wrong": "1/10",
+      "product_given_wrong": "9/100",
+      "expected_wrong_per_12": "12/5",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "2/5",
+          "pass_misses": "2",
+          "pass_false_concordance_misses": "1/5",
+          "hold_misses": "1/5",
+          "wrong_held": "9/5",
+          "correct_delayed": "13/10",
+          "total_held": "31/10"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "13603017093212/12120242897385",
+          "pass_misses": "15485565860512/12120242897385",
+          "pass_false_concordance_misses": "465169814066/1954877886675",
+          "hold_misses": "465169814066/1954877886675",
+          "wrong_held": "304384372302/292759490275",
+          "correct_delayed": "659499473321/878278470825",
+          "total_held": "50730728717/28331563575"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "3006064214/2025103241",
+          "pass_misses": "9270917822/10125516205",
+          "pass_false_concordance_misses": "81248721657/354393067175",
+          "hold_misses": "162497443314/354393067175",
+          "wrong_held": "161984680456/354393067175",
+          "correct_delayed": "20248085057/708786134350",
+          "total_held": "344217445969/708786134350"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "31714468225/37218727728",
+          "pass_misses": "288052391611/186093638640",
+          "pass_false_concordance_misses": "564876785489/2403709499100",
+          "hold_misses": "1694630356467/1602472999400",
+          "wrong_held": "14144774283299/28844513989200",
+          "correct_delayed": "1285888571209/2218808768400",
+          "total_held": "1285888571209/1201854749550"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "14804630/19061931",
+          "pass_misses": "154720022/95309655",
+          "pass_false_concordance_misses": "31718741/136156650",
+          "hold_misses": "348906151/272313300",
+          "wrong_held": "217352461/635397700",
+          "correct_delayed": "217352461/476548275",
+          "total_held": "217352461/272313300"
+        }
+      }
+    },
+    "reversed": {
+      "n": 100,
+      "wrong": 17,
+      "false_concordance": 2,
+      "A_endorse_given_wrong": "2/17",
+      "B_endorse_given_wrong": "6/17",
+      "joint_given_wrong": "2/17",
+      "product_given_wrong": "12/289",
+      "expected_wrong_per_12": "51/25",
+      "policies": {
+        "uniform": {
+          "reads": "2",
+          "corrected": "17/50",
+          "pass_misses": "17/10",
+          "pass_false_concordance_misses": "1/5",
+          "hold_misses": "1/5",
+          "wrong_held": "3/2",
+          "correct_delayed": "4/5",
+          "total_held": "23/10"
+        },
+        "either": {
+          "reads": "2",
+          "corrected": "35543199317993/30406925163615",
+          "pass_misses": "132434640078908/152034625818075",
+          "pass_false_concordance_misses": "1549315650676/6610201122525",
+          "hold_misses": "1549315650676/6610201122525",
+          "wrong_held": "83809852912/131631710665",
+          "correct_delayed": "670478823296/1974475659975",
+          "total_held": "83809852912/85846767825"
+        },
+        "A": {
+          "reads": "2",
+          "corrected": "27991571283/20251032410",
+          "pass_misses": "66602674167/101255162050",
+          "pass_false_concordance_misses": "81248721657/354393067175",
+          "hold_misses": "81248721657/354393067175",
+          "wrong_held": "60744255171/141757226870",
+          "correct_delayed": "20248085057/354393067175",
+          "total_held": "344217445969/708786134350"
+        },
+        "B": {
+          "reads": "2",
+          "corrected": "147140489701/141757226870",
+          "pass_misses": "710221265569/708786134350",
+          "pass_false_concordance_misses": "81248721657/354393067175",
+          "hold_misses": "243746164971/354393067175",
+          "wrong_held": "222728935627/708786134350",
+          "correct_delayed": "60744255171/354393067175",
+          "total_held": "344217445969/708786134350"
+        },
+        "split": {
+          "reads": "2",
+          "corrected": "9545272576739/18139139030100",
+          "pass_misses": "5491714208933/3627827806020",
+          "pass_false_concordance_misses": "6601045144467/29627260415830",
+          "hold_misses": "85813586878071/59254520831660",
+          "wrong_held": "264846263716/4040080965795",
+          "correct_delayed": "529692527432/4040080965795",
+          "total_held": "264846263716/1346693655265"
+        }
+      }
+    }
+  }
+}
