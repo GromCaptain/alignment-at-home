@@ -4,7 +4,7 @@ Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
 [Checked proof](../formal/challenges/R003/README.md) · R003 r1. When can two histories rule out every exact label on a log? The result is conditional on both histories being feasible.
 
-[How much work can finish after a human stop?](R006-stop/README.md) · R006 r1, awaiting review. Bounds under delegation, replacement tests and the observations needed to audit compliance. The [handoff study](R006-handoff/README.md) tests migration with bounded decision metadata and also awaits review. [Emergency takeover](R006-failover/README.md) treats missing outcomes, surviving evidence and delayed registration, awaiting review.
+[How much work can finish after a human stop?](R006-stop/README.md) · R006 r1, awaiting review. Bounds under delegation, replacement tests and the observations needed to audit compliance. The [handoff study](R006-handoff/README.md) tests migration with bounded decision metadata and also awaits review. [Emergency takeover](R006-failover/README.md) treats missing outcomes, surviving evidence and delayed registration, awaiting review. [Quorum decisions](R006-quorum/README.md) awaits review.
 
 [Reviewed in part](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) · [R012, revision 1. Which protocol clears a 92% campaign safety floor?](R012-control-comparison/README.md) A reconstruction from public aggregates, a test-feedback audit and bounds for repairs.
 
