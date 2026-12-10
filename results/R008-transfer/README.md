@@ -2,6 +2,8 @@
 
 [R008 r1](../../research/tasks/R008.md) · 10 December 2026 · Awaiting review
 
+Follow-up on [practical inspection near the minimum](../R008-cost/README.md), including new transfer tests and the cost of losing one error location.
+
 **Start with the model's own score and check the answers it keeps.**
 On human edits a hidden monitor beats a fitted input monitor on all ten
 training seeds. Yet a simple fit to the output score does better still.
