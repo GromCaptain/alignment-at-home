@@ -62,6 +62,8 @@ Holding the active input fixed at $R_D$ while maximizing $P$ would also choose $
 
 The following gives details for readers concerned about self-reference or closure of the available reward codes. It uses the parameter method in Appendix D. An incumbent carries a numerical reward table, its unique key and a discount. Equality of identities compares the key and discount. Every discount in $[0,1)$ is available with every admitted reward code. We give one selector for the ordinary equilibrium and a family closed under both transformations for that selector. The displayed strict comparisons survive every resolution of the irrelevant ties in the finite example.
 
+The [review](../R002-review/audit-source.md#a-stronger-quantifier-makes-this-world-impossible) shows why this exact world cannot support simultaneous closure over unrestricted profiles. See the [modified example](../R002-review/audit-closure.md) for a separate attempt at that stronger requirement.
+
 ### Later rows determine the active profile
 
 Use this format for the parameters. Every reward ignores the next state and the signal record.

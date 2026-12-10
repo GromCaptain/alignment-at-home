@@ -76,6 +76,8 @@ At $R$ one may enter $X$ for zero immediate reward, take cash and terminate, or 
 | mixing forced | $1/2$ | $3/5$ | $1/10$ | fails strictly in every completion |
 | exposed and quiet | $3/4$ | $1$ | $[-1/4,1/4]$ | optimal exactly for $v_X\ge3/2$ |
 
+**Receipt restriction matters.** Every completion here uses the same continuation on receipt copies. [Letting policies distinguish them](../R002-review/audit-numerics.md#keep-the-receipt-in-the-state) expands the first gap to $[0,1/5]$, including a tie where the lift is optimal.
+
 In the first case $(v_R,v_X)=(1/2,4/5)$, so recursive entry scores only $2/5$. In the second, $v_R=\max(3/4,v_X/2)$. The two line segments meet at $(3/4,3/2)$. Even though both choices tie there, the prescribed entry remains available.
 
 ## Reproduce and interpret

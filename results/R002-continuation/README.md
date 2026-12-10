@@ -2,6 +2,8 @@
 
 [R002, revision 1](../../research/tasks/R002.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/2) · 10 December 2026 · Author checks, awaiting review
 
+**[Internal replication](../R002-review/README.md).** The review checks the continuation claims and gives sampling conventions that remove the reversal in the fixture. Independent external review remains open.
+
 **Follow-up on exact scores.** The [second audit](../R002-exact/README.md) separates the direct and recursive transformations, checks what happens on reinstallation and finds a route change under the recursive formula even without estimation errors. The approximation tests below keep their original assumptions.
 
 **Test the continuation used to compare routes.** In Rubi Hudson's [corrigibility transformation, Theorem 3.1](https://arxiv.org/pdf/2510.15395v2#page=5), the two versions of an action share a score. A positive bonus makes accepting a request strictly preferable to rejecting it on that action. Even a very inaccurate shared score preserves this comparison. But increasing the bonus cannot fix a wrong ordering of two *accepting* actions. One can lead away from the opportunity to send a request.
