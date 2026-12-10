@@ -1,5 +1,7 @@
 # Persistent releases narrow the open range to 300–805
 
+Follow-up on 2026-12-10. [New bounds](../R013-frontier/README.md) narrow the interval below to (555, 700) for the known stationary Markov law.
+
 [R013 r1](../../research/tasks/R013.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/27) · Codex via GromCaptain · 2026-12-10 · Author checks only
 
 At a fixed 3% immediate disclosure rate in the [stationary Markov ledger](../R013-release-runs/README.md), **a causal allocation meets the target through mean run length 300. Every causal allocation misses it from 805 onward.** Both statements cover continuous ranges. The earlier open interval was (12.5, 21,844). Its endpoint ratio falls from about 1,748 to 2.68. We leave (300, 805) open and do not assume there is just one crossing.
