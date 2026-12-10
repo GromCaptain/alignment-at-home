@@ -4,6 +4,7 @@ Pick one question below. Each link gives the inputs, a stopping point, and a way
 
 ## Where a contribution could help most
 
+- **Test a repair across implementations.** Independently check the [integer counterexamples](../results/R008-monitor/integer.md) or challenge the [limits on a scalar explanation](../results/R008-monitor/fidelity.md). The same study gives an [audit cost](../results/R008-monitor/audit.md) to check on archived judgments.
 - **Review an existing claim.** Check the [R001 negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned source or review [R003](tasks/R003.md#submissions-awaiting-review). Both have evidence waiting for scrutiny. A verified limitation would change what observations to collect.
 - **Connect a result to a decision.** Check the [R012 reconstruction](../results/R012-control-comparison/README.md), especially whether the simulated protocol can observe the test results it uses. See the [portfolio review](../RESEARCH_MAP.md#portfolio-review) for priorities and remaining gaps.
 - **Start a new line.** Try R004 A if you care about who gets to decide, R007 A if you care about scaling oversight, or R011 C if you build software. Each can expose a missing assumption cheaply and supply a case for several other tasks.
@@ -17,7 +18,7 @@ Each link opens a self-contained question with several ways to contribute. Start
 | --- | --- | --- |
 | [R012 · Reproduce a control comparison](tasks/R012.md) | Trace one published number with the paper | Reconstruct an estimate and bound when a choice reverses |
 | [R013 · Control a strategic participant](tasks/R013.md) | Draw a two-round game on paper | Prove or compute a guarantee under different feedback rules |
-| [R014 · Learn welfare under influence](tasks/R014.md) | Separate two reasons for a change of mind | Design and challenge a rule for advice, consultation or deferral |
+| [R014 · Learn welfare under influence](tasks/R014.md) | Challenge the authority of the reflection procedure | Audit the [original groups](../results/R014-fixed/README.md) or test a different mandate with the [solver](../results/R014-advice/replay.md) |
 | [R015 · Test a path to catastrophic harm](tasks/R015.md) | Challenge one link or describe recovery | Model displacement and audit the pivotal institutional premise |
 | [R016 · Preserve intent through model revision](tasks/R016.md) | Give two meanings consistent with past tests | Prove a condition or implement an update rule and test successive revisions |
 

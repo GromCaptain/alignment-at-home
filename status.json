@@ -22,7 +22,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Review the [two-path test](results/R002-exact/recursive.md) of Theorem 3.6. Check which active goal the intermediate reward sees against the [Lean witness](results/R002-exact/formal.md)."
+      "next_action": "Try to break the [new closure argument](results/R002-review/audit-closure.md) for Theorem 3.6. The [internal review](results/R002-review/README.md) found a diagonal obstruction in the earlier example."
     },
     {
       "id": "R003",
@@ -49,10 +49,10 @@
       "title": "Learning incentives and distribution shift",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/18",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Construct two equally predictive rules that disagree after a shift."
+      "next_action": "Check the [continuous and integer repairs](results/R008-monitor/README.md). Test joint failures with a cue hidden from the experimenter."
     },
     {
       "id": "R006",
@@ -79,10 +79,10 @@
       "title": "Causal evidence for monitoring",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/21",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Compare prediction and intervention on two models with identical outputs."
+      "next_action": "Check [inspection near the minimum](results/R008-cost/README.md) and the [price of one unlocated error](results/R008-cost/localization.md). Test sibling access against hidden signals on fresh, independently judged text."
     },
     {
       "id": "R009",
@@ -139,10 +139,10 @@
       "title": "Welfare objectives under influence",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/28",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Construct two explanations for the same endorsement and compare a proposed decision rule."
+      "next_action": "Challenge [incentives under hidden learning](results/R014-fixed/regime.md). Which private risks should count, and can the [price test](results/R014-fixed/hidden.md) be made practical?"
     },
     {
       "id": "R015",

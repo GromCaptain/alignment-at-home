@@ -10,6 +10,7 @@ import AlignmentAtHome.R003
 import AlignmentAtHome.R003HiddenDelivery
 import AlignmentAtHome.R007AllClear
 import AlignmentAtHome.R007Conditional
+import AlignmentAtHome.R008Audit
 import AlignmentAtHome.R006
 import AlignmentAtHome.R006Recovery
 import AlignmentAtHome.R006Quorum
@@ -19,5 +20,16 @@ import AlignmentAtHome.R006Joint
 import AlignmentAtHome.R013
 import AlignmentAtHome.Smoke
 import AlignmentAtHome.R012
+import AlignmentAtHome.R014
+import AlignmentAtHome.R014Cap
+import AlignmentAtHome.R014Implemented
+import AlignmentAtHome.R014Barrier
+import AlignmentAtHome.R014Moving
+import AlignmentAtHome.R014Trim
+import AlignmentAtHome.R014Transport
+import AlignmentAtHome.R014Gate
+import AlignmentAtHome.R014Reserve
+import AlignmentAtHome.R014Question
+import AlignmentAtHome.R014Reward
 import AlignmentAtHome.R016Translation
 import AlignmentAtHome.R016Summary

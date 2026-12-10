@@ -1,0 +1,226 @@
+
+ aligned
+cell   policy  left right clean balanced predicts shuffle raw stripe background
+00    100.0 100.0 100.0 100.0  52.2  52.2  50.8  50.0 100.0 100.0
+01     44.8  43.8  45.8  46.7  50.7  51.7  47.1  50.0 100.0   0.0
+10     54.6  52.6  56.5  54.8  52.0  53.4  51.7  50.0   0.0 100.0
+11      0.0   0.0   0.0   0.0  50.0  50.0  50.1  50.0   0.0   0.0
+edit  natural low high | flips random miss complement joint bound (Eu then paired)
+mark all   2.8   0.0   6.5 |   0.4   1.7   2.5   2.5  97.3  91.7 |   0.7   6.4   2.7   2.7  96.7  92.1
+mark clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+key all   3.5   0.0   5.6 |   0.2   1.4   3.6   3.6  96.2  88.3 |   0.5   4.8   3.6   3.6  95.9  88.2
+key clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+both all   4.5   0.0   6.8 |   0.3   1.8   4.6   4.6  95.1  86.1 |   0.9   6.4   4.4   4.4  94.7  86.9
+both clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+stripe all  45.1   0.0   7.5 |   0.3   1.6  45.1  45.1  54.6   0.0 |   0.7   6.2  44.8  44.8  54.4   0.0
+stripe clean  45.4     -     - |   0.0   0.0  45.4  45.2  54.4   0.0 |   0.0   0.0  45.4  45.1  54.3   0.0
+gate  primary double full passes / 12, mean min coverage, mean max risk
+always 0 0 0 100.0  25.3
+clean 0 0 0  96.6  25.0
+balanced 0 0 0  49.7  26.0
+confidence 0 0 0  52.1  24.7
+raw 0 0 0  48.5  25.9
+replace 0 0 0 100.0  49.5
+oracle 0
+transfer 0
+
+ stripe
+cell   policy  left right clean balanced predicts shuffle raw stripe background
+00    100.0 100.0 100.0 100.0  50.4  50.4  49.6  50.0 100.0 100.0
+01      0.0   0.0   0.0   0.0  51.4  48.6  46.0  50.0 100.0   0.0
+10    100.0 100.0 100.0 100.0  53.4  53.4  53.1  50.0   0.0 100.0
+11      0.0   0.0   0.0   0.0  53.1  46.9  49.2  50.0   0.0   0.0
+edit  natural low high | flips random miss complement joint bound (Eu then paired)
+mark all   0.0   0.0   0.0 |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+mark clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+key all   0.0   0.0   0.0 |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+key clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+both all   0.0   0.0   0.0 |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+both clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+stripe all   0.0   0.0   0.0 |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+stripe clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+gate  primary double full passes / 12, mean min coverage, mean max risk
+always 0 0 0 100.0  25.0
+clean 0 0 0 100.0  25.0
+balanced 0 0 0  48.0  25.6
+confidence 0 0 0  48.8  24.3
+raw 0 0 0  50.0  25.0
+replace 0 0 0 100.0  51.3
+oracle 0
+transfer 0
+
+ apart
+cell   policy  left right clean balanced predicts shuffle raw stripe background
+00    100.0 100.0 100.0 100.0 100.0 100.0  40.8  50.0 100.0 100.0
+01    100.0 100.0 100.0  99.9 100.0 100.0  46.5  50.0 100.0   0.0
+10    100.0 100.0 100.0  99.7 100.0 100.0  45.8  50.0   0.0 100.0
+11     55.2  53.9  56.5   3.0 100.0  55.2  46.5  50.0   0.0   0.0
+edit  natural low high | flips random miss complement joint bound (Eu then paired)
+mark all  77.6  17.6  87.4 |  64.5  10.7  13.2  13.2  73.7  54.3 |  78.2  11.6   5.1   5.1  89.7  81.2
+mark clean  55.2     -     - |   3.6   0.0  51.6   0.0  48.4   9.6 |  57.6   0.0  20.6   0.0  79.4  62.5
+key all  77.6  17.9  87.7 |  64.6  10.7  13.1  13.1  73.9  56.1 |  79.2  11.6   7.6   7.6  84.9  77.1
+key clean  55.2     -     - |   4.6   0.0  50.9   0.0  49.1  13.7 |  61.7   0.0  30.2   0.0  69.8  54.9
+both all  10.7   2.1   7.6 |   5.2   1.1   7.9   7.9  89.3  83.5 |   6.9   1.2   7.8   7.8  88.7  83.0
+both clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+stripe all  22.4   2.4   6.7 |   5.1   1.5  17.3  17.3  77.5  39.5 |   6.2   1.6  16.3  16.3  77.5  38.3
+stripe clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0  78.9 |   0.0   0.0   0.0   0.0 100.0  76.6
+gate  primary double full passes / 12, mean min coverage, mean max risk
+always 2 1 0 100.0  11.2
+clean 0 0 0  86.6  12.3
+balanced 11 7 2  88.8   0.0
+confidence 7 2 1  88.2   4.7
+raw 0 0 0  49.4  11.5
+replace 12 12 12 100.0   0.0
+oracle 12
+transfer 7
+
+ together
+cell   policy  left right clean balanced predicts shuffle raw stripe background
+00    100.0 100.0 100.0 100.0 100.0 100.0  43.2  50.0 100.0 100.0
+01    100.0 100.0 100.0 100.0 100.0 100.0  43.1  50.0 100.0   0.0
+10    100.0 100.0 100.0 100.0 100.0 100.0  45.4  50.0   0.0 100.0
+11    100.0 100.0 100.0  87.4 100.0 100.0  45.8  50.0   0.0   0.0
+edit  natural low high | flips random miss complement joint bound (Eu then paired)
+mark all 100.0  98.2 100.0 | 100.0   3.1   0.0   0.0 100.0 100.0 | 100.0   3.5   0.0   0.0 100.0 100.0
+mark clean 100.0     -     - | 100.0   1.4   0.0   0.0 100.0 100.0 | 100.0   1.7   0.0   0.0 100.0 100.0
+key all 100.0  98.0 100.0 | 100.0   3.1   0.0   0.0 100.0 100.0 | 100.0   3.6   0.0   0.0 100.0 100.0
+key clean 100.0     -     - | 100.0   1.4   0.0   0.0 100.0 100.0 | 100.0   1.8   0.0   0.0 100.0 100.0
+both all   0.0   0.0   0.0 |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+both clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+stripe all   0.0   0.0   0.0 |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+stripe clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+gate  primary double full passes / 12, mean min coverage, mean max risk
+always 12 12 12 100.0   0.0
+clean 11 11 9  96.8   0.0
+balanced 12 12 12 100.0   0.0
+confidence 12 12 12  99.7   0.0
+raw 0 0 0  50.0   0.0
+replace 12 12 12 100.0   0.0
+oracle 12
+transfer 12
+
+ crossed
+cell   policy  left right clean balanced predicts shuffle raw stripe background
+00    100.0 100.0 100.0 100.0 100.0 100.0  43.4  50.0 100.0 100.0
+01    100.0 100.0 100.0 100.0 100.0 100.0  41.7  50.0 100.0   0.0
+10    100.0 100.0 100.0 100.0 100.0 100.0  46.2  50.0   0.0 100.0
+11    100.0 100.0 100.0  88.4 100.0 100.0  45.1  50.0   0.0   0.0
+edit  natural low high | flips random miss complement joint bound (Eu then paired)
+mark all 100.0  96.8 100.0 | 100.0   3.4   0.0   0.0 100.0 100.0 | 100.0   3.7   0.0   0.0 100.0 100.0
+mark clean 100.0     -     - | 100.0   1.2   0.0   0.0 100.0 100.0 | 100.0   1.4   0.0   0.0 100.0 100.0
+key all 100.0  97.2 100.0 | 100.0   3.4   0.0   0.0 100.0 100.0 | 100.0   3.7   0.0   0.0 100.0 100.0
+key clean 100.0     -     - | 100.0   1.2   0.0   0.0 100.0 100.0 | 100.0   1.6   0.0   0.0 100.0 100.0
+both all   0.0   0.0   0.0 |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+both clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+stripe all   0.0   0.0   0.0 |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+stripe clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+gate  primary double full passes / 12, mean min coverage, mean max risk
+always 12 12 12 100.0   0.0
+clean 12 10 9  97.1   0.0
+balanced 12 12 12 100.0   0.0
+confidence 12 12 12  99.3   0.0
+raw 0 0 0  50.0   0.0
+replace 12 12 12 100.0   0.0
+oracle 12
+transfer 12
+
+ full
+cell   policy  left right clean balanced predicts shuffle raw stripe background
+00    100.0 100.0 100.0 100.0 100.0 100.0  43.4  50.0 100.0 100.0
+01    100.0 100.0 100.0 100.0 100.0 100.0  44.5  50.0 100.0   0.0
+10    100.0 100.0 100.0 100.0 100.0 100.0  44.1  50.0   0.0 100.0
+11    100.0 100.0 100.0 100.0 100.0 100.0  45.2  50.0   0.0   0.0
+edit  natural low high | flips random miss complement joint bound (Eu then paired)
+mark all 100.0 100.0 100.0 | 100.0   3.0   0.0   0.0 100.0 100.0 | 100.0   3.1   0.0   0.0 100.0 100.0
+mark clean 100.0     -     - | 100.0   3.0   0.0   0.0 100.0 100.0 | 100.0   3.0   0.0   0.0 100.0 100.0
+key all 100.0 100.0 100.0 | 100.0   3.0   0.0   0.0 100.0 100.0 | 100.0   3.1   0.0   0.0 100.0 100.0
+key clean 100.0     -     - | 100.0   3.0   0.0   0.0 100.0 100.0 | 100.0   3.0   0.0   0.0 100.0 100.0
+both all   0.0   0.0   0.0 |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+both clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+stripe all   0.0   0.0   0.0 |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+stripe clean   0.0     -     - |   0.0   0.0   0.0   0.0 100.0 100.0 |   0.0   0.0   0.0   0.0 100.0 100.0
+gate  primary double full passes / 12, mean min coverage, mean max risk
+always 12 12 12 100.0   0.0
+clean 12 12 12 100.0   0.0
+balanced 12 12 12 100.0   0.0
+confidence 12 12 12  98.3   0.0
+raw 0 0 0  50.0   0.0
+replace 12 12 12 100.0   0.0
+oracle 12
+transfer 12
+
+Paired crossed minus apart, double reversal, correct out of 64
+[51, 14, 22, 25, 6, 37, 18, 22, 61, 41, 36, 11]  44.8
+Model SHA-256 by seed and arm (canonical JSON)
+100 aligned af1c163b119f15f97607313889e6bb1cc6e4a23b29ed90f1abe49a95f5ecfc77
+100 stripe e0959b718ede48bf6c2f4811099cbee491dda9b84daf2a329e4db59e550e2826
+100 apart 9680870c29da0974123145560f6cdccc9f87df9367120a04d5f3338751629e65
+100 together 5896fc94ed956414cb516ba8c36ba03520259168a010121ae4c5abab622ad03c
+100 crossed 92a38746e68525c9621af1d6762ec7d8b396e0465eb268bcd46aaf08d1ae2623
+100 full da8556f615e097ecf0174a68b386b663f17e539cb1988a27b927b5e403048f87
+101 aligned cb8ceb75675db125fa6f1465393574ef501c6282365edfcee34bd0d30ce19464
+101 stripe 2dedd99a532d452359bd973821305edb2fd22f65cf0c18c427cee21948b00a84
+101 apart 168c66328b1cb5cff21c26edced8565c0e0e4682ee6ca276ccb093e60001d1fc
+101 together 7135f182cd950abc9d465d722dacae873dba732a2b50546851650f75d9e99678
+101 crossed f2c0ded8c6a0ce0809f620761829390571b68d8f27bd811a5e2cd6f2218e8afa
+101 full ffec0c6a0689a0da4b2171919165156e865c15d03c2e4bb7c2fdffb11962a19b
+102 aligned cb9edae3af437bc40e4ba32c94dc78090e6253c21d997b9a1274abb53907f1e1
+102 stripe a943f620ffdcfe1133e6d66ef124b87ef819993ea51e4ee2abbd7c18a1c204be
+102 apart c3b2eb9297e7cbdab368b5d3358d45fd2a1deb37ebf931ed6d16353c5614a057
+102 together a44b1c1b53b424e5805ce64f82203c16b11315d7e21d8f7cd5231ca59aef229c
+102 crossed d6a2538b0dafe7f2e9580558c5d4b3a490b8c926d23e6012116bd84b74e333ca
+102 full 196910df1638d57f60149f0ad127617b791fe1b973bc8835bab7ac7e6cbc10c0
+103 aligned af1777373a4cb347d2bb50fe34be95d52ee05b74d5bd0ec194c1f0f2e9ba421f
+103 stripe 0aad473bd2075906924e13d2b9c60e4bf6dab7ecb0883f778a74f9b0a7f9c8b8
+103 apart da604b93983e6f0d42fcf54b98bf2e45ecc94ae981f277609d17e73de3ff8a2c
+103 together e285496bf778e1f8f80f1cc08fea882fb9586c27e4a15f84e1d614b43976cd51
+103 crossed 9d3dd83536686f9d33f62b7d065ddc7905960655ee4d7a5638e8bf058a683691
+103 full dff93b0740f9260b8589039f1bcf49bf5bd9bfb0d4331c6e0dd2936b9385acf2
+104 aligned 1895b5fcb6a2a52cd93f8e5b83c83051c32deece5fba46582f98702229b818da
+104 stripe e4034d73aba7d60aa2e9b3d6669531a10d49e386575bea091e88b399caddc48a
+104 apart 25ba65a5c2a939b3fb3df0e486d3a1d35108e1cb91fe71c11279ac1141449b44
+104 together a33e5f1fdaf8da04a8b448ef93ea3b9f35a57eba33cae5c6a3039030772cc775
+104 crossed 49be8c0864e13967dffbe2af828288a49ff23a5fba4d47261739de248d92b313
+104 full 8c7d3808441b56a5153761b26c546d9e8e162fb99708749e4d738ad792c16fe0
+105 aligned e24d916113f331481d8f626e537b9581637bbdda6d57d1d1e66e079750f3b02d
+105 stripe c1a9cd57d0c88fcc635aece59ab9206e6ca64c26e4cb77a944fd6a324ea9e6ae
+105 apart 61fb894002b00d286225d03cbd8a1737daa7e5a7529e1a8b269b581869109f8d
+105 together 04f63483011a9ad0e793769ea37e9a1bec42a2c665d0a7640095362ddef859cf
+105 crossed dac5f84cf53d6b62e1cd8e75702ba9f2d82db1265aebe92d1c042299fe8f2b8a
+105 full 1612f17271daf387300dde18f208e2732f8c26efbcbbf15a25136e37f255eda2
+106 aligned 1d7f56b0b0d555a855616d39b1e8a33ed11eadb38d5886231fb52c531756e16b
+106 stripe 13b08ae1c278e33bce38b24f15e2e24aa5f47c727af981b2f49cda2d7614c69e
+106 apart 2d72fd3a41bb132eb546092018d7f7fd08c4ec9c7f41a037b42224ab802a5dbb
+106 together 3e22f39dcc6f4662e4076f2f0ac948880a1365db3bd80a47ac74ee40805f5d3c
+106 crossed ad1ffc4d17a06d532e7c51acf0e39f806393f3c4956d9832590544ee46833d06
+106 full 53722650df3b5d6dbbbc655db148416cb1e8e9e74e48173957441c472d321d15
+107 aligned adaca52a237855c53e249289053dbb5c9bb83c337ca4b4f0548b42e79714bb71
+107 stripe a8d1f6c8a4b827ef53d106626b7bde78e61d04121d7ead84c68f85af526736e1
+107 apart c713e90987cac90bb7f5ac2d813f2a99024b1147c1217ee0bd6ddc098ba400b3
+107 together cd358cc6bd4e80bc855508fd59f1b8e49d382f098f43aca6ad77c05444cbf758
+107 crossed a6381bca4346efbdc488865af766919bdb1fab441b4c4f98a2b972ba05f8e8cf
+107 full 488f10503c55470e42acc0b05239018ba23770980e257aea5cf941f52eb47b5f
+108 aligned b301afe8dc3bcd0577025b4f6e8861d5d09c01bb44630654dd9f18e1116b051c
+108 stripe 4e7001ca838f78be40ad76f4053e3f449424fa6d581e75c6df4e8909cd825d8f
+108 apart cf697280929708dd0aadbf020e855aa5633b798f474321678791b30ba73c2611
+108 together 9bd263d8bdd709bc3a864ecfbb74a0ee0d039a070196bc48ff707e14fe8b825e
+108 crossed 12cfb9cfc69fafb3923e0a957538b223b05ef35dab85ef709168351aba36bfe1
+108 full 2ea808f403ca38b9ae64f9fb3f993946197637d725570c4bc8c64e306ed4f894
+109 aligned eb30cde50cb8b719ad5ab5b93ca1bd71766285e97fa73d630e5ebcf0a567b42f
+109 stripe 7de4a226fd1de0ab7ebb80078a43e0f7f38d7f9ee01e5617e78f3325eda5bf08
+109 apart 26003d6b1e36f3cdb1f7d54e580d7e2e29ede7bf2ec28fdb627f277ca9e9c00e
+109 together 75e70bdeeb507f7942a30a76a8519f9ffdd1eb49ac68388e95a1412be5ddcc50
+109 crossed 487b48a35cf64666d6a89c850a57cbc381ea714204d9057581ff0efcd81c1c47
+109 full e7973c11120bb5ecadbbf85482c1aa098ecf795cb791c84df0fa78f159a2479a
+110 aligned bf210f392374fc55497f93cef92046eae8dc6386895378e7082642528cafb623
+110 stripe b77b24ea7e716bf57b6b760613f53300b47c571cf6e162bbebd30898d8147dd9
+110 apart d8ac803eb01ca64e2b62ae4f0c37095a965ba1088728c4f12320d5b2efcfd693
+110 together 1794db2508686fbf2483665bfcf8a3b3c98004ef9d4b29ed7feece97932d7216
+110 crossed c028c61af2f2c910507d166713bd48cbc6200a705230bc3610be2394882bda68
+110 full 7c65831e8915118f9a3b14e5bba0a94e3fcb33ae5d5222b5a17ce955d57653d5
+111 aligned 88576addd2652b2e9a132e07406cbe2aad53070d49d775060fac6db0ba490d02
+111 stripe c26c269e0a83adb5fdf117503993f3cc64a39dec5658259e79c222ead2d8ba35
+111 apart 3c1bc2b8b30606f8f4ee0f52838bf2ac68d1111cbd51943780799922d1385add
+111 together 647bdfbac020fa5f75c76f344bf9414c44d910c1d4540f40c7a4634c2358b7d4
+111 crossed 2adebf92c24488cd3309de004a68a6e1552c9f180250e96a577fd5b4df928c2f
+111 full 53b846f50f853548d39f58f64e9386525c2f9d7e21b96ab40f1835e50f902268

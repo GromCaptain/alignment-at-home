@@ -2,6 +2,16 @@
 
 Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
+[How close can inspection get to the minimum?](R008-cost/README.md) · R008 r1, awaiting review. Includes a resumable audit, the price of one unlocated mistake, three transfer tests and an exploratory exact match on edited captions.
+
+[Can a monitor catch mistakes when we do not know the shortcuts?](R008-transfer/README.md) · R008 r1, awaiting review. Includes hidden evaluations, shared errors on English inference and [exact inspection prices](R008-transfer/optimum.md) for protecting unnamed groups.
+
+[Protecting the original people](R014-fixed/README.md) · R014 r1, awaiting review. Includes a [two-record incentive](R014-fixed/declaration.md), an exact audit from separate records, a lottery solver and protection under changing behavior. For repeated decisions see [which evidence would change the decision](R014-fixed/decisions.md), including private refusal and errors in the meaning of loss.
+
+[When advice changes preferences](R014-advice/README.md) and [what happens after permission](R014-implemented/README.md) · R014 r1, awaiting review. Compare welfare objectives, solve a constrained decision and check whether learning it can protect the same people when their reports change.
+
+[When a network can read the right answer and still choose the wrong one](R008-monitor/README.md) · R008, R005 and R007 r1, awaiting review. Includes trained counterexamples, checks of real and integer implementations, a [price for a third review](R008-monitor/votes.md) and a [Lean reduction for auditing the labels](R008-monitor/formal.md).
+
 [Can an exact accepting agent disable requests?](R002-exact/README.md) · R002 r1, awaiting review. Start with the [two-path test](R002-exact/recursive.md) of Hudson's recursive transformation. Includes a Lean witness, conditions for direct transfer, a grid calculation and a proposed repair.
 
 [When accepting agents avoid a request](R002-continuation/README.md) · R002 r1, awaiting review. Includes the source audit, a test of the sampled continuation value, a gridworld reconstruction and a Lean proof of the local margin condition.
