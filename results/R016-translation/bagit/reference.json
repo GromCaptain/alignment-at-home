@@ -1,0 +1,41 @@
+{
+  "revision": "8eb3c782de19928e60d27ebe54434a6f5e1e5980",
+  "source": "https://github.com/GromCaptain/alignment-at-home/actions/runs/48498756343/job/148987509148",
+  "module_sha256": "1c851d04fb8ebdc28e5ad2ffc484569575a1f3922ed83abccd61edd3ee26f80a",
+  "observed": {
+    "repacked-payload": {
+      "valid": true
+    },
+    "retagged-remap": {
+      "valid": true
+    },
+    "sha512-only": {
+      "valid": true
+    },
+    "stale-payload": {
+      "details": [
+        "ChecksumMismatch"
+      ],
+      "error": "BagValidationError",
+      "valid": false
+    },
+    "stale-tag": {
+      "details": [
+        "ChecksumMismatch"
+      ],
+      "error": "BagValidationError",
+      "valid": false
+    },
+    "tagged": {
+      "valid": true
+    },
+    "untagged": {
+      "valid": true
+    },
+    "untagged-remap": {
+      "valid": true
+    }
+  },
+  "python": "3.10.12",
+  "validator": "1.9.0"
+}

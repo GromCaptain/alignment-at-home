@@ -162,7 +162,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Review the [translation and archive study](results/R016-translation/README.md). Challenge its retained fields or safe timeout using a separately specified reader and mandate."
+      "next_action": "Review the [receipt experiment](results/R016-translation/bagit/README.md) with a separately specified reader. Freeze the original receipt, then test identity and timely access after migration."
     }
   ],
   "reviewed_findings": [
