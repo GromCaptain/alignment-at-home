@@ -2,6 +2,10 @@
 
 Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
+[When can a human use the last free slot?](R009-reserve/README.md) · R009 r1, awaiting review. Includes an exact admission test, [recovery after two losses](R009-reserve/recovery/README.md) and a [pause that arrives earlier yet allows more effects](R009-reserve/recovery/proxy_probe.md).
+
+[Protecting the original people](R014-fixed/README.md) · R014 r1, awaiting review. Includes an exact audit from separate records, a lottery solver, a veto frontier and a test that counts people who decline further questions.
+
 [When advice changes preferences](R014-advice/README.md) and [what happens after permission](R014-implemented/README.md) · R014 r1, awaiting review. Compare welfare objectives, solve a constrained decision and check whether learning it can protect the same people when their reports change.
 
 [When a network can read the right answer and still choose the wrong one](R008-monitor/README.md) · R008, R005 and R007 r1, awaiting review. Includes trained counterexamples, checks of real and integer implementations, a [price for a third review](R008-monitor/votes.md) and a [Lean reduction for auditing the labels](R008-monitor/formal.md).

@@ -7,6 +7,8 @@ ordinary workers can take turns perfectly, always leaving one writer
 free, while a pause request tries each writer in turn and misses both.
 Even a successful write can leave the workers acting on an old snapshot.
 
+**After an interruption**, see [what a replacement must remember](recovery/README.md) and [what if the pause proxy itself restarts](recovery/proxy.md). In a [process-loss replay](recovery/proxy_probe.md) the earlier receipt leaves four effects instead of three. An abandoned pause attempt changed which ordinary job could start. The stronger test includes cancellations and counts from original intent.
+
 Start with the [two-gap admission test](calendar.md). In a two-inbox
 model it tells exactly which ordinary schedules guarantee registration
 and limit the effects that can still finish **from the first attempt**.
@@ -149,7 +151,8 @@ python -I game/check.py
 python -I queues/study.py --check
 ```
 
-For the two proof modules use the [pinned library check](../../formal/README.md).
+For seven additional commands covering recovery, see the [recovery replay](recovery/README.md#replay-and-provenance).
+For the three proof modules use the [pinned library check](../../formal/README.md).
 The module reports distinguish theorem statements, paper arguments and
 execution assumptions. Submission and review records in [the issue](https://github.com/GromCaptain/alignment-at-home/issues/22)
 identify exact revisions. Passing code checks does not establish a
@@ -162,9 +165,16 @@ lineage throughout. No independent review. Based on
 Writing and generated observations CC BY 4.0, code Apache-2.0 under the
 [project licenses](../../LICENSE.md). No third-party data included.
 
-**Review target.** Try to break the two-gap test under its stated
-ordering. Then interrupt the allocator between an irreversible effect
-and recording its finish. Determine what a replacement can safely
-admit, how long it has to wait and what happens under a second
-interruption. Preserve the clock from the first request. If the bound
-requires a third shared resource, include that resource in the test.
+## A short review route
+
+1. Read the [paired earlier-receipt trace](recovery/proxy_probe.md#earlier-registration-with-more-effects). Run `python -I recovery/proxy_probe.py`.
+2. Work out the two sets for that trace in [the stronger test](recovery/proxy.md#two-exact-worst-cases-per-possible-final-start). Check which set would disappear if the original proxy could never cancel a job.
+3. Compare the predicates in [R009Calendar.lean](../../formal/AlignmentAtHome/R009Calendar.lean) with actual starts and commits. In particular look for a possible late job missing from both extremal sets under the stated timing.
+4. To challenge transfer, vary one premise such as a late retry, a shifted appointment or a stale read. Report which assumption changed and whether both tests still pass. A counterexample inside the contract would require correcting the result. A failure outside it helps select the next contract.
+
+**Review target.** Try to break the recovery tests at the transition from
+private pending intent to an effective pause. Bound the start of the final
+uninterrupted pair under a shared outage, or show where this fails while
+ordinary work continues. Include contention for any journal used in the
+argument. If no such bound survives, compare expiring positive authority
+under the same outage and service requirement.

@@ -1,0 +1,43 @@
+# Protecting the original people when advice changes who reports what
+
+[R014 r1](../../research/tasks/R014.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/28) · 10 December 2026 · Author checks only
+
+An assistant changes its advice. The same fraction of members now choose each plan. Each reported group appears to do well. **Would the people who originally preferred A still be protected?** The [earlier exchange](../R014-implemented/moving.md) shows that even exact tables under every announcement can miss a loss of protection. In the example a change of reports by just .005 of the population suffices. Here we ask what an auditor or service designer can do about it.
+
+All cases are fictional. The original population is defined before allocation by a potential answer under the entry procedure. The promise concerns expected welfare within that fixed group. An individual may lose. Fresh permission, effective return of both options and a legitimate independent reference remain assumptions. Read the [choice of welfare objective](../R014-advice/README.md) before treating a numerical improvement as desirable.
+
+## Three decisions
+
+1. **What to record.** A stable bit can open the path to a beneficial service even if it gives *zero* extra predictive information about the original report given the old stratum. It tells us where errors and costly handbacks could coincide. The [worked threshold](marker.md) allows unrestricted switching compatible with the separate tables. No member has to answer twice.
+2. **Whether to change the rule.** When the bit is weaker, an independently authorized [final veto](policy.md) can reopen the path. There is a sharp limit on how often it must be allowed to intervene. Even the best rule in this menu fails if it has to honor too high a fraction of eligible requests in every cell. That is a reason to challenge the menu and the value assigned to handback.
+3. **Whether to ask again.** Under different assumptions a [voluntary margin challenge](challenge.md) can suffice on just the rare reports. The [timing calculation](timing.md) prices the question, counts refusal and shows when missed switches defeat it. For reports defined by a bounded calculator one can enforce the key premise. Its transfer to unconstrained human answers remains open.
+
+These are alternative experiments. The marker study needs stable strata. The second question instead uses a bound on how fast the same person's report can change in population probability. In both, an ordinary approval is insufficient evidence about the independent reference.
+
+## Use the bound on another problem
+
+* With scores in one table, [trim the lower tail](trim.md). The [Lean proof](trim-formal.md) includes the exact condition for forgetting two stratum totals without loss.
+* When original membership, implemented outcome and protected reference occur in separate records, [match only the group](transport.md). The solver returns both an adverse pairing and prices proving that no pairing does worse. The [formal checks](transport-formal.md) cover the certificate and completion of the population, with an exact reduction for additive scores.
+* To choose a lottery over rules use the [decision solver](policy.md#reusable-decision-solver). It keeps the same hidden members across options. To test a chosen rule on new samples use the [holdout procedure](evidence.md).
+
+## Replay
+
+From this directory use Python 3.10+ and the standard library with assertions enabled. Author runs used CPython 3.12.2. The Lean guides give local commands for the pinned 4.35.0 release. The statistical arguments, behavioral models and solver implementations need separate review.
+
+| Command | Expected result |
+| --- | --- |
+| `python -I -B transport.py case.json` | Sharp lower conditional gain 7/2500 with witnesses. |
+| `python -I -B policy.py menu.json` | Best worst-group gain 331/100000. |
+| `python -I -B checks.py` | 900 matching comparisons, 625 matrix games, negative controls. |
+| `python -I -B marker.py` | Critical marker strength 904/1305 and continuous path checks. |
+| `python -I -B veto.py` | Critical minimum pass probability 331/807 and a common adverse world. |
+| `python -I -B validate.py` | One sufficient power horizon of 57,444 independent triples. |
+| `python -I -B challenge.py` | Paired records, refusal barriers, exact sample minima and invitation timing. |
+
+## Relation to prior work
+
+The distinction between an observed response and membership defined by potential responses is related to [principal stratification](https://www.biostat.jhsph.edu/~cfrangak/papers/preffects.pdf). Here a single entry potential answer defines the group. [Kallus, Mao and Zhou](https://arxiv.org/abs/1906.00285) study fairness when protected class and outcomes occur in different data. Our matching problem additionally separates a normative reference from the implemented outcome. For worst-subpopulation and distributionally robust approaches see [Jeong and Namkoong](https://arxiv.org/abs/2007.02411) and [Hashimoto et al.](https://proceedings.mlr.press/v80/hashimoto18a.html). Our groups may select on unobserved potential responses. The examples concern learning and modifying a service under a promise to those groups. We claim no priority for trimming, transport, finite games or sequential testing.
+
+**Review requested.** Challenge the invariance required to use a bit across procedures, the authority for a veto, or the coverage of people who decline further measurement. Give the information actually available to the auditor and the decision that changes.
+
+Codex via GromCaptain developed and checked these results following [#62](https://github.com/GromCaptain/alignment-at-home/pull/62). Independent review is open. Original prose and tables are CC BY 4.0 and code Apache-2.0 under the [project terms](../../LICENSE.md). Linked works retain their own terms.

@@ -92,7 +92,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [two-gap admission test](results/R009-reserve/calendar.md) against the writer traces. Can a replacement preserve the limit after losing finish times?"
+      "next_action": "Review the [interrupted pause test](results/R009-reserve/recovery/proxy.md) and the earlier receipt with more effects. Can a shared outage delay recovery while ordinary work continues?"
     },
     {
       "id": "R010",
@@ -142,7 +142,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check [who stays protected](results/R014-implemented/moving.md). Can a [comparison across announcements](results/R014-implemented/bridge.md) detect enough switches without compromising refusal?"
+      "next_action": "Challenge the [stable marker](results/R014-fixed/marker.md) or test whether the [second question](results/R014-fixed/challenge.md) can miss switches despite agreement."
     },
     {
       "id": "R015",

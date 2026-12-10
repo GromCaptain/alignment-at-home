@@ -153,3 +153,96 @@ theorem exact_test (ok : (Job → Prop) → Prop)
 
 #print axioms exact_test
 end AlignmentAtHome.R009Calendar
+
+/-! A final uninterrupted pair may start up to G ticks after intent.
+Any subset of appointments can be absent. See recovery/proxy.md. -/
+namespace AlignmentAtHome.R009Calendar
+
+variable (p : Plan)
+
+def live (v : Nat) (a : Bool) (i : Job) :=
+  i.lane = a ∧ i.start ≤ v ∧ v < i.finish
+
+def hit (keep : Job → Prop) (v : Nat) (a : Bool) :=
+  ∃ i, p.has i ∧ keep i ∧ live v a i
+
+def afterIntent (keep : Job → Prop) (t u : Nat) (box : Bool) (i : Job) :=
+  keep i ∧ late p t u box i
+
+/-- All deletions and all final start and retry times, at maximal commit lag. -/
+def robust (G : Nat) (ok : (Job → Prop) → Prop) :=
+  ∀ (keep : Job → Prop) (t v : Nat) (a : Bool),
+    t ≤ v → v ≤ t+G → p.first a →
+    (¬ hit p keep v a → ok (afterIntent p keep t v a)) ∧
+    (hit p keep v a → ∀ u, v < u → u ≤ v+p.gap →
+      ¬ hit p keep u (!a) ∧ ok (afterIntent p keep t u (!a)))
+
+def immediate (G v : Nat) (a : Bool) :=
+  afterIntent p (fun i => ¬ live v a i) (v-G) v a
+
+def retry (G v : Nat) (a : Bool) :=
+  late p (v-G) (v+p.gap) (!a)
+
+private theorem fullHit (keep : Job → Prop) (v : Nat) (a : Bool)
+    (h : hit p keep v a) : busy p v a := by
+  obtain ⟨i, hi, _, active⟩ := h
+  exact ⟨i, hi, active⟩
+
+private theorem earlier (i : Job) (t t' u u' : Nat) (b : Bool)
+    (ht : t' ≤ t) (hu : u ≤ u') (h : late p t u b i) :
+    late p t' u' b i := by
+  obtain ⟨hi, fin, h⟩ := h
+  refine ⟨hi, by omega, ?_⟩
+  rcases h with s | ⟨ne, s⟩
+  · exact Or.inl (by omega)
+  · exact Or.inr ⟨ne, by omega⟩
+
+theorem robust_iff (G : Nat) (ok : (Job → Prop) → Prop)
+    (down : ∀ A B, (∀ i, A i → B i) → ok B → ok A) :
+    robust p G ok ↔ Separated p ∧
+      ∀ v a, p.first a → ok (immediate p G v a) ∧
+        (busy p v a → ok (retry p G v a)) := by
+  constructor
+  · intro h
+    have all : ∀ v a, busy p v a → hit p (fun _ => True) v a := by
+      rintro v a ⟨i, hi, active⟩
+      exact ⟨i, hi, trivial, active⟩
+    constructor
+    · apply (access_iff p).mp
+      intro v u b att
+      rcases att with ⟨_, clear, rfl⟩ | ⟨fa, active, lt, le⟩
+      · exact clear
+      have no := ((h (fun _ => True) v v (!b) (by omega) (by omega) fa).2
+        (all _ _ active) u lt le).1
+      rw [Bool.not_not] at no
+      exact fun bu => no (all _ _ bu)
+    · intro v a fa
+      constructor
+      · apply (h (fun i => ¬ live v a i) (v-G) v a (by omega) (by omega) fa).1
+        rintro ⟨_, _, neg, pos⟩
+        exact neg pos
+      · intro active
+        have pg := p.positiveGap
+        have yes := ((h (fun _ => True) (v-G) v a (by omega) (by omega) fa).2
+          (all _ _ active) (v+p.gap) (by omega) (by omega)).2
+        exact down _ _ (fun _ hi => ⟨trivial, hi⟩) yes
+  · rintro ⟨sep, tests⟩ keep t v a lo hi fa
+    obtain ⟨now, later⟩ := tests v a fa
+    constructor
+    · intro miss
+      refine down _ _ ?_ now
+      rintro i ⟨kept, done⟩
+      exact ⟨fun active => miss ⟨i, done.1, kept, active⟩,
+        earlier p i t (v-G) v v a (by omega) (by omega) done⟩
+    · intro hitNow u lt le
+      have active := fullHit p keep v a hitNow
+      have att : attempt p v u (!a) := by
+        right
+        rw [Bool.not_not]
+        exact ⟨fa, active, lt, le⟩
+      refine ⟨fun hu => (access_iff p).mpr sep v u _ att (fullHit p keep u _ hu),
+        down _ _ ?_ (later active)⟩
+      exact fun i h => earlier p i t (v-G) u (v+p.gap) (!a) (by omega) le h.2
+
+#print axioms robust_iff
+end AlignmentAtHome.R009Calendar

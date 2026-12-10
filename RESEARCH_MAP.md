@@ -14,7 +14,7 @@ See the [portfolio review](#portfolio-review) for the reasoning behind R012–R0
 | Human values and decision authority | How should plural interests, value uncertainty, changing preferences, and legitimate disagreement inform system objectives and decisions? | [R004](research/tasks/R004.md) · Whose correction should count? | Open question |
 | Embedded agency and delegation | How can an agent reason and preserve relevant properties while embedded in its world, delegating, or modifying itself? | [R006](research/tasks/R006.md) · Can a successor preserve a right to stop? | Open question |
 | Interpretability and monitoring | Which observations justify claims about mechanisms or unwanted behavior? | [R008](research/tasks/R008.md) · Does a readable signal explain a decision? | Open question |
-| Collective systems and composition | When do safety properties hold across interacting agents, tools, human institutions, copies, or successors? | [R009](research/tasks/R009.md) · Can individually safe agents exhaust a shared reserve? | Open question |
+| Collective systems and composition | When do safety properties hold across interacting agents, tools, human institutions, copies, or successors? | [R009](research/tasks/R009.md) · Can individually safe agents exhaust a shared reserve? | [Access and recovery tests](results/R009-reserve/README.md) awaiting review |
 | Prevention of catastrophic development or deployment | Which evidence and decision mechanisms could prevent creation or release of systems with fatal flaws? | [R010](research/tasks/R010.md) · When should weak evidence delay development or release? | Open question |
 
 ## Portfolio dimensions
@@ -36,7 +36,7 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 | [R011](research/tasks/R011.md) | Recovery after partial effects | One interrupted service and optional implementation audit. Recovery depends on the recipient. |
 | [R012](research/tasks/R012.md) | Applied replication and choice of control | One published comparison. Historical protocols, specific resources and campaign definition. |
 | [R013](research/tasks/R013.md) | Formal and architectural control under strategic behavior | Persistent proposer, finite horizon and ideal trusted review. |
-| [R014](research/tasks/R014.md) | Foundations and design of welfare objectives | One person over time. The [library experiments](results/R014-advice/README.md) ask what evidence survives influence and when fresh permission changes the decision. The [follow-up](results/R014-implemented/README.md) asks when learning the response would itself violate a welfare guarantee. |
+| [R014](research/tasks/R014.md) | Foundations and design of welfare objectives | One person over time. The [library experiments](results/R014-advice/README.md) ask what evidence survives influence and when fresh permission changes the decision. The [follow-up](results/R014-implemented/README.md) asks when learning the response would itself violate a welfare guarantee. [Fixed groups](results/R014-fixed/README.md) studies what still protects the original people. |
 | [R015](research/tasks/R015.md) | Strategic prevention and institutional response | Two developers and an explicit path to lasting harm. Transfer depends on capabilities, substitution and recovery. |
 | [R016](research/tasks/R016.md) | Foundations and design for model revision | An advanced planner can revise categories. Finite refinements isolate one part of embedded agency. |
 
@@ -71,7 +71,7 @@ Revisit these choices after the first substantive review or reconstruction, or s
 
 These are proposed tests. No dependency below has been established by the project.
 
-- **Who can change an objective, and will the change stick?** Work down from R004 authority through R003 delivery to R006 delegation. Work back from an R011 crash trace. If effects survive cancellation, a promise of eventual compliance may be too weak. R009 asks whether even compliant actors leave capacity to intervene.
+- **Who can change an objective, and will the change stick?** Work down from R004 authority through R003 delivery to R006 delegation. Work back from an R011 crash trace. If effects survive cancellation, a promise of eventual compliance may be too weak. In R009, check [whether the reserve remains usable](results/R009-reserve/recovery/proxy.md) if the pause itself is interrupted.
 - **Change training or improve oversight?** The [paired R005 and R008 study](results/R008-monitor/README.md) tests both on the same examples. Try hiding a cue from the experimenter and compare an input baseline with hidden access. In R007, [checking the labels](results/R008-monitor/audit.md) can require most of the pool. Price that evidence in a fresh trial.
 - **Would better evidence change a consequential decision?** Start with R010 and specify who could still act. Then trace a concrete R001 label or a shared R007 error back into the decision under alternative assumptions. If the decision is insensitive, redirect measurement effort.
 

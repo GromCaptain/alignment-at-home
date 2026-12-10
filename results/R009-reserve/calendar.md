@@ -170,6 +170,6 @@ are first set, D, K or None for receipt alone, J. Allow a few minutes
 on one CPU. Author run on CPython 3.12.2. Controls compare with direct
 stop insertion, brute deletion and routing, and small delayed triples.
 [Separate WAL replays](calendar_probe.md) test the execution rule.
-These calculations do not establish clock bounds, fair service or
+For a separate treatment see [recovery after ordinary process loss](recovery/README.md) and [interruption on the pause side](recovery/proxy.md). These calculations do not establish clock bounds, fair service or
 crash recovery. In particular recovery that forgets the previous
 finishes can violate both rows while maintaining one spare at all times.
