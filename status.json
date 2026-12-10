@@ -19,10 +19,10 @@
       "title": "Corrigibility assumptions",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/2",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Locate one use of the specified continuation policy in a proof and test what survives a change to that premise."
+      "next_action": "Review the [continuation audit](results/R002-continuation/README.md). Check how an implementation samples and weights joint actions against the [two-route test](results/R002-continuation/backup.md)."
     },
     {
       "id": "R003",
