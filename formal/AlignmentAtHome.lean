@@ -9,3 +9,4 @@ import AlignmentAtHome.Smoke
 import AlignmentAtHome.R012
 import AlignmentAtHome.R016Translation
 import AlignmentAtHome.R016Summary
+import AlignmentAtHome.R007AllClear
