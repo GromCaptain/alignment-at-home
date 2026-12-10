@@ -142,7 +142,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Challenge the [stable marker](results/R014-fixed/marker.md) or test whether the [second question](results/R014-fixed/challenge.md) can miss switches despite agreement."
+      "next_action": "Test whether [protection without group labels](results/R014-fixed/universal.md) survives when behavior changes after the [study](results/R014-fixed/adaptive.md)."
     },
     {
       "id": "R015",
