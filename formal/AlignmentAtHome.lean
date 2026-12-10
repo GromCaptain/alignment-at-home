@@ -7,6 +7,7 @@ import AlignmentAtHome.R002Recursive
 import AlignmentAtHome.R002Reinstallation
 import AlignmentAtHome.R002Transfer
 import AlignmentAtHome.R003
+import AlignmentAtHome.R003HiddenDelivery
 import AlignmentAtHome.R007AllClear
 import AlignmentAtHome.R007Conditional
 import AlignmentAtHome.R008Audit
