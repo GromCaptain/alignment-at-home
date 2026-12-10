@@ -1,0 +1,125 @@
+{
+  "all": {
+    "model": {
+      "hidden_against_mode": 0.5075,
+      "hidden_modal_floor": 0.17492045061760136,
+      "hidden_reader": 0.4986778284351814,
+      "ideal_veto": 0.39508381520950453,
+      "margin_against_mode": 0.530625,
+      "margin_modal_floor": 0.1751022761790225,
+      "margin_reader": 0.5142281280470619
+    },
+    "ratings": 11545,
+    "threshold": {
+      "1": {
+        "full": 0.1742762909068056,
+        "independent_repeat": 0.23908470755520517,
+        "keep": 960,
+        "max_count": 644,
+        "n": 1200,
+        "pass_probability": 5.214325792047383e-13,
+        "risk": 0.11333265072005881
+      },
+      "2": {
+        "full": 0.15323128675518383,
+        "independent_repeat": 0.21369436919222737,
+        "keep": 960,
+        "max_count": 748,
+        "n": 1200,
+        "pass_probability": 1.8640486166822258e-07,
+        "risk": 0.09227984918472051
+      },
+      "3": {
+        "full": 0.12128814969072323,
+        "independent_repeat": 0.16670438355202433,
+        "keep": 960,
+        "max_count": 931,
+        "n": 1200,
+        "pass_probability": 0.22372948742507537,
+        "risk": 0.05584253700751862
+      }
+    }
+  },
+  "matched": {
+    "model": {
+      "hidden_against_mode": 0.45877551020408164,
+      "hidden_modal_floor": 0.05365077872640898,
+      "hidden_reader": 0.46128282128702297,
+      "ideal_veto": 0.3378157901855381,
+      "margin_against_mode": 0.47306122448979593,
+      "margin_modal_floor": 0.053948037023667274,
+      "margin_reader": 0.4749244891429765
+    },
+    "ratings": 2871,
+    "threshold": {
+      "1": {
+        "full": 0.05425841086164039,
+        "independent_repeat": 0.0943548713696283,
+        "keep": 245,
+        "max_count": 297,
+        "n": 306,
+        "pass_probability": 0.9604704259584733,
+        "risk": 0.03126308098997175
+      },
+      "2": {
+        "full": 0.09240219603541402,
+        "independent_repeat": 0.13533875158247521,
+        "keep": 245,
+        "max_count": 262,
+        "n": 306,
+        "pass_probability": 0.8792578660436615,
+        "risk": 0.03735087974583773
+      },
+      "3": {
+        "full": 0.13158440757200848,
+        "independent_repeat": 0.1697985948641612,
+        "keep": 245,
+        "max_count": 236,
+        "n": 306,
+        "pass_probability": 0.2660071729300712,
+        "risk": 0.05981962481962482
+      }
+    }
+  },
+  "other": {
+    "model": {
+      "hidden_against_mode": 0.5251396648044693,
+      "hidden_modal_floor": 0.21577206281322286,
+      "hidden_reader": 0.5124221132046469,
+      "ideal_veto": 0.4194411516706538,
+      "margin_against_mode": 0.5497206703910614,
+      "margin_modal_floor": 0.21567700493585723,
+      "margin_reader": 0.5274441783638095
+    },
+    "ratings": 8674,
+    "threshold": {
+      "1": {
+        "full": 0.21535623642562055,
+        "independent_repeat": 0.28862310786033546,
+        "keep": 716,
+        "max_count": 338,
+        "n": 894,
+        "pass_probability": 3.6012263409465994e-22,
+        "risk": 0.16006335457637627
+      },
+      "2": {
+        "full": 0.1740519822364473,
+        "independent_repeat": 0.24051407723314924,
+        "keep": 716,
+        "max_count": 476,
+        "n": 894,
+        "pass_probability": 7.381556630132447e-11,
+        "risk": 0.11530871306277977
+      },
+      "3": {
+        "full": 0.11776392719444437,
+        "independent_repeat": 0.16564529108948084,
+        "keep": 716,
+        "max_count": 694,
+        "n": 894,
+        "pass_probability": 0.21777530214957808,
+        "risk": 0.05596325993446434
+      }
+    }
+  }
+}

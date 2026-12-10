@@ -82,7 +82,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [two-pair obstruction](results/R008-monitor/fidelity.md). Compare a context-dependent edit and an input baseline on a new shift."
+      "next_action": "Check [inspection near the minimum](results/R008-cost/README.md) and the [price of one unlocated error](results/R008-cost/localization.md). Test sibling access against hidden signals on fresh, independently judged text."
     },
     {
       "id": "R009",
@@ -142,7 +142,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Test whether [protection without group labels](results/R014-fixed/universal.md) survives when behavior changes after the [study](results/R014-fixed/adaptive.md)."
+      "next_action": "Challenge [incentives under hidden learning](results/R014-fixed/regime.md). Which private risks should count, and can the [price test](results/R014-fixed/hidden.md) be made practical?"
     },
     {
       "id": "R015",

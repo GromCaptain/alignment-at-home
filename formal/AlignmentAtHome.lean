@@ -30,5 +30,8 @@ import AlignmentAtHome.R014Moving
 import AlignmentAtHome.R014Trim
 import AlignmentAtHome.R014Transport
 import AlignmentAtHome.R014Gate
+import AlignmentAtHome.R014Reserve
+import AlignmentAtHome.R014Question
+import AlignmentAtHome.R014Reward
 import AlignmentAtHome.R016Translation
 import AlignmentAtHome.R016Summary
