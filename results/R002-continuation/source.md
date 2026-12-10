@@ -1,5 +1,7 @@
 # Where Theorem 3.1 uses the continuation value
 
+**Subsequent check.** The [general finite comparison](../R002-exact/repair.md) extends the restricted proof below. In the printed stopped equation both starts use the modified profile. In particular a run starting with the original goal can itself change under that profile if the transformed goal can be installed later. See the [two-write example](../R002-exact/grounding.md).
+
 This note traces the policy claim in [Hudson, arXiv:2510.15395v2, §3.1, Theorem 3.1](https://arxiv.org/pdf/2510.15395v2#page=5) for [R002 revision 1](../../research/tasks/R002.md). The [arXiv history](https://arxiv.org/abs/2510.15395) lists v2 (5 August 2026) as the latest revision checked on 10 December 2026. A [published ICML version](https://proceedings.mlr.press/v306/hudson26a.html) is also available.
 
 ## What is compared
