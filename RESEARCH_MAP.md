@@ -30,7 +30,7 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 | [R005](research/tasks/R005.md) | Learning incentives and distribution shift | [Joint cue reversals](results/R008-monitor/dose.md) changed generalization in small networks. Long-run goal stability remains open. |
 | [R006](research/tasks/R006.md) | Successor guarantees under limited knowledge | Finite handoffs and an idealized register. Future successors may lack a common enforcement point. |
 | [R007](research/tasks/R007.md) | Correlated review errors and scarce expert attention | [Pilot and archived decisions](results/R007-audit/README.md) with perfect reference lookup. Test real adjudication costs and authority. |
-| [R008](research/tasks/R008.md) | Causal evidence for monitoring | [Hidden access missed its transfer target](results/R008-transfer/README.md). Check [shared mistakes](results/R008-transfer/panel.md) and the [price of protecting unnamed groups](results/R008-transfer/optimum.md). |
+| [R008](research/tasks/R008.md) | Causal evidence for monitoring | [Hidden access missed its transfer target](results/R008-transfer/README.md). Check [practical audits near the minimum](results/R008-cost/README.md) and the [cost of one unlocated mistake](results/R008-cost/localization.md). |
 | [R009](research/tasks/R009.md) | Cooperation under contention | Two or more actors sharing one resource. Institutional enforcement is a separate assumption. |
 | [R010](research/tasks/R010.md) | Evidence for pausing, restricting or proceeding | Hypothetical training and release decisions. Public audits can test premises. |
 | [R011](research/tasks/R011.md) | Recovery after partial effects | One interrupted service and optional implementation audit. Recovery depends on the recipient. |

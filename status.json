@@ -82,7 +82,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check [transfer and shared mistakes](results/R008-transfer/README.md) or the [inspection prices](results/R008-transfer/optimum.md). Compare hidden access with fitted scores on fresh, independently judged text."
+      "next_action": "Check [inspection near the minimum](results/R008-cost/README.md) and the [price of one unlocated error](results/R008-cost/localization.md). Test sibling access against hidden signals on fresh, independently judged text."
     },
     {
       "id": "R009",
