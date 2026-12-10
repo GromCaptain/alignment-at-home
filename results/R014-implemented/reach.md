@@ -21,9 +21,13 @@ Start at the independently justified $q_0=2/27$. Target $Q$ is strictly higher a
 * If both $F_x$ are strictly positive throughout $[q_0,Q]$, one uniformly valid procedure reaches Q in finite time with probability at least $1-\alpha$ for $0<\alpha<1$. It need not know the positive margin.
 * If either $F_x(s)\le0$ at any $s\in[q_0,Q]$, every uniformly valid procedure reaches Q with probability at most $\alpha$ on these same observable rate functions, even when actual hidden pairings are favorable.
 
-For error below one half these alternatives separate reliable reach from impossibility. Assume measurable policies and observation laws throughout. The [formal argument](barrier-formal.md) checks the finite rational crossing step and explains the extensions.
+For $0<\alpha<1/2$ these alternatives separate reliable reach from impossibility. Assume measurable policies and observation laws throughout. The [formal argument](barrier-formal.md) checks the finite rational crossing step and explains the extensions.
 
 The statement concerns reaching the target with the stated floor. Proving it beats direct reflection needs a separate comparison. A different information release, an independent reason to exclude some responses, or permission to try a path outside the floor can change reachability.
+
+### Why positive error matters
+
+The sufficient result need not hold at zero error. Even give the learner the balanced [linked table](linked.md) and keep reports and protected responses fixed. Compare the planning curve below with a world having ordinary execution .10 in every cell at every announcement. At .20 the linked minimum in one group is $.01-.12(.20)+.25(.20)(.10)=-.009$. Use an attaining pairing and freeze all responses. At and beyond .20 the group loses, since the protected component is positive. Both ordinary bit outcomes have positive probability in every observed cell of that world, and the protected record law is unchanged. With the ordinary study observations, every finite planning history law is absolutely continuous with respect to the corresponding adverse law, including adaptive decisions using the same kernels. Zero error forbids crossing by each finite time in the adverse world, hence also in the planning world. A countable union forbids ever crossing there. The planning curve nevertheless has strictly positive linked floors throughout. This argument concerns ordinary arm and protected arm records on separate cases, without extra paired observations.
 
 ### Why jumping cannot evade a barrier
 

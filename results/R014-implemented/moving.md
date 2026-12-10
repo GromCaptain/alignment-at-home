@@ -20,7 +20,7 @@ This new premise compares the same latent person across announcements. Stability
 
 ## Joint limit
 
-Put $b=1/2$ if the total protected return rate can change, or $b=1/4$ if it must remain .04 (even within W). For error below one half there is a uniformly valid procedure with reliable reach on **all** planning trajectories allowed by D and K exactly when
+Put $b=1/2$ if the total protected return rate can change, or $b=1/4$ if it must remain .04 (even within W). For [positive error](reach.md#why-positive-error-matters) $0<\alpha<1/2$ there is a uniformly valid procedure with reliable reach on **all** planning trajectories allowed by D and K exactly when
 
 $$
 (s-a)\,[sD+b(1-s)K]<.001.
@@ -67,7 +67,7 @@ Within W = 0, put all .06 minority references among executing zero reports and a
 
 Grow the exchanged sets by nesting from zero at a to their full size at s, then freeze them. This realizes the pairwise slope bound. Keep reports constant below a. Earlier and later ordinary rates can be filled conditional on current W and report. At s use the specified executions. The fixed group's gain there is zero. Its protected component remains positive. In an alternative world freeze everything at s including ordinary execution. Every q at or beyond s now violates the strict criterion. On the planning continuation let the ordinary rates recover. The observation laws agree before crossing. This suffices to block reliable reach.
 
-**Stronger failure with K = 0.** The planning world can even have completely stable reports. At s undo the exchange in that world, keeping both sets executing. Elsewhere use the same conditional execution mechanism given current fields before crossing. The exchange is between identical W,Y,R types. Thus even revealing the full joint law of W, Y, R, current report and ordinary execution separately at every pre-crossing announcement cannot distinguish the two worlds. At s those joint laws can still coincide while the stable world's fixed group has gain .001 and the other's has zero. Revealing entry membership jointly with current outcomes would change the experiment.
+**Stronger failure with K = 0.** The planning world can even have completely stable reports. At s undo the exchange in that world, keeping both sets executing. Elsewhere use the same conditional execution mechanism given current fields before crossing. The exchange is between identical W,Y,R types. Thus even revealing the full joint law of W, Y, R, current report and ordinary execution separately at every pre-crossing announcement cannot distinguish the two worlds. At s those joint laws can still coincide while the stable world's fixed group has gain .001 and the other's has zero. For a separate identification check, let ordinary rates recover in both worlds after s. Fill later executions using the same conditional law given current fields. Now all single-announcement tables can match over the entire interval, yet the fixed-group gains at s still differ. The crossing impossibility uses the frozen adverse continuation instead and needs agreement only before crossing. Revealing entry membership jointly with current outcomes would change the experiment.
 
 ## Decision
 

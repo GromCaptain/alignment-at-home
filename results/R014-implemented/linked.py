@@ -113,6 +113,7 @@ def main():
     q = F(".20")
     assert exact(q,rates(q),rates(q))==F(".001")
     assert exact(q,rates(q),rates(q),False)==F("-.0014")
+    assert exact(q,F(".10"),F(".10"))==F("-.009")
     print("245 transport and dual checks passed, including a separate return control")
     # Vary total t and minority returns u in the differing stratum.
     # Split matching returns between both labels, respecting capacities.

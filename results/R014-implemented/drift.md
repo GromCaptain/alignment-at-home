@@ -6,7 +6,7 @@ A person may react to the advertised odds even when assigned to reflection. In t
 
 Keep the [linked table](linked.md) at entry $a=2/27$, fixed W,X,Y, and the same ordinary planning curve with its known rate bound 6. Only the protected return bit R may additionally respond. Let the law of (W,Y,R) change by at most $K|q-r|$ in total variation between any two announcements. This limits aggregate drift. People with the same W,Y may swap their decisions freely. Assume the bound is independently justified.
 
-Ask for uniform validity under all permitted ordinary curves and protected drift, and reliable reach on the ordinary planning curve **for every** permitted protected trajectory. As before take error below one half. Write $s=.20$. The exact conditions are
+Ask for uniform validity under all permitted ordinary curves and protected drift, and reliable reach on the ordinary planning curve **for every** permitted protected trajectory. As in the [learning theorem](reach.md#why-positive-error-matters), take $0<\alpha<1/2$. Write $s=.20$. The exact conditions are
 
 | Constraint on protected returns | Necessary and sufficient |
 | --- | --- |
