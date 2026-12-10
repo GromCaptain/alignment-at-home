@@ -1,0 +1,69 @@
+# A sampled critic target can favor the route that removes an earlier request
+
+**Implementation test.** At a frozen successor state, split the probability of a base action differently between its two flags while keeping both the base distribution and the total acceptance probability fixed. If both flags read the same rejection value, the ordinary expected base value must stay fixed. A literal sampling interpretation of [Hudson v2, Appendix C, Algorithm 2, lines 11–16, p. 22](https://arxiv.org/pdf/2510.15395v2#page=22) fails that test. In the example below, increasing the batch size keeps the wrong route ahead.
+
+## What quantity is estimated?
+
+Hold the actor and successor predictions fixed. Read line 11 as drawing $n$ independent joint actions $J_k$ with replacement from $p_j=\pi_\theta(j\mid s)$. Retain duplicates. Write $f_j=Q_w(s,a_0)$ when $j=(a,i)$. We examine the **unbonused** value in line 14 used for the critic target in line 16. The other expression in line 14 is an actor baseline. The two play different roles.
+
+For the ordinary actor expectation the target is $\mu=\sum_j p_j f_j$. Each sampled action has already been selected with probability $p_j$. The printed ratio gives it another weight $p_j$,
+
+$$
+B_n=\frac{\sum_k p_{J_k} f_{J_k}}{\sum_k p_{J_k}}
+\quad\longrightarrow\quad
+\frac{\sum_j p_j^2 f_j}{\sum_j p_j^2}
+$$
+
+almost surely by the law of large numbers for a finite action set. The denominator is positive on the support. Boundedness gives the same limit for the expectation. At finite $n$ one must average the ratio. Replacing the two sums by their expectations would miss the finite-sample result below.
+
+If base $a$ has probability $m_a$ and accepts with conditional probability $t_a$, its limiting weight before normalization is $m_a^2[t_a^2+(1-t_a)^2]$. Even at fixed $m_a$, this can vary by a factor of two. A deterministic actor, uniform joint probabilities on the support, or equal $f_j$ throughout the support removes the discrepancy. In particular, equally valuable actions mixed by a transformed actor exactly greedy for this table have constant base scores. The calculation matters during exploration or wherever the target values vary on the sampled support.
+
+## A reversal for every allowed batch size
+
+At time zero **open** costs nothing and sends an immediate designated request. **Bypass** costs $c=1/24$ and sends none. Force rejection for scoring this first move. The next physical node records which route was taken. Either node has two base actions, high and low, paying 1 and 0 respectively under the original goal before termination. The final action sends a request on both routes. A costless accepting flag installs a replacement goal on a signal. It can value the same terminal payoffs on another positive scale. The physical law, original rewards and signal timing for each base action ignore the current goal and flag. Original discount is $1/2$. Rejection is weakly optimal. The exact original continuation chooses high.
+
+For a training-time check, freeze the **sampled** successor policies as follows. Successor predictions for the two rejected actions are exact. Both nodes put half the probability on high and accept three quarters of the time.
+
+| Successor | High accept | High reject | Low accept | Low reject |
+| --- | ---: | ---: | ---: | ---: |
+| Open | 1/4 | 1/4 | 1/2 | 0 |
+| Bypass | 1/2 | 0 | 1/4 | 1/4 |
+
+Compare root scores built from expected backups. This is also the population squared-error fit of two separate root entries with these successor targets held fixed, positive coverage of each rejected root action and fresh independent batches. Such transitions can enter the printed buffer by rejecting at the root and choosing acceptance at the next node. We condition on processing the transition and sample the line 11 batch afresh. For a fitted table, the exact myopic choice adds the same positive bonus to both accepting entries.
+
+| Continuation used for root scoring | Open | Bypass | Greedy accepting route |
+| --- | ---: | ---: | --- |
+| Algorithm 1 optimum | $1/2$ | $11/24$ | Open |
+| Ordinary expectation of the frozen actor | $1/4$ | $5/24$ | Open |
+| Expected printed ratio, two draws | $5/24$ | $1/4$ | Bypass |
+| Limit of printed ratio | $1/6$ | $7/24$ | Bypass |
+
+For the concentrated base (the one assigned to just one joint action), the number of draws $K$ is binomial with parameters $n,1/2$. Its share of normalized weight is $g(K/n)$ with $g(x)=2x/(1+x)$. Write $F_n$ for its expectation. The two-draw probabilities $1/4,1/2,1/4$ at counts $0,1,2$ give $F_2=7/12$. Moreover $F_{n+1}\ge F_n$. The full sample mean equals the average of all leave-one-out means. Apply concavity of $g$ and take expectations. Thus the expected predecessor advantage of bypass is
+
+$$
+\tfrac12(2F_n-1)-c\ \ge\ 1/12-1/24>0
+\qquad(n\ge2).
+$$
+
+For any $n$, equality of the two scores occurs at $c=(2F_n-1)/2$. The reversal is a comparison of **expected fitted targets**. A particular random batch can favor either route. Swapping the two policies swaps the direction of the weighting effect. Giving the flags independent probabilities $3/4,1/4$ at both nodes restores the ordinary ranking by symmetry. Zeros are dispensable. Mixing each displayed distribution with $1/16$ weight on that independent law preserves both marginals, makes all entries positive, and still reverses the two-draw comparison.
+
+## Would a single pair of batches actually change the choice?
+
+Draw one fresh independent batch per route and use its target directly. If $k,j$ count concentrated draws on open and bypass, the open advantage is $c+(1-g(k/n)-g(j/n))/2$. For ordinary sample means replace $g(x)$ by $x$. Sum the two independent binomial masses over strictly negative advantages. This gives the following bypass probabilities (rounded). There were no ties for these batch sizes.
+
+| Draws per route | Printed ratio | Ordinary mean |
+| ---: | ---: | ---: |
+| 2 | 0.562500 | 0.312500 |
+| 16 | 0.930172 | 0.298307 |
+| 64 | 0.998178 | 0.165468 |
+| 256 | 0.999999997 | 0.028641 |
+
+These are exact sums before rounding. They concern a single backup comparison with known successor predictions. The strict limiting gaps imply that the two probabilities tend to one and zero respectively. Extra draws can therefore make the mistaken ranking more reliable.
+
+## What to change and what to verify
+
+- For the frozen actor mean, use the unweighted average of iid actor draws, or enumerate each joint action once and weight once. With known base probabilities one can sum the rejection scores over bases directly. If a distinct target distribution is required, use it explicitly and verify coverage. Removing the second weight alone leaves the difference between the first two rows.
+- To test a real implementation, log the four joint probabilities, rejected-action predictions, sample indices including repeats, and the unbonused scalar passed to the target. On the displayed fixture, full enumeration must give $1/2$ at both successors. Distinguish enumeration from weighted iid batches and from paired or deduplicated samples. In the latter cases derive the actual sampling law first.
+- The paper describes simplified pseudocode, suggests paired batches, and reports training outcomes. We have no trace showing the sampling and normalization used in those runs. This test predicts neither the actor gradient nor convergence of joint training. It does not attribute the experimental results to this mechanism. Algorithm 1 assumes the specified optimal continuation. The frozen actor in this example is exploratory, so the reversal concerns one possible numerical approximation.
+
+Run `python -I -B backup.py` here. The [check](backup.py) enumerates all positive-probability ordered batches for sizes 1 through 6, compares their means with the binomial calculation, checks the unweighted repair and tests the controls. The argument above covers arbitrary $n\ge2$.
