@@ -14,6 +14,8 @@ The most direct answer is the [two-record reward](declaration.md). Have the advi
 * With no declaration, a hard cap fails near the joint boundary. A [random-length score](reward.md) works with finite mean cost. We give [matching limits on signal strength](reward-limit.md) and sharp thresholds for [uniform](reward-tail.md) and [pointwise](pointwise.md) control of long evaluations.
 * With a different promise covering every large subset of a frozen batch, [one inspection](batch.md) can set the correct incentive. This uses the R008 counting criterion.
 
+If the adviser learns during a run, [late inspection](regime.md) can retain sound incentives under a different contract. Even an apparently independent log can hide risks the adviser foresaw. [Prices on observations](hidden.md) give an exact test against every compatible hidden process in a finite model.
+
 A proposal that can change after evaluation, a compromised assessment of loss or pressure to disclose can defeat the intended interpretation. Fixing the original group solves only one part of the influence problem.
 
 ## When the same person faces several decisions
@@ -81,6 +83,7 @@ Run each filename with `python -I -B` and no arguments for the checks. The analy
 | [offer.py](offer.md) | Validate prices and evaluate two records from separate sources. |
 | [messages.py](messages.md) | Exact counts for the original formula and a smaller menu for a weaker floor. |
 | [amplify.py](amplify.md) | Independent blocks and walks, including the cost of a stronger incentive. |
+| [regime.py](regime.md) | Four inspections under learning, indistinguishable histories and a sharp hidden-state example. |
 | [batch.py](batch.md) | Exact inspection caps for a fixed release. |
 
 ### Repeated decisions

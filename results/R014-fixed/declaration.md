@@ -63,6 +63,10 @@ Hence the total variation distance from the center to the equal mixture of the t
 
 The [amplification theorem](amplify.md) gives the matching strength across both unequal margins and increasing budgets. If the promise changes to cover every large subset of a frozen batch, [one record can sometimes suffice](batch.md).
 
+## If the adviser learns between draws
+
+With only one run, [sample after the decisions are sealed](regime.md). This restores soundness for an average promise and reveals a variance cost. If the promise must hold on more than 95% of runs, one example needs exactly four inspections. Even the whole log can leave ambiguity about what risks the adviser privately foresaw. The [price recursion](hidden.md) gives an exact criterion for protection against every compatible hidden process.
+
 ## What this leaves open
 
 The mechanism can still reward persuasion if pressure improves the measured margin, selective retention can corrupt a group, or the adviser can recognize audits and switch afterward. A trustworthy loss criterion, fixed membership and commitment are central. The [recognition example](drift-gate.md) shows how little room transfer may have. An adviser with private uncertainty about a persistent common world may also face different product expectations from the ones used here.

@@ -142,7 +142,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Challenge the [two-record incentive](results/R014-fixed/declaration.md) when an adviser recognizes the audit or learns between draws. Test whether [unlinked evidence](results/R014-fixed/offer.md) still works."
+      "next_action": "Challenge [incentives under hidden learning](results/R014-fixed/regime.md). Which private risks should count, and can the [price test](results/R014-fixed/hidden.md) be made practical?"
     },
     {
       "id": "R015",

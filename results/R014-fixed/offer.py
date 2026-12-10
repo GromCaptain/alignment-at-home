@@ -16,6 +16,8 @@ def menu(data):
     gains={}
     for z in data["strata"]:
         name=z["name"]
+        if type(z["gain"])!=list or any(type(row)!=list for row in z["gain"]):
+            raise ValueError("gain must be an array of arrays")
         c=[[parse(x) for x in row] for row in z["gain"]]
         if (type(name)!=str or not name or name in gains or not c or not c[0]
                 or any(len(row)!=len(c[0]) for row in c)
@@ -52,6 +54,8 @@ def verify(gains,bid):
 
 
 def observation(prices,record):
+    if type(record)!=list or len(record)!=3:
+        raise ValueError("expected a three-field array")
     name,source,k=record
     if type(k)!=int or k<0 or source not in ("entry","row","col"):
         raise ValueError("bad observation")
@@ -80,6 +84,8 @@ def best(data):
     law=[]
     for z in data["strata"]:
         name=z["name"]
+        if any(type(z[k])!=list for k in ("rows","cols")):
+            raise ValueError("planning margins must be arrays")
         a,b=([parse(x) for x in z[k]] for k in ("rows","cols"))
         h=parse(z["group"])
         sizes=[h,sum(a)-h]
@@ -126,6 +132,12 @@ def check():
     schema=dict(strata=[dict(name=z["name"],gain=z["gain"]) for z in data["strata"]])
     pair=[[schema["strata"][0]["name"],s,0] for s in ("entry","row")]
     assert pay(menu(schema),bid,pair)==pay(menu(data),bid,pair)
+    for malformed in [[{"1":-1}],["1"],{"1":[1]}]:
+        try:
+            menu(dict(strata=[dict(name="test",gain=malformed)]))
+        except ValueError:
+            continue
+        raise AssertionError("malformed gain interpreted as a matrix")
     bad=deepcopy(bid)
     bad["prices"][pair[0][0]][0]=dict(s=1,u=[0]*3,v=[0]*3)
     for offer in [bad,dict(bid,declaration=3),dict(bid,prices={})]:
