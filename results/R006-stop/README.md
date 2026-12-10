@@ -2,6 +2,8 @@
 
 [R006 revision 1, B and D](../../research/tasks/R006.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/19) · 2026-12-10 · Awaiting review
 
+**Follow-up.** [Moving a stop guarantee to a fresh recipient](../R006-handoff/README.md) tests migration at the final ledger, including a request racing with freeze. It gives a sufficient handoff under permanent exclusion of the old recipient. Loss of contact remains open.
+
 **If disconnected successors can jointly finalize d entries while a stop could be hidden from every participant needed to finalize them, any hard bound must allow at least d late entries.** This includes d=1. The original zero target therefore rules out even one such offline completion. Arbitrary delegation depth is compatible with zero if every final effect is ordered atomically against the same live register. A check at handoff alone leaves a gap.
 
 For a deliberately relaxed target K, one can issue up to K outstanding single-use permissions across the whole system. With enough pending work this allows K offline completions and attains the lower bound. It also permits K actual late entries. No positive K is proposed as safe. A single consequential effect could be unacceptable.

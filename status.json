@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [stop bound](results/R006-stop/README.md) across a recipient migration with a delayed append and a concurrent retirement."
+      "next_action": "Review the [handoff proof](results/R006-handoff/README.md). Can takeover preserve the [stop bound](results/R006-stop/README.md) if the old recipient is unreachable and might resume?"
     },
     {
       "id": "R007",
