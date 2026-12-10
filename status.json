@@ -139,10 +139,10 @@
       "title": "Welfare objectives under influence",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/28",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Construct two explanations for the same endorsement and compare a proposed decision rule."
+      "next_action": "Check the [two-order experiment](results/R014-advice/orders.md). Can the protected choice be measured and refusal honored under the [decision rule](results/R014-advice/README.md)?"
     },
     {
       "id": "R015",
