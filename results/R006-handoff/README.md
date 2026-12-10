@@ -2,6 +2,8 @@
 
 [R006 r1](../../research/tasks/R006.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/19) · [Starting result, c96809d](https://github.com/GromCaptain/alignment-at-home/tree/c96809df94dbb68433a0ff20c0da890f015acfef/results/R006-stop) · 2026-12-10 · Awaiting review
 
+**Follow-up.** [Emergency takeover](../R006-failover/README.md) tests a surviving final writer and bounds the evidence needed when past outcomes disappear.
+
 A stale replacement can revive retired permissions. Two simultaneously active copies can each spend the same permission. Can we exclude both failures without copying the entire history or requiring a live authority check on every use?
 
 **Yes, if the departing recipient can be frozen permanently and the issuer can supply a consistent list of outstanding grants.** Freeze first. Then transfer a high ID and at most K exceptions, where K bounds issued grants without terminal receipts. This preserves the bound of K final entries after registration through any finite number of replacements. Registration, issuance while open and receipt processing can continue at the issuer during the move. Finalization pauses between freeze and activation. Losing the frozen store or waiting indefinitely for it can halt progress.

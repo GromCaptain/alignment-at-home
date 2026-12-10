@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Review the [handoff proof](results/R006-handoff/README.md). Can takeover preserve the [stop bound](results/R006-stop/README.md) if the old recipient is unreachable and might resume?"
+      "next_action": "Check the [emergency takeover results](results/R006-failover/README.md). Can a delayed write at an unavailable replica still make an effect final after a quorum confirms stop?"
     },
     {
       "id": "R007",
