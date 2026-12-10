@@ -17,7 +17,7 @@ These are minimax values in the indicated classes. The adversary assigns all tru
 
 ## General precommitted design
 
-Let f and u denote the two positive group sizes, k the cap and m an upper bound on the number of errors. Let w>0 be the cost of a miss and c>0 the cost of a correct hold. The decision maker knows no further information about label placement. Permuting case identities uniformly within the observed groups cannot increase worst-case risk. Any symmetrized precommitted design is characterized for additive expected loss by
+Let f and u denote the two positive group sizes, k the cap and m an upper bound on the number of errors. Let w>0 be the cost of a miss and c>0 the cost of a correct hold. Take 0 ≤ k ≤ f+u and complete to exactly k distinct reads throughout. A free additional read weakly improves either disposition. Its result may be ignored for all other decisions. Thus the same optima apply with a cap. The decision maker knows no further information about label placement. Permuting case identities uniformly within the observed groups cannot increase worst-case risk. Any symmetrized precommitted design is characterized for additive expected loss by
 
 - x, the expected number of F audits, with max(0,k-u) ≤ x ≤ min(f,k)
 - h, the probability for an F case to remain unaudited and held, with 0 ≤ h ≤ A = 1-x/f.
@@ -50,7 +50,7 @@ For x≥1 the minimum for that x has h=0. For x≤1, increasing h up to (A-B)/(1
 
 For 0<t<1/5 the unique pair (x,h) for a symmetric optimum is (0, 1/[3(1+t)]). For t>1/5 it is (1,0). At t=1/5 the optima have 0≤x≤1 and h=(1-x)/[3(1+t)]. Between the two frozen overflow policies alone, holding every objection beats accepting all cases only when t<1/18. The general optimum can improve on *both*. At t=1/10 the optimal expected number of held objections is 20/11. Neither always holding all unresolved objections nor always accepting them attains this, and a fixed count of holds cannot attain it.
 
-An alternative lower-bound certificate at t=1/10 places both errors uniformly in F with probability 3/11 and both uniformly in U otherwise. Against this distribution the risk of every precommitted policy is 50/33+5x/33. The exhibited policy has x=0 and does equally well for all two-error compositions. The lower bound applies to asymmetric policies too, since the certificate is exchangeable.
+An alternative lower-bound certificate at t=1/10 places both errors uniformly in F with probability 3/11 and both uniformly in U otherwise. Against this distribution the risk of every full-budget precommitted policy is 50/33+5x/33. The exhibited policy has x=0 and does equally well for all two-error compositions. The lower bound applies to asymmetric policies too, since the certificate is exchangeable.
 
 ## Exact adaptive optimum at t=1/10
 

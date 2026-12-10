@@ -26,7 +26,7 @@ Necessity follows because the expected number μᵢ of reads in a group is at le
 
     floor(Sᵢ + U) − floor(Sᵢ₋₁ + U)
 
-distinct items in group i, uniformly within it. Counts telescope to exactly k and each is a floor or ceiling of its mean. Since the expected floor of x+U is x, each expected count equals μᵢ. Thus every item has inclusion μᵢ/nᵢ. A group with mean below one is hit with probability μᵢ and any larger one is hit surely. All requirements hold simultaneously. This is a cumulative systematic sampling construction, related to the method described in [INSEE, Sampling methods, chapter 10](https://www.insee.fr/en/statistiques/fichier/3635545/imet131-n-chapitre-10.pdf). Its order can affect coverage of *other* subsets.
+distinct items in group i, uniformly within it. Counts telescope to exactly k and each is a floor or ceiling of its mean. Since the expected floor of x+U is x, each expected count equals μᵢ. Thus every item has inclusion μᵢ/nᵢ. A group with mean below one is hit with probability μᵢ and any larger one is hit surely. All requirements hold simultaneously. To minimize the expected number of reads, omit the spare fill. The same rounding then gives either the floor or the ceiling of the sum of the minima, preserving that sum in expectation. With the optional release coin, unconditional clean-run costs can be lower still. This is a cumulative systematic sampling construction, related to the method described in [INSEE, Sampling methods, chapter 10](https://www.insee.fr/en/statistiques/fichier/3635545/imet131-n-chapitre-10.pdf). Its order can affect coverage of *other* subsets.
 
 Sort sizes ascending. The sum of maxima is the maximum over j from 0 to m of
 

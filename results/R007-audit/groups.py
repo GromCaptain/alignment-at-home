@@ -2,8 +2,8 @@
 """Exact audit lotteries for a partition with shared and isolated errors."""
 import argparse
 from fractions import Fraction as Q
-from itertools import accumulate, combinations, product
-from math import floor, comb
+from itertools import accumulate, combinations, combinations_with_replacement, product
+from math import floor
 
 
 def region(sizes, k):
@@ -78,7 +78,6 @@ def checks():
         assert [p for p,v in zip(points,scores) if v==max(scores)]==expected
     tested = 0
     for length in range(1,5):
-        from itertools import combinations_with_replacement
         for ns in combinations_with_replacement(range(1,6),length):
             for k in range(sum(ns)+1):
                 pts = frontier(ns,k)
