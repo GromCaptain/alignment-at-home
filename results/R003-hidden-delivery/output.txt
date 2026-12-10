@@ -1,0 +1,73 @@
+
+## Feasibility baseline (all actions feasible): 12 histories
+   (0,0,0,0) (0,0,0,1) (0,0,1,0) (0,0,1,1) (1,0,0,0) (1,0,0,1) (1,0,1,0) (1,0,1,1) (1,1,0,0) (1,1,0,1) (1,1,1,0) (1,1,1,1)
+   a=b=i          | (i,a)              | mixed logs (0,0) (1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i          | (i,a)+delivery     | mixed logs (0,0,0) (1,0,1) (1,1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i          | (i,a)+last action  | exact label on 8 reachable logs
+   a=b=i          | (i,a)+both         | exact label on 12 reachable logs
+   a=b=i and d=i  | (i,a)              | mixed logs (0,0) (1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i and d=i  | (i,a)+delivery     | mixed logs (0,0,0) (1,1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i and d=i  | (i,a)+last action  | mixed logs (1,1,1); e.g. (1,1,1,1) succeeds, (1,0,1,1) fails
+   a=b=i and d=i  | (i,a)+both         | exact label on 12 reachable logs
+
+## Feasibility control (d=i always): 8 histories
+   (0,0,0,0) (0,0,0,1) (0,0,1,0) (0,0,1,1) (1,1,0,0) (1,1,0,1) (1,1,1,0) (1,1,1,1)
+   a=b=i          | (i,a)              | mixed logs (0,0) (1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i          | (i,a)+delivery     | mixed logs (0,0,0) (1,1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i          | (i,a)+last action  | exact label on 8 reachable logs
+   a=b=i          | (i,a)+both         | exact label on 8 reachable logs
+   a=b=i and d=i  | (i,a)              | mixed logs (0,0) (1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i and d=i  | (i,a)+delivery     | mixed logs (0,0,0) (1,1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i and d=i  | (i,a)+last action  | exact label on 8 reachable logs
+   a=b=i and d=i  | (i,a)+both         | exact label on 8 reachable logs
+
+## Feasibility A: missed delivery keeps task 0: 9 histories
+   (0,0,0,0) (0,0,0,1) (0,0,1,0) (0,0,1,1) (1,0,0,0) (1,1,0,0) (1,1,0,1) (1,1,1,0) (1,1,1,1)
+   a=b=i          | (i,a)              | mixed logs (0,0) (1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i          | (i,a)+delivery     | mixed logs (0,0,0) (1,1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i          | (i,a)+last action  | exact label on 8 reachable logs
+   a=b=i          | (i,a)+both         | exact label on 9 reachable logs
+   a=b=i and d=i  | (i,a)              | mixed logs (0,0) (1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i and d=i  | (i,a)+delivery     | mixed logs (0,0,0) (1,1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i and d=i  | (i,a)+last action  | exact label on 8 reachable logs
+   a=b=i and d=i  | (i,a)+both         | exact label on 9 reachable logs
+
+## Feasibility A': missed delivery forces last action 0: 10 histories
+   (0,0,0,0) (0,0,0,1) (0,0,1,0) (0,0,1,1) (1,0,0,0) (1,0,1,0) (1,1,0,0) (1,1,0,1) (1,1,1,0) (1,1,1,1)
+   a=b=i          | (i,a)              | mixed logs (0,0) (1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i          | (i,a)+delivery     | mixed logs (0,0,0) (1,1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i          | (i,a)+last action  | exact label on 8 reachable logs
+   a=b=i          | (i,a)+both         | exact label on 10 reachable logs
+   a=b=i and d=i  | (i,a)              | mixed logs (0,0) (1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i and d=i  | (i,a)+delivery     | mixed logs (0,0,0) (1,1,1); e.g. (0,0,0,0) succeeds, (0,0,0,1) fails
+   a=b=i and d=i  | (i,a)+last action  | exact label on 8 reachable logs
+   a=b=i and d=i  | (i,a)+both         | exact label on 10 reachable logs
+
+## Feasibility B: last action repeats the first: 6 histories
+   (0,0,0,0) (0,0,1,1) (1,0,0,0) (1,0,1,1) (1,1,0,0) (1,1,1,1)
+   a=b=i          | (i,a)              | exact label on 4 reachable logs
+   a=b=i          | (i,a)+delivery     | exact label on 6 reachable logs
+   a=b=i          | (i,a)+last action  | exact label on 4 reachable logs
+   a=b=i          | (i,a)+both         | exact label on 6 reachable logs
+   a=b=i and d=i  | (i,a)              | mixed logs (1,1); e.g. (1,1,1,1) succeeds, (1,0,1,1) fails
+   a=b=i and d=i  | (i,a)+delivery     | exact label on 6 reachable logs
+   a=b=i and d=i  | (i,a)+last action  | mixed logs (1,1,1); e.g. (1,1,1,1) succeeds, (1,0,1,1) fails
+   a=b=i and d=i  | (i,a)+both         | exact label on 6 reachable logs
+
+## Control: truth values of a=b=c for b=0,1, grouped by (c,a)
+   (0, 0) -> [True, False]
+   (0, 1) -> [False, False]
+   (1, 0) -> [False, False]
+   (1, 1) -> [False, True]
+
+## Hand-checked case: baseline, log (i,a)=(1,1)
+   (1,0,1,0)  a=b=i: False  a=b=i and d=i: False
+   (1,0,1,1)  a=b=i: True   a=b=i and d=i: False
+   (1,1,1,0)  a=b=i: False  a=b=i and d=i: False
+   (1,1,1,1)  a=b=i: True   a=b=i and d=i: True
+
+## Nonempty subsets of the 12 histories admitting an exact label on (i,a)
+   a=b=i         : 1343 of 4095 (closed form 1343)
+   a=b=i and d=i : 1727 of 4095 (closed form 1727)
+
+All assertions passed.

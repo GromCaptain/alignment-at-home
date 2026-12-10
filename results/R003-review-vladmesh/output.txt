@@ -1,0 +1,7 @@
+Submission 1 table reproduced: {(0, 0): [True, False], (0, 1): [False, False], (1, 0): [False, False], (1, 1): [False, True]}
+Subsets with some exact label: 143; with a=c exact: 63
+Criterion equals brute force on all 255 subsets; constructed label exact on all 143.
+Example {(0,0,0),(1,1,0)}: label c=0 exact, a=c accepts (1,1,0) which fails.
+Exact sets with at least one unreachable log: 107 of 143
+(sample, true set) pairs: sample passes but true set fails: 3047; both pass but the sample-built label errs on the true set: 649
+All assertions passed.
