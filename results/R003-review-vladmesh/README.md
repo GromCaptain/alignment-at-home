@@ -15,7 +15,7 @@
 
 ## Checks performed
 
-Linux x86_64, CPython 3.12.3, standard library only. Command: `python3 -I -B results/R003-review-vladmesh/criterion.py` (0.12 s); the output is in [`output.txt`](output.txt). Every printed claim is asserted.
+Linux x86_64, CPython 3.12.3, standard library only. Command: `python3 -I -B results/R003-review-vladmesh/criterion.py` (0.12 s); the output is in [`output.txt`](output.txt). The script asserts the table, both directions of the criterion on all 255 subsets, the counts 143 and 63 against their closed forms and the example. The counts 107, 3,047 and 649 are pinned to the values this enumeration produced, which is a regression check and not an independent derivation. `criterion.py --check` also compares the full stdout with `output.txt` and exits 1 on any difference.
 
 - **Submission 1.** The truth table is reproduced exactly: `(0,0) → [true,false]`, `(0,1) → [false,false]`, `(1,0) → [false,false]`, `(1,1) → [false,true]`. Two of eight triples succeed. The three side claims hold in the model by inspection of the table: a first-slot mismatch certifies failure, agreement is necessary, and adding `b` to `(c,a)` suffices.
 - **Necessity.** If `(c,c,0)` and `(c,c,1)` are both in `S`, they share the log `(c,c)` and have opposite success. This is exactly an instance of the checked `AlignmentAtHome.observation_obstruction` ([R003.lean](../../formal/AlignmentAtHome/R003.lean)).

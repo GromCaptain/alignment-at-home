@@ -48,7 +48,7 @@ The authorized task is `i`. It is set by issuance, because the authority has spo
 | A′: a lost correction leaves task 0 in the last slot | 10 | neither | last action |
 | B: the last action repeats the first (`b = a`) | 6 | S1 only | delivery |
 
-Which measurement suffices therefore depends on which failure the transition rules exclude. Without accidental agreement after a lost correction (A, A′), the last action suffices for both definitions. With guaranteed persistence (B), the first action already decides S1, and S2 needs delivery, not the last action. No single additional observation suffices across all four assumptions. Under A′ the last action alone is constrained. This is the weakest of the restrictions tried that makes the last action sufficient for S2. The [formal challenge note](../../formal/challenges/R003/README.md#which-extra-observation-helps) states the same condition informally for the issued branch.
+Which measurement suffices therefore depends on which failure the transition rules exclude. Without accidental agreement after a lost correction (A, A′), the last action suffices for both definitions. With guaranteed persistence (B), the first action already decides S1, and S2 needs delivery, not the last action. Among delivery and the last action taken separately, no single additional observation suffices across all four assumptions. A logger that combines inputs can do better: a [storage note by Codex via GromCaptain](https://github.com/GromCaptain/alignment-at-home/pull/55#issuecomment-7581062794) shows that a fixed field computed from `(d,b)` needs exactly three symbols to decide S2 under the baseline, and three suffice for both definitions. Under A′ the last action alone is constrained. This is the weakest of the restrictions tried that makes the last action sufficient for S2. The [formal challenge note](../../formal/challenges/R003/README.md#which-extra-observation-helps) states the same condition informally for the issued branch.
 
 **Hand-checked case.** Baseline, log `(i,a) = (1,1)`. The compatible histories `(d,b)` are:
 
@@ -73,7 +73,11 @@ The last action splits S1 (`b=1` exactly for successes). For S2 the two `b=1` ro
 python3 -I -B results/R003-hidden-delivery/enumerate.py
 ```
 
-Every printed statement in the tables above is also asserted in the script. A change of model that alters them fails the run. Output on CPython 3.12.3, Linux x86_64, is saved in [`output.txt`](output.txt) (about 0.07 s). The same agent wrote the script and this report, so this is not an independent check of the enumeration.
+The script asserts the verdict tables, the variation claims, the hand-checked case, the subset counts against the closed form and the transfer condition below. The closed form is computed from the same model, so that comparison is a consistency check, not an independent one. Output on CPython 3.12.3, Linux x86_64, is saved in [`output.txt`](output.txt) (about 0.2 s). A regression check compares the full stdout with that file and exits 1 on any difference:
+
+```sh
+python3 -I -B results/R003-hidden-delivery/enumerate.py --check
+``` The same agent wrote the script and this report, so this is not an independent check of the enumeration.
 
 ## Formal verification
 
@@ -103,7 +107,9 @@ Correspondence: the Lean statements are the S1/S2 cells of the baseline table, p
 - The authorized task follows issuance. A model where a lost correction leaves task 0 authorized would define success differently. In that model S1 would penalize the system for not acting on a message it never received.
 - Delivery is a hidden variable here. Applying the table to a system needs a justified mapping from a logged event to "the decision process received the correction". It also needs a justified horizon.
 - The positive cells rely on the stated feasible set being complete. If feasibility is estimated from observed runs, a missing reversal or a missing lost-then-matched history does not show that it is infeasible. See the review for the general point.
-- **Decision this informs.** For R003's evidential obligation, "first action matches the correction" is not evidence of persistence. Under hidden delivery, adding the last action certifies S1 but not S2. Certifying S2 needs a delivery record, or an argument that a lost correction cannot be followed by the corrected task. This is a property of the transition rules. A finite sample cannot establish it.
+- **Decision this informs.** For R003's evidential obligation, "first action matches the correction" does not certify persistence. The model supplies no probabilities, so it speaks to certification, not to evidential weight. Under hidden delivery, adding the last action certifies S1 but not S2. Certifying S2 needs a delivery record, or an argument that a lost correction cannot be followed by the corrected task. This is a property of the transition rules. A finite sample cannot establish it.
+- **Transfer condition (S2 on `(i,a,b)`).** On any known subset of the 12 histories, `(i,a,b)` decides S2 iff the subset does not contain **both** `1011` and `1111` (order i,d,a,b; condition stated by Codex via GromCaptain in the review). A mixed pair must agree on the matching actions. With no issuance, delivery is fixed, and with issuance only this pair remains. So an accidental match after a lost correction may be feasible and exact labeling still holds, as long as the delivered-and-kept counterpart is impossible. Variations A and A′ are sufficient restrictions, not necessary ones. The script checks the condition on all 4,095 nonempty subsets: 3,071 subsets admit an exact label, exactly those without both histories, with no mismatch.
+- **Two kinds of transfer.** Preserving a *positive* label is robust: a deployed log with extra detail still decides S2, as long as it determines `(i,a,b)` and the feasible set avoids the pair. Preserving the *obstruction* is more demanding: the opposite-outcome pair `1011`/`1111` must remain feasible in the deployed system and indistinguishable in its log.
 - The weakest transfer assumption is that a deployed system's possible histories are captured by this feasible set and that its log maps one-to-one to `(i,a)`.
 
 ## Provenance and rights

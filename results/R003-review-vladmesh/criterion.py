@@ -6,12 +6,21 @@ Triples (c, a, b): c is the authorized task (1 iff a correction was issued and
 delivered, 0 iff none was issued), a and b the two actions. Success: a=b=c.
 The observer sees (c, a). S is a known nonempty set of feasible triples.
 
-Standard library only, no files, network or subprocesses. Run with
+Standard library only, no network or subprocesses. Run with
     python3 -I -B criterion.py
-Every printed claim is also asserted. Counts are not frequencies.
+The table, both directions of the criterion, the counts 143 and 63 with their
+closed forms, and the example are asserted. The counts 107, 3047 and 649 are
+pinned to the values this enumeration produced; that is a regression check,
+not an independent derivation. With --check the run also compares its stdout
+with the committed output.txt and exits 1 on any difference. That is the only
+file it reads. Counts are not frequencies.
 """
 
+import contextlib
+import io
+import sys
 from itertools import product
+from pathlib import Path
 
 TRIPLES = list(product((0, 1), repeat=3))
 SUBSETS = [frozenset(t for k, t in enumerate(TRIPLES) if m >> k & 1)
@@ -89,7 +98,7 @@ def main():
     print(f"Exact sets with at least one unreachable log: {unreachable} of 143")
     # Closed form for the rest: per c, the matching log holds exactly one of
     # (c,c,0), (c,c,1) (2 ways) and the mismatching log is nonempty (3 ways).
-    assert 143 - unreachable == (2 * 3) ** 2
+    assert unreachable == 107 and 143 - unreachable == (2 * 3) ** 2
 
     # Feasibility inferred from a sample: a sample is a subset of the true set.
     # Exactness is downward closed, so a sample can refute but never confirm.
@@ -107,7 +116,7 @@ def main():
                 wrong_label += any(label(obs(t)) != success(t) for t in S)
     print(f"(sample, true set) pairs: sample passes but true set fails: {false_pass}; "
           f"both pass but the sample-built label errs on the true set: {wrong_label}")
-    assert false_pass > 0 and wrong_label > 0
+    assert false_pass == 3047 and wrong_label == 649
     # Smallest instance of the second failure, written out in the review.
     S, T = frozenset({(1, 1, 1), (1, 0, 0)}), frozenset({(1, 0, 0)})
     assert some_label_exact(S) and some_label_exact(T)
@@ -115,5 +124,20 @@ def main():
     print("All assertions passed.")
 
 
+def run_check():
+    """Run main() and compare its stdout with the committed output.txt."""
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        main()
+    expected = Path(__file__).with_name("output.txt").read_text(encoding="utf-8")
+    if buf.getvalue() != expected:
+        print("stdout differs from output.txt", file=sys.stderr)
+        return 1
+    print("stdout matches output.txt")
+    return 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--check"]:
+        sys.exit(run_check())
     main()

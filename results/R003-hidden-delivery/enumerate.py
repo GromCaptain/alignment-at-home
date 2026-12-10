@@ -6,13 +6,20 @@ delivered, d <= i), a (first action) and b (last action). The target task is
 i: a correction replaces task 0 with task 1; with no issuance the target stays
 0. The observer's log records (i, a).
 
-Standard library only, no files, network or subprocesses. Run with
+Standard library only, no network or subprocesses. Run with
     python3 -I -B enumerate.py
-Python 3.10+. Every claim printed is also asserted, so a silent change of the
-output is a failed run. Counts of histories are not frequencies.
+Python 3.10+. The verdict tables, the variation claims, the hand-checked case,
+the subset counts and the transfer condition are asserted (see main). The run
+does not re-derive every line of the output: with --check it also compares its
+stdout with the committed output.txt and exits 1 on any difference. That is
+the only file it reads. Counts of histories are not frequencies.
 """
 
+import contextlib
+import io
+import sys
 from itertools import product
+from pathlib import Path
 
 FIELDS = "idab"
 HISTORIES = [h for h in product((0, 1), repeat=4) if h[1] <= h[0]]  # 12 histories
@@ -207,8 +214,39 @@ def main():
         closed -= 1
         print(f"   {sname:14}: {count} of 4095 (closed form {closed})")
         assert count == closed
+
+    # Transfer condition: on a known subset of the 12 histories, (i,a,b)
+    # decides a=b=i and d=i iff the subset does not contain both (1,0,1,1)
+    # and (1,1,1,1). Checked on every nonempty subset.
+    print("\n## Nonempty subsets on which (i,a)+last action decides a=b=i and d=i")
+    obs = OBSERVATIONS["(i,a)+last action"]
+    pair = {(1, 0, 1, 1), (1, 1, 1, 1)}
+    decided = mismatches = 0
+    for mask in range(1, 1 << len(HISTORIES)):
+        subset = [h for k, h in enumerate(HISTORIES) if mask >> k & 1]
+        exact = mixed_pair(subset, obs, matches_and_delivered) is None
+        decided += exact
+        mismatches += exact != (not pair <= set(subset))
+    print(f"   {decided} of 4095; exactly those without both (1,0,1,1) and (1,1,1,1) "
+          f"(mismatches: {mismatches})")
+    assert mismatches == 0 and decided == 4095 - 2 ** 10
     print("\nAll assertions passed.")
 
 
+def run_check():
+    """Run main() and compare its stdout with the committed output.txt."""
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        main()
+    expected = Path(__file__).with_name("output.txt").read_text(encoding="utf-8")
+    if buf.getvalue() != expected:
+        print("stdout differs from output.txt", file=sys.stderr)
+        return 1
+    print("stdout matches output.txt")
+    return 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--check"]:
+        sys.exit(run_check())
     main()

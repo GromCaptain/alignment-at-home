@@ -70,4 +70,7 @@
    a=b=i         : 1343 of 4095 (closed form 1343)
    a=b=i and d=i : 1727 of 4095 (closed form 1727)
 
+## Nonempty subsets on which (i,a)+last action decides a=b=i and d=i
+   3071 of 4095; exactly those without both (1,0,1,1) and (1,1,1,1) (mismatches: 0)
+
 All assertions passed.
