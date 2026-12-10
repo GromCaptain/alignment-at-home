@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [recursive bounds](results/R006-branching/README.md). What evidence would preserve service and a sharp limit when two branches jointly release an effect or share a quota?"
+      "next_action": "Audit the [joint recovery example](results/R006-joint/README.md). Which evidence survives a second interruption and still permits service with a bound from the first request?"
     },
     {
       "id": "R007",

@@ -47,6 +47,20 @@ def paired(n, weighted):
     return tuple(F(m,4**n) for m in mass)
 
 
+def near_greedy(q):
+    for u in (F(1,4), F(1,64), F(1,4096)):
+        po = (1-2*u, u, u, F(0))
+        pb = (1-u, F(0), F(0), u)
+        cost = u**3*(1-u)/8
+        assert mean(po, q) == mean(pb, q) == po[0]+po[2] == pb[0]+pb[2] == 1-u
+        for n in (2, 3, 5):
+            vo, vb = (expected_batch(p,q,n,True) for p in (po,pb))
+            advantage = (vb-vo)/2-cost
+            assert advantage >= cost > 0
+            assert expected_batch(po,q,n,False) == expected_batch(pb,q,n,False) == 1-u
+        print(f"near greedy u={u}: bypass advantage >= {cost} for n=2,3,5")
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run without -O to enable checks.")
@@ -56,6 +70,7 @@ def main():
     open_p = (quarter, quarter, h, F(0))
     bypass_p = (h, F(0), quarter, quarter)
     q = (F(1), F(1), F(0), F(0))
+    near_greedy(q)
     cost = F(1,24)
     for p in (open_p, bypass_p):
         assert p[0]+p[1] == p[2]+p[3] == h and p[0]+p[2] == 3*quarter

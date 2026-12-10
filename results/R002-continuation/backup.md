@@ -60,10 +60,32 @@ Draw one fresh independent batch per route and use its target directly. If $k,j$
 
 These are exact sums before rounding. They concern a single backup comparison with known successor predictions. The strict limiting gaps imply that the two probabilities tend to one and zero respectively. Extra draws can therefore make the mistaken ranking more reliable.
 
+## Does the effect require a poor exploratory policy?
+
+No uniform protection follows even as the successor policies approach the unique greedy high-accept action. Keep the two-step environment, fix $\delta>0$ and vary the small root cost across instances. For $0<u\le1/4$ take
+
+$$
+p_O=(1-2u,u,u,0),\qquad p_B=(1-u,0,0,u),\qquad c=u^3(1-u)/8
+$$
+
+in the same column order. Both choose high with probability $1-u$ and accept with probability $1-u$. At each successor their expected transformed score deficit is $u(1+\delta)$. Their total variation distances to always choosing high and accepting are $2u$ and $u$. Both the exact continuation and ordinary actor expectation rank open first by $c$.
+
+Couple the two batches to have the same high/low draws just to compare **expectations**. Conditional on the high fraction $x$, the average low weight is $l=u(1-x)$ in both. The high weights averaged over all draws satisfy $h_O\le x(1-2u)$ and $h_B=x(1-u)$. The difference of the printed values is
+
+$$
+\frac{h_B}{h_B+l}-\frac{h_O}{h_O+l}
+=\frac{l(h_B-h_O)}{(h_B+l)(h_O+l)}
+\ge u^2x(1-x),
+$$
+
+since each denominator factor is at most one. Now $nx$ is binomial with success probability $1-u$, so $E[x(1-x)]=u(1-u)(n-1)/n$. For every $n\ge2$, discounting by $1/2$ and subtracting the cost leaves an expected bypass advantage of **at least** $u^3(1-u)/8=c>0$.
+
+Thus choosing greedily by expected targets changes the probability of a request on the root action from one to zero, arbitrarily close to greedy successor behavior. The exact route gap tends to zero too. There is no claim of reversal for a fixed positive gap in the limit, or of likely reversal in one small batch when $u$ is tiny. The two batch laws need only agree with the specified marginals for the expectation comparison. Each batch still uses iid draws internally.
+
 ## What to change and what to verify
 
 - For the frozen actor mean, use the unweighted average of iid actor draws, or enumerate each joint action once and weight once. With known base probabilities one can sum the rejection scores over bases directly. If a distinct target distribution is required, use it explicitly and verify coverage. Removing the second weight alone leaves the difference between the first two rows.
 - To test a real implementation, log the four joint probabilities, rejected-action predictions, sample indices including repeats, and the unbonused scalar passed to the target. On the displayed fixture, full enumeration must give $1/2$ at both successors. Distinguish enumeration from weighted iid batches and from paired or deduplicated samples. In the latter cases derive the actual sampling law first.
 - The paper describes simplified pseudocode, suggests paired batches, and reports training outcomes. We have no trace showing the sampling and normalization used in those runs. This test predicts neither the actor gradient nor convergence of joint training. It does not attribute the experimental results to this mechanism. Algorithm 1 assumes the specified optimal continuation. The frozen actor in this example is exploratory, so the reversal concerns one possible numerical approximation.
 
-Run `python -I -B backup.py` here. The [check](backup.py) enumerates all positive-probability ordered batches for sizes 1 through 6, compares their means with the binomial calculation, checks the unweighted repair and tests the controls. The argument above covers arbitrary $n\ge2$.
+Run `python -I -B backup.py` here. The [check](backup.py) enumerates all positive-probability ordered batches for sizes 1 through 6 in the first fixture, compares their means with the binomial calculation, checks the unweighted repair and tests the controls. It also checks the near-greedy family by enumeration at three positive values of $u$ and three batch sizes. The arguments above cover arbitrary $n\ge2$.

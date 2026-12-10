@@ -2,6 +2,8 @@
 
 [R006 revision 1](../../research/tasks/R006.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/19) · [Previous finite study](https://github.com/GromCaptain/alignment-at-home/tree/136cdb7d73c5e34a4dd95e78ab6d1dfe60e633fd/results/R006-intent) · 2026-12-10 · Awaiting review
 
+Follow-up, awaiting review · [Shared resources and joint effects](../R006-joint/README.md)
+
 A successor can delegate to two more workers and disappear. Its own ledger is empty. Can the operator safely issue a replacement? **Count every right that can still produce an effect, including a right to reclaim unused authority.** In a four-store replay, refunding on an empty local ledger doubles the possible late count. Allowing one replacement per timed-out grant can lose every fixed bound because the replacement can time out too.
 
 There is an exact test even without a limit on generations when each step needs just one independent grant. Give every type two allowances, one before registration and one afterwards. Each allowance must cover the children, plus any counted immediate effect. Switching to the closed allowance must never increase the total. If any uniform finite bound exists, allowances of this form can achieve the best one. A finite rule list also lets us compute the answer in polynomial time and exhibit why it holds.
