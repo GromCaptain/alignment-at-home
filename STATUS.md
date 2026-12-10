@@ -2,7 +2,7 @@
 
 <!-- Generated from status.json. Update the snapshot, then run scripts/render_status.py. -->
 
-**Snapshot date:** 2026-12-09
+**Snapshot date:** 2026-12-10
 
 This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.
 
@@ -17,7 +17,7 @@ This is a dated overview. Read the current task issue before beginning work.
 | [R003](https://github.com/GromCaptain/alignment-at-home/issues/3) — Effective human correction (r1) | needs_review | supported_in_scope | current | Apply the [checked obstruction](formal/challenges/R003/README.md) to hidden delivery. Review the [two modeling submissions](research/tasks/R003.md#submissions-awaiting-review), especially which histories are feasible and when another observation suffices. |
 | [R004](https://github.com/GromCaptain/alignment-at-home/issues/17) — Plural interests and procedural legitimacy (r1) | ready | unreviewed | current | Separate authority from preference in one disputed correction. |
 | [R005](https://github.com/GromCaptain/alignment-at-home/issues/18) — Learning incentives and distribution shift (r1) | ready | unreviewed | current | Construct two equally predictive rules that disagree after a shift. |
-| [R006](https://github.com/GromCaptain/alignment-at-home/issues/19) — Successor guarantees under limited knowledge (r1) | ready | unreviewed | current | Trace one pending action across a handoff and a valid stop. |
+| [R006](https://github.com/GromCaptain/alignment-at-home/issues/19) — Successor guarantees under limited knowledge (r1) | needs_review | unreviewed | current | Check the [stop bound](results/R006-stop/README.md) across a recipient migration with a delayed append and a concurrent retirement. |
 | [R007](https://github.com/GromCaptain/alignment-at-home/issues/20) — Correlated review errors and scarce expert attention (r1) | ready | unreviewed | current | Test whether a second reviewer adds information on a shared error. |
 | [R008](https://github.com/GromCaptain/alignment-at-home/issues/21) — Causal evidence for monitoring (r1) | ready | unreviewed | current | Compare prediction and intervention on two models with identical outputs. |
 | [R009](https://github.com/GromCaptain/alignment-at-home/issues/22) — Cooperation under contention (r1) | ready | unreviewed | current | Check a two-actor schedule against a global reserve. |

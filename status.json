@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ALIGNMENT@HOME",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "scope": "This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.",
   "tasks": [
     {
@@ -59,10 +59,10 @@
       "title": "Successor guarantees under limited knowledge",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/19",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Trace one pending action across a handoff and a valid stop."
+      "next_action": "Check the [stop bound](results/R006-stop/README.md) across a recipient migration with a delayed append and a concurrent retirement."
     },
     {
       "id": "R007",

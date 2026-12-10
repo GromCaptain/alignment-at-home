@@ -4,6 +4,8 @@ Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
 [Checked proof](../formal/challenges/R003/README.md) · R003 r1. When can two histories rule out every exact label on a log? The result is conditional on both histories being feasible.
 
+[How much work can finish after a human stop?](R006-stop/README.md) · R006 r1, awaiting review. Bounds under delegation, replacement tests and the observations needed to audit compliance.
+
 [Reviewed in part](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) · [R012, revision 1. Which protocol clears a 92% campaign safety floor?](R012-control-comparison/README.md) A reconstruction from public aggregates, a test-feedback audit and bounds for repairs.
 
 [R013 rolling disclosure](R013-audit-disclosure/README.md) · The [external review](R013-review-vladmesh/README.md) checks the constructed schedule under delayed feedback. See the [replay and extended game calculation](https://github.com/GromCaptain/alignment-at-home/pull/34#issuecomment-7554055107) for the exact ranges.
