@@ -13,6 +13,8 @@
 
 ## What is being preserved?
 
+**Applied follow-up.** A [BagIt 1.0 implementation](bagit/reference.md) accepted six packages and rejected both stale-checksum controls. Two different historical receipt assignments give the *same* accepted package. In a [published OCFL 1.1 fixture](ocfl/README.md), a reference bound to version 1 recovers the original bytes from the later object. Following the latest version returns a different file of the same length. The [information bound](bagit/witness_budget.md) gives the least number of trusted labels needed to recover a chosen amount of zero-error service when the missing associations are permutations.
+
 Under the map back to the old categories, readable and unreadable stored records both map to “stored”, and total loss maps to “lost”. The old observations label concrete readable examples as successful and lost examples as unsuccessful. Requiring the literal pullback of a label on *every* new state would select physical storage in advance. Here an admissible interpretation must respect the observed labels **and** the specified authority constraints. Those constraints can link choices across revisions.
 
 For a fixed physical model let $F$ be the surviving interpretations, $O(a)$ the possible outcomes of action $a$ and $S_f$ the outcomes accepted by meaning $f$. An action is certified exactly when $F$ and $O(a)$ are nonempty and

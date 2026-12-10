@@ -12,7 +12,7 @@ The fixture profile uses two five-byte, non-text payloads in fixed slots `data/a
 
 The old deposit records contain a request name, storage slot and original bytes. The example migration retains the slot-to-bytes relation but recreates the two request names in fixed order. In one history the original East receipt named slot A. In the other it named B. The two payloads remain distinct and in the same slots in both histories. All tested final paths and bytes, including the catalog and both tag manifests, are identical. In either history the final catalog returns A. Only in the first history does that answer the original receipt. Hence no decision rule reading only the final package can always answer correctly across these two histories. No collision or change to a digest is involved.
 
-The table gives predictions for old East = A, both slots readable by the designated reader. A deposit pin is the separately fixed SHA-256 digest of the *payload manifest bytes* for each algorithm present. The last column certifies service by using the external binding below. Its refusal is a conservative decision, not a claim that recovery is impossible.
+The table gives predictions for old East = A, both slots readable by the designated reader. A deposit pin is the separately fixed SHA-256 digest of the *payload manifest bytes* for each algorithm present. The last column certifies service by using the external binding below. A refusal leaves open whether another reader could recover the bytes. Checking the pins for the algorithms present does not establish that the original set of algorithms survived.
 
 | Fixture | BagIt validity | Payload manifest matches deposit pin | Catalog serves original | External binding certifies service |
 |---|---|---|---|---|
@@ -37,6 +37,8 @@ When East originally names B, the external record retrieves B from the unchanged
 
 ## Reproduce or cross-check
 
+A [positive control using a public OCFL object](../ocfl/README.md) checks an existing format that explicitly binds a logical path to content at a fixed version. The [information bound](witness_budget.md) quantifies the cost of restoring service when those historical associations are missing.
+
 Run from this directory with CPython and its standard library. The default uses a temporary subdirectory. Optional export creates a new directory and refuses to overwrite an existing destination.
 
 ~~~sh
@@ -46,4 +48,4 @@ python -I bagit_fixture.py --export bagit-examples
 
 `bagit-examples/expectations.json` contains the eight relative fixture names, the predicted format and application verdicts, and three external histories all referring to the `tagged` fixture. To cross-check, pass each named bag directory individually to a separate BagIt 1.0 validator using full checksum validation. Compare only its format result with `expected_valid_bagit`. The other columns require the application evidence described here. The JSON file stays outside every bag.
 
-The CPython 3.12.2 run checked eight on-disk fixtures, three histories with identical final contents, six algorithm/tag configurations and twelve manifest controls covering missing or duplicate entries and prohibited targets. A second export to the same path exited with code 2 and left all 57 exported files byte-for-byte unchanged. These are local profile checks. They do not establish third-party interoperability, production custody or availability. The sample and checker are original, and the structural references above are to Kunze et al., *The BagIt File Packaging Format (V1.0)*, October 2018.
+The CPython 3.12.2 run checked eight on-disk fixtures, three histories with identical final contents, six algorithm/tag configurations and twelve manifest controls covering missing or duplicate entries and prohibited targets. A second export to the same path exited with code 2 and left all 57 exported files byte-for-byte unchanged. An [external reference implementation](reference.md) subsequently returned the expected format verdicts for all eight directories. The [trusted-label calculation](witness_budget.md) gives the amount of missing historical information under a specified service requirement. Production custody and availability remain open. The sample and checker are original, and the structural references above are to Kunze et al., *The BagIt File Packaging Format (V1.0)*, October 2018.

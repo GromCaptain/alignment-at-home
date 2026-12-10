@@ -31,6 +31,10 @@ def decoder_sets(sizes, histories=None):
     if histories is None:
         histories = [sum(t, ()) for t in product(*(permutations(g) for g in groups))]
     choices = [(-1,) + g for g in groups for _ in g]
+    return reader_masks(choices, histories)
+
+
+def reader_masks(choices, histories):
     by_served = {}
     for answers in product(*choices):
         positive = [(i, a) for i, a in enumerate(answers) if a != -1]
@@ -75,6 +79,48 @@ def oracle(data, service):
     return adaptive, fixed
 
 
+def partitions(n, cap):
+    """All possible multiplicities up to renaming the distinct byte values."""
+    if not n:
+        yield ()
+    for k in range(min(n, cap), 0, -1):
+        for rest in partitions(n - k, k):
+            yield (k,) + rest
+
+
+def repeated_content():
+    differences = {}
+    trials = types = 0
+    for n in range(1, 5):
+        for counts in partitions(n, n):
+            types += 1
+            contents = tuple(i for i, count in enumerate(counts) for _ in range(count))
+            histories = sorted(set(permutations(contents)))
+            outputs = (-1,) + tuple(range(len(counts)))
+            data = reader_masks([outputs] * n, histories)
+            for s in range(n + 1):
+                adaptive, fixed = oracle(data, lambda b: b.bit_count() >= s)
+                # All subsets of s receipts are symmetric. Each different tuple
+                # on the first s receipts requires its own fixed-subset label.
+                assert fixed == len({row[:s] for row in histories})
+                if adaptive != fixed:
+                    differences[counts, s] = (adaptive, fixed)
+                trials += 1
+    assert (types, trials) == (11, 45)
+    assert differences == {((3, 1), 2): (2, 3), ((2, 2), 2): (3, 4),
+                           ((2, 1, 1), 2): (6, 7)}
+    # Classes of placements of A served by the three explicit labels for A,A,B,B.
+    histories = set(permutations((0, 0, 1, 1)))
+    readers = ((0, -1, 1, -1), (1, 0, -1, -1), (-1, 1, 0, -1))
+    classes = [{tuple(i + 1 for i, x in enumerate(h) if x == 0) for h in histories
+                if all(reply == -1 or reply == x for reply, x in zip(reader, h))}
+               for reader in readers]
+    assert classes == [{(1, 2), (1, 4)}, {(2, 3), (2, 4)}, {(1, 3), (3, 4)}]
+    print(f"Content service: {types} multiplicity patterns, {trials} thresholds.")
+    for (counts, s), (adaptive, fixed) in differences.items():
+        print(f"  {counts}, serve {s}: {adaptive} labels with variable identities, {fixed} fixed.")
+
+
 def main():
     cases = 0
     for sizes in [(1,), (2,), (3,), (4,), (1, 2), (2, 2), (2, 3)]:
@@ -99,6 +145,7 @@ def main():
     print(f"{cases} thresholds: adaptive cover, fixed cover, formula and greedy agree.")
     print("(2,4): two anywhere needs 2 labels; one per group needs 8.")
     print("(2,3) weighted target 5: 3 labels. (2,2) linked flips, full service: 2.")
+    repeated_content()
 
 
 if __name__ == "__main__":
