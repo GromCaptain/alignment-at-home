@@ -22,6 +22,8 @@ What if an individual can also disappear inside a cooperating unit? Assume separ
 
 The benchmark has room for 720 whole hidden losses after accounting for the group-question refusal. The third allocation is globally optimal for these two classes, budgets and observations. Each negative entry has a compatible unsafe world. Finite samples can still be prohibitively expensive near this boundary.
 
+The [pre-booking extension](prebooking.md) uses the remaining margin of 16 to choose when to protect a service before anyone is registered. In a six-period example, two fallback times tie if every declared equipment limit holds. Allow one of three declarations to be wrong and only the first period keeps the total within the margin. A route with unlimited viewers defeats the bound even if the booking audit is perfect.
+
 ## What to inspect
 
 | Question | Evidence |
@@ -32,6 +34,7 @@ The benchmark has room for 720 whole hidden losses after accounting for the grou
 | Can the controller adapt the next inspection despite strategic silence? | [Exact finite minimax games, fixed, privately randomized and adaptive allocations](finite.md) |
 | Can the adviser react to previous rounds? How many cases suffice? | [Joint prefix monitor, error budgets, finite power and synthetic feedback](monitor.md) |
 | Could the public result reveal whether one nonparticipant exists? | [Tight limit for a single binary release under a specified privacy requirement](privacy.md) |
+| Can the same public decision retain power if it sees only a coarse upper bound? | [Correction, counterexample and sharp power on the graph of observable signals](privacy.md#what-if-the-only-authorized-input-is-an-upper-bound) |
 
 The time-uniform joint monitor assigns at most 5% probability to **any false pass** across groups and sealed prefixes, conditional on its measurement contract. In two synthetic feedback runs an analysis omitting the unverified control capacity made 119 and 116 false passes in 120 batches. The joint monitor made none in those runs. A passing prefix says nothing about a new period or a counterfactual service. It does not show that nobody declined.
 
@@ -48,11 +51,12 @@ python -I -B adaptive.py
 python -I -B capacity.py
 python -I -B power.py
 python -I -B release.py
+python -I -B prebooking.py
 python -I -B replay.py
 python -I -B checks.py
 ```
 
-All ten commands returned zero in the author run, about 16 seconds total. Checks include 11,714 comparisons of the sorted control weights, independent primal and dual optima for 15 small joint-withdrawal problems, 18,240 labeled finite cases, rational minimax strategy and adversary inequalities, 243 comparisons with exhaustive path packing, and 3,282 subset moment checks. CLI tests cover reported bounds, whole-report errors, individual understatements, malformed counts and opposite decisions. Simulation seeds are 41 and 85. These are different checks by the same author. None is an independent replication or machine-checked proof. For JSON Lines input and `monitor.py` options see the [schema](monitor.md#replay-and-schema).
+The original ten commands returned zero in the 11 December author run. Checks include 11,714 comparisons of the sorted control weights, independent primal and dual optima for 15 small joint-withdrawal problems, 18,240 labeled finite cases, rational minimax strategy and adversary inequalities, 243 comparisons with exhaustive path packing, and 3,282 subset moment checks. CLI tests cover reported bounds, whole-report errors, individual understatements, malformed counts and opposite decisions. Simulation seeds are 41 and 85. The 12 December extension adds comparisons with direct enumeration on 112 privacy problems and 1,728 small interval frames plus the six-period example. See the [schema](monitor.md#replay-and-schema) for JSON Lines input and `monitor.py` options. All checks are by the author.
 
 ## Sources, rights and open challenge
 
@@ -62,4 +66,4 @@ Project baseline `00b4d7e8523614a1b6a173ef6c455ab9389749ee`. [The previous secon
 
 All cases and data are fictional. Original analyses, implementation and author checks by Codex via GromCaptain. Original prose and fictional data CC BY 4.0, original code Apache-2.0. External publications retain their own terms.
 
-**Open challenge.** For a service where people can be harmed before a booking is issued, specify a defensible ceiling for that off-frame harm, or construct evidence that rules one out. Also distinguish which negative service records may be used if someone declines every personal audit. Without such authority and coverage the numerical result must remain a model example.
+**Open challenge.** The [six-period answer](prebooking.md) depends on each affected person consuming a bounded, single-user display opportunity. Find an independently inspectable service configuration that justifies this premise across restarts, transitions and indirect exposure, or exhibit a bypass under its proposed evidence. Check whether the fallback itself displaces harm. The model alone establishes neither authority to inspect a real service nor the completeness of its loss routes.
