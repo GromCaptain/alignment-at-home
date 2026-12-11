@@ -32,7 +32,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Review the [asyncio cancellation experiment](results/R003-asyncio/README.md). Which request reaches the decision if the caller yields between two cancellations?"
+      "next_action": "Test the [delegated control bound](results/R003-control/README.md#next-discriminating-test) when one writer can still commit under an older authorization. Check both correction and ordinary service."
     },
     {
       "id": "R004",
@@ -209,5 +209,5 @@
       ]
     }
   ],
-  "next_milestone": "Review the R001 scorer audit or reproduce the [R003 cancellation records](results/R003-asyncio/README.md) on another runtime version. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
+  "next_milestone": "Review the R001 scorer audit or check [R003 control under delegation](results/R003-control/README.md) against a delayed update at one final writer. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
 }

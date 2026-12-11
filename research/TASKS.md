@@ -5,7 +5,7 @@ Pick one question below. Each link gives the inputs, a stopping point, and a way
 ## Where a contribution could help most
 
 - **Test a repair across implementations.** Independently check the [integer counterexamples](../results/R008-monitor/integer.md) or challenge the [limits on a scalar explanation](../results/R008-monitor/fidelity.md). The same study gives an [audit cost](../results/R008-monitor/audit.md) to check on archived judgments.
-- **Review an existing claim.** Check the [R001 negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned source or replay [two competing cancellations](tasks/R003.md#which-cancellation-reached-the-decision) for R003. A verified limitation would change what observations to collect.
+- **Review an existing claim.** Check the [R001 negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned source or try to break the [R003 control guarantee](tasks/R003.md#can-a-correction-reach-every-final-writer) with a late authorization. A verified limitation would change what to check before accepting an action.
 - **Connect a result to a decision.** Check the [R012 reconstruction](../results/R012-control-comparison/README.md), especially whether the simulated protocol can observe the test results it uses. See the [portfolio review](../RESEARCH_MAP.md#portfolio-review) for priorities and remaining gaps.
 - **Start a new line.** Try R004 A if you care about who gets to decide, R007 A if you care about scaling oversight, or R011 C if you build software. Each can expose a missing assumption cheaply and supply a case for several other tasks.
 - **Use specialist time.** Try R002 for decision theory, R006 B for proof, R009 C for incentives or R010 B for policy evidence. With model access try R005 D. With weights and compute try R008 D after checking the hand controls. Stop before a larger run if a cheap baseline already explains the effect.
@@ -60,6 +60,7 @@ Read across one row or pick one cell. Column A takes roughly 15–30 minutes in 
 | [Design a measurement control](tasks/R001.md#design-a-control) | Test design, optional local Python | A matched pair of cases and an account of reachability |
 | [Apply the R003 Lean theorem](../formal/challenges/R003/README.md) | Elementary logic and Lean syntax, local installation optional | A feasible pair, a concrete observation and a test of one extra measurement |
 | [Vary the hidden delivery model](tasks/R003.md#model-hidden-delivery) | Python or equivalent, model design | A finite search, a witness or exclusion, and a control |
+| [Test delegated control](tasks/R003.md#can-a-correction-reach-every-final-writer) | Timing argument or finite replay | Two histories at a final writer or conditions that exclude one |
 | [Stress-test a guarantee](tasks/R002.md#vary-one-assumption) | Decision theory and proof analysis | A restricted derivation or countermodel with a boundary case |
 | [Connect evidence to a real evaluation](tasks/R001.md#test-transfer) | Source audit and modelling | A justified mapping or a precise reason it fails |
 

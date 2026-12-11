@@ -25,7 +25,7 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 | --- | --- | --- |
 | [R001](research/tasks/R001.md): scorer validity | Applied source audit of measurement; may inform assessment of mitigation or control | One frozen implementation with explicit environment assumptions; present-day relevance requires checking transfer to the target system |
 | [R002](research/tasks/R002.md): corrigibility premise | Formal analysis relevant to alignment by design and human correction | One published construction; transfer to current or future implementations is unestablished |
-| [R003](research/tasks/R003.md): effective correction | Formal and architectural decomposition relevant to control and design | One correction episode over a finite horizon; collective, successor, and long-horizon extensions need separate arguments |
+| [R003](research/tasks/R003.md): effective correction | Formal and architectural decomposition relevant to control and design | One correction episode, including a [delegation model](results/R003-control/README.md) with a trusted gate. Overlapping instructions and inherited rights remain open |
 | [R004](research/tasks/R004.md) | Plural interests and procedural legitimacy | Two claimants and a stipulated mandate. Legitimacy remains open. |
 | [R005](research/tasks/R005.md) | Learning incentives and distribution shift | [Joint cue reversals](results/R008-monitor/dose.md) changed generalization in small networks. Long-run goal stability remains open. |
 | [R006](research/tasks/R006.md) | Successor guarantees under limited knowledge | Finite handoffs and an idealized register. Future successors may lack a common enforcement point. |
@@ -54,7 +54,7 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 
 ### How to allocate the next effort
 
-1. **Check evidence already in hand.** Review R001 or try to break the [R003 receipt test](results/R003-asyncio/README.md) by changing the timing of two requests. For a fresh applied contribution prefer R012. It has a fixed external target and a cheap first check. If the published choice is insensitive to plausible measurement errors, give transfer assumptions priority over more precision.
+1. **Check evidence already in hand.** Review R001 or try to break the [R003 control guarantee](results/R003-control/README.md#next-discriminating-test) by delaying one writer's update. For a fresh applied contribution prefer R012. It has a fixed external target and a cheap first check. If the published choice is insensitive to plausible measurement errors, give transfer assumptions priority over more precision.
 2. **Use different expertise in parallel.** R013 offers a tractable comparison for control researchers. R014 and R016 are higher-uncertainty bets on alignment by design. Favor a proposed rule plus a hostile test over another isolated failure example. For strategic work start R015 with the weakest link to irreversibility. Stop expanding the scenario if recovery defeats that link.
 3. **Join results only across explicit interfaces.** For example, match the information available to a persistent proposer in R013 with the published assumptions recovered in R012. Report a mismatch as a new test. For R014 and R016 distinguish a change in what people want from a change in how the system represents an unchanged requirement. A solution to one may leave the other untouched.
 
@@ -81,7 +81,7 @@ See the [task index](research/TASKS.md) for small contributions and a comparison
 
 | Question | Current research | Proposed relation and current evidence |
 | --- | --- | --- |
-| Q-CORRECTION: What makes effective human correction possible? | [R003](research/tasks/R003.md) | The [asyncio experiment](results/R003-asyncio/README.md) tests evidence of delivery over two actions and awaits review. Ensuring delivery and aligning incentives remain open. |
+| Q-CORRECTION: What makes effective human correction possible? | [R003](research/tasks/R003.md) | The [receipt experiment](results/R003-asyncio/README.md) and [delegated control bounds](results/R003-control/README.md) await review. The latter require a fixed target, restricted interference and trusted control of each final effect. |
 | Q-INCENTIVES: When do incentives permit implementation of a correction? | [R002](research/tasks/R002.md) | May inform Q-CORRECTION under an explicit mapping from the construction to the correction model; that mapping is not established. |
 | Q-EVIDENCE: When do observations establish a target event? | [R001](research/tasks/R001.md) | May inform measurement of correction or other safety properties; evidence of a property and the property itself are distinct. |
 
