@@ -191,3 +191,58 @@ allowance 1/5 success 31/40 ordinary error 1/5
 allowance 2/5 success 4/5 ordinary error 2/5
 allowance 1 success 4/5 ordinary error 2/5
 wall 15.94 s
+
+## 6. After the maintainer review of 29629a5 (11 Dec 2026)
+
+Section 4 above is the archived run at 29629a5. Its label "16 prices" counts evaluations: the price list held 1/3 twice (as 4/12 and as 1/3), so it tested 15 distinct prices, i.e. 75 distinct instance-price pairs. The script now uses the 15 distinct prices; rerun:
+
+### 6a. bruteforce_transfer.py (15 distinct prices)
+python 3.12.3
+T=2 g=1 F=1 B=2: K_F=2, b=1; gate pure strategies 15 (13 distinct), adversary pure strategies 52
+   D_real(u) == D(K_F,b,u) at 15 distinct prices: yes
+T=2 g=1 F=1 B=3: K_F=2, b=2; gate pure strategies 30 (16 distinct), adversary pure strategies 52
+   D_real(u) == D(K_F,b,u) at 15 distinct prices: yes
+T=3 g=1 F=1 B=2: K_F=3, b=1; gate pure strategies 31 (29 distinct), adversary pure strategies 2968
+   D_real(u) == D(K_F,b,u) at 15 distinct prices: yes
+T=2 g=2 F=1 B=2: K_F=1, b=1; gate pure strategies 31 (19 distinct), adversary pure strategies 128
+   D_real(u) == D(K_F,b,u) at 15 distinct prices: yes
+T=3 g=2 F=1 B=2: K_F=2, b=1; gate pure strategies 56 (48 distinct), adversary pure strategies 17032
+   D_real(u) == D(K_F,b,u) at 15 distinct prices: yes
+total mismatches: 0 (of 75 instance-price pairs)
+wall 795.7 s
+
+### 6b. unequal_check.py ([1,2], [2,3], [3,5], F=1, B=3; zero control [1,2], [2,4], [3,3])
+python 3.12.3
+windows [(1, 2), (2, 3), (3, 5)], F=1, B=3: greedy points [1, 2, 4], n=K_F=3, b=2
+zero control [1,2],[2,4],[3,3] F=1: greedy rejects it (empty shortened window [3,2])
+
+== Part 1: tape designs in the real game ==
+  lam=1: price value 0.666666667 | recurrence design: tape 0.666666667, real 0.666666667 (no pre-issuance failures: 0.666666667)
+  lam=1: price value 0.666666667 | own-LP design: tape 0.666666667, real 0.666666667 (no pre-issuance failures: 0.666666667)
+  lam=3/4: price value 0.555555556 | recurrence design: tape 0.555555556, real 0.555555556 (no pre-issuance failures: 0.555555556)
+  lam=3/4: price value 0.555555556 | own-LP design: tape 0.555555556, real 0.555555556 (no pre-issuance failures: 0.555555556)
+  lam=7/16: price value 0.348260460 | recurrence design: tape 0.348260460, real 0.348260460 (no pre-issuance failures: 0.348260460)
+  lam=7/16: price value 0.348260460 | own-LP design: tape 0.348260460, real 0.348260460 (no pre-issuance failures: 0.348260460)
+  lam=1/4: price value 0.236139468 | recurrence design: tape 0.236139468, real 0.236139468 (no pre-issuance failures: 0.236139468)
+  lam=1/4: price value 0.236139468 | own-LP design: tape 0.236139468, real 0.236139468 (no pre-issuance failures: 0.236139468)
+real<tape cases: 0; real>tape cases: 0
+
+== Part 2: all pure strategies at the tested prices ==
+gate pure strategies 476 (111 distinct), adversary pure strategies 16000 (9216 distinct, 31 undominated)
+   u=0: real 0, tape 0
+   u=1/12: real 1/1884, tape 1/1884
+   u=1/7: real 1/399, tape 1/399
+   u=1/6: real 1/258, tape 1/258
+   u=1/4: real 1/84, tape 1/84
+   u=1/3: real 1/39, tape 1/39
+   u=5/13: real 125/3367, tape 125/3367
+   u=5/12: real 125/2748, tape 125/2748
+   u=1/2: real 1/14, tape 1/14
+   u=7/12: real 343/3324, tape 343/3324
+   u=2/3: real 8/57, tape 8/57
+   u=3/4: real 27/148, tape 27/148
+   u=5/6: real 125/546, tape 125/546
+   u=11/12: real 1331/4764, tape 1331/4764
+   u=1: real 1/3, tape 1/3
+D_real(u) == D(3,2,u) at 15 distinct prices: yes
+wall 16.5 s

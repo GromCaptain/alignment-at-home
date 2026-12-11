@@ -4,12 +4,17 @@
 Enumerate ALL pure adaptive gate strategies (attempt or not in each slot as a
 function of the gate's own read outcomes, budget B on every admissible path) and
 ALL pure adversary strategies (caller issue time + obstruction failures, as
-functions of the public history of attempts and failures). For prices u solve
-min over gate mixtures of max over adversary of E[u*issue - success] exactly and
-compare with the tape recurrence D(K_F, b, u). Equality at a price grid plus LP
-duality (value = max_u [u - D(u)/lambda]) gives equality of the conditional
-values, so this tests the upper bound (no real design beats the tape) and the
-construction together. Does NOT import routes.py.
+functions of the public history of attempts and failures). For each tested price
+u solve min over gate mixtures of max over adversary of E[u*issue - success]
+exactly and compare with the tape recurrence D(K_F, b, u).
+
+Scope: this is an exact comparison AT THE TESTED PRICES only (15 distinct values,
+so 75 instance-price pairs over the 5 instances). It does not by itself give
+equality of the conditional values: by duality the conditional value at a floor
+lambda is max_u [u - D(u)/lambda] over the WHOLE price interval, and equality on a
+finite grid leaves the gaps open. Already for D(2,1,u) = u^2/(1+u) and
+lambda = 1/2 the maximizing price is sqrt(2) - 1, which is not on the grid. The
+general transfer still needs an argument. Does NOT import routes.py.
 """
 import sys
 import time
@@ -81,9 +86,13 @@ def play(gate, adv, T, g, H):
     return (0, 0) if s is None else (1, 0)
 
 
+PRICES = sorted({Q(k, 12) for k in range(13)} | {Q(1, 7), Q(5, 13)})
+assert len(PRICES) == 15
+INSTANCES = [(2, 1, 1, 2), (2, 1, 1, 3), (3, 1, 1, 2), (2, 2, 1, 2), (3, 2, 1, 2)]
+
 print("python", sys.version.split()[0])
 total_bad = 0
-for T, g, F, B in [(2, 1, 1, 2), (2, 1, 1, 3), (3, 1, 1, 2), (2, 2, 1, 2), (3, 2, 1, 2)]:
+for T, g, F, B in INSTANCES:
     H = T + g
     pts = greedy([(t, t + g) for t in range(1, T + 1)], F)
     n, b = len(pts), min(len(pts), max(0, B - F))
@@ -94,7 +103,9 @@ for T, g, F, B in [(2, 1, 1, 2), (2, 1, 1, 3), (3, 1, 1, 2), (2, 2, 1, 2), (3, 2
     print(f"T={T} g={g} F={F} B={B}: K_F={n}, b={b}; gate pure strategies {len(G)} "
           f"({len(pairs)} distinct), adversary pure strategies {len(A)}")
     bad = 0
-    for u in [Q(k, 12) for k in range(13)] + [Q(1, 3), Q(1, 7), Q(5, 13)]:
+    # 15 distinct prices. The archived run at 29629a5 listed Q(1, 3) twice
+    # (as 4/12 and as 1/3): 16 evaluations, 15 distinct prices.
+    for u in PRICES:
         rows = sorted({tuple(u * i - s for i, s in r) for r in pairs})
         cols = sorted(set(zip(*rows)))
         rows = [list(c) for c in zip(*cols)]
@@ -112,7 +123,7 @@ for T, g, F, B in [(2, 1, 1, 2), (2, 1, 1, 3), (3, 1, 1, 2), (2, 2, 1, 2), (3, 2
         if Dreal != D_rec(n, b, u):
             bad += 1
             print("   MISMATCH u =", u, "real", Dreal, "tape", D_rec(n, b, u))
-    print(f"   D_real(u) == D(K_F,b,u) at 16 prices: {'yes' if not bad else 'NO'}")
+    print(f"   D_real(u) == D(K_F,b,u) at {len(PRICES)} distinct prices: {'yes' if not bad else 'NO'}")
     total_bad += bad
-print("total mismatches:", total_bad)
+print(f"total mismatches: {total_bad} (of {len(INSTANCES) * len(PRICES)} instance-price pairs)")
 print(f"wall {time.time() - t0:.1f} s")
