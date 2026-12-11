@@ -39,6 +39,8 @@ Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
 [Reviewed in part](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) · [R012, revision 1. Which protocol clears a 92% campaign safety floor?](R012-control-comparison/README.md) A reconstruction from public aggregates, a test-feedback audit and bounds for repairs.
 
+[When does a safer replay pick the wrong rule?](R012-R013-feedback/README.md) · R012 and R013 r1, awaiting review. A four-slot ledger separates fixed submissions from best responses. Try the [two questions](R012-R013-feedback/questions.md) before reading the analysis.
+
 [R013 rolling disclosure](R013-audit-disclosure/README.md) · The [external review](R013-review-vladmesh/README.md) checks the constructed schedule under delayed feedback. See the [replay and extended game calculation](https://github.com/GromCaptain/alignment-at-home/pull/34#issuecomment-7554055107) for the exact ranges.
 
 [Preserving intent through changes in representation](R016-translation/README.md) · R016 r1, awaiting review. Includes the [checked condition for merging interpretations](R016-translation/formal.md), a [BagIt reference validation](R016-translation/bagit/reference.md) and [exact information requirements for partial service](R016-translation/bagit/witness_budget.md).
