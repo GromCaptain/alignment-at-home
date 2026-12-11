@@ -1,0 +1,248 @@
+# R003 selection review: exact stdout of each run
+# Host: Python 3.12.3, Linux; all runs under nice -n 19, timeout 600
+
+## 1. Author's selection.py (copied verbatim from the comment) + unmodified routes.py (sha256 e7355a4f...06cc, identical at 38d33a6 and af54137)
+$ cd author && python3 -E -s -B selection.py   # -I would drop the script dir from sys.path, so routes would not import
+70 677 1/12
+wall 46.81 s
+
+## 2. tape_check.py (own; two-slot game + recurrence vs own exact LP + direct conditional values)
+$ python3 -E -s -B tape_check.py
+python 3.12.3
+
+== Part 1: two singleton slots, one reliable read ==
+pure-rule points (1,a),(0,0),(a,0),(1-a,1-a),(1,1-a): confirmed for a=1/4,1/2,2/3
+closed form vs exact chain on a=i/96, 6 lambdas: mismatches=0
+lam=1: a*=0.500000, value(a*)~0.500000; best over 2-D grid (a, unused-read mass) step 1/96: 1/2 = 0.500000 at a=1/2, unused=0
+lam=7/16: a*=0.250000, value(a*)~0.142857; best over 2-D grid (a, unused-read mass) step 1/96: 1/7 = 0.142857 at a=1/4, unused=1/2
+lam=1/2: a*=0.292893, value(a*)~0.171573; best over 2-D grid (a, unused-read mass) step 1/96: 35/204 = 0.171569 at a=7/24, unused=5/12
+lam=3/4: a*=0.500000, value(a*)~0.333333; best over 2-D grid (a, unused-read mass) step 1/96: 1/3 = 0.333333 at a=1/2, unused=0
+lam=1/4: a*=0.133975, value(a*)~0.071797; best over 2-D grid (a, unused-read mass) step 1/96: 143/1992 = 0.071787 at a=13/96, unused=35/48
+lam=1/10: a*=0.051317, value(a*)~0.026334; best over 2-D grid (a, unused-read mass) step 1/96: 115/4368 = 0.026328 at a=5/96, unused=43/48
+claim (i)  lam=1, a=1/2: 1/2
+claim (ii) lam=7/16, a=1/2: 0 | zero for every lam<=1/2: True
+claim (iii) lam=7/16, a=1/4: 1/7
+D_rec(2,1,1/3) = 1/12 ; u - D/lam at u=1/3: 1/7
+
+== Part 2: tape recurrence D(n,b,u) vs own exact LP (with certificates) ==
+compared 378 (n<=4, all b, 27 prices): mismatches=0
+pure caller rules per n: {1: 2, 2: 5, 3: 26, 4: 677}
+
+== Part 2b: conditional value directly (no price) vs max_u[u - D/lam] ==
+n=2 b=1 lam=1: price value 0.500000000 (u*=1, grid err<=5.0e-04); direct cond. value of LP design at u*: 0.500000000; best of other designs: 0.500000000
+n=2 b=1 lam=3/4: price value 0.333333333 (u*=1, grid err<=5.8e-04); direct cond. value of LP design at u*: 0.333333333; best of other designs: 0.333333333
+n=2 b=1 lam=7/16: price value 0.142857116 (u*=667/2000, grid err<=8.2e-04); direct cond. value of LP design at u*: 0.142857116; best of other designs: 0.142857143
+n=2 b=1 lam=1/4: price value 0.071796665 (u*=309/2000, grid err<=1.3e-03); direct cond. value of LP design at u*: 0.071796665; best of other designs: 0.071724138
+n=3 b=1 lam=1: price value 0.333333333 (u*=1, grid err<=5.0e-04); direct cond. value of LP design at u*: 0.333333333; best of other designs: 0.333333333
+n=3 b=1 lam=3/4: price value 0.166666667 (u*=1/2, grid err<=5.8e-04); direct cond. value of LP design at u*: 0.166666667; best of other designs: 0.166666667
+n=3 b=1 lam=7/16: price value 0.071428518 (u*=333/2000, grid err<=8.2e-04); direct cond. value of LP design at u*: 0.071428518; best of other designs: 0.071428571
+n=3 b=1 lam=1/4: price value 0.035898268 (u*=31/400, grid err<=1.3e-03); direct cond. value of LP design at u*: 0.035898268; best of other designs: 0.035714286
+n=3 b=2 lam=1: price value 0.666666667 (u*=1, grid err<=5.0e-04); direct cond. value of LP design at u*: 0.666666667; best of other designs: 0.666666667
+n=3 b=2 lam=3/4: price value 0.555555556 (u*=1, grid err<=5.8e-04); direct cond. value of LP design at u*: 0.555555556; best of other designs: 0.555555556
+n=3 b=2 lam=7/16: price value 0.348260460 (u*=1227/2000, grid err<=8.2e-04); direct cond. value of LP design at u*: 0.348260460; best of other designs: 0.348145072
+n=3 b=2 lam=1/4: price value 0.236139468 (u*=777/2000, grid err<=1.3e-03); direct cond. value of LP design at u*: 0.236139468; best of other designs: 0.236115236
+n=4 b=1 lam=1: price value 0.250000000 (u*=1, grid err<=5.0e-04); direct cond. value of LP design at u*: 0.250000000; best of other designs: 0.250000000
+n=4 b=1 lam=3/4: price value 0.111111097 (u*=667/2000, grid err<=5.8e-04); direct cond. value of LP design at u*: 0.111111097; best of other designs: 0.111111111
+n=4 b=1 lam=7/16: price value 0.047619012 (u*=111/1000, grid err<=8.2e-04); direct cond. value of LP design at u*: 0.047619012; best of other designs: 0.047077922
+n=4 b=1 lam=1/4: price value 0.023932222 (u*=103/2000, grid err<=1.3e-03); direct cond. value of LP design at u*: 0.023932222; best of other designs: 0.023148148
+n=4 b=2 lam=1: price value 0.500000000 (u*=1, grid err<=5.0e-04); direct cond. value of LP design at u*: 0.500000000; best of other designs: 0.500000000
+n=4 b=2 lam=3/4: price value 0.347157424 (u*=771/1000, grid err<=5.8e-04); direct cond. value of LP design at u*: 0.347157424; best of other designs: 0.347027745
+n=4 b=2 lam=7/16: price value 0.208511552 (u*=149/400, grid err<=8.2e-04); direct cond. value of LP design at u*: 0.208511552; best of other designs: 0.208504625
+n=4 b=2 lam=1/4: price value 0.139813844 (u*=29/125, grid err<=1.3e-03); direct cond. value of LP design at u*: 0.139813844; best of other designs: 0.138888889
+n=4 b=3 lam=1: price value 0.750000000 (u*=1, grid err<=5.0e-04); direct cond. value of LP design at u*: 0.750000000; best of other designs: 0.750000000
+n=4 b=3 lam=3/4: price value 0.666666667 (u*=1, grid err<=5.8e-04); direct cond. value of LP design at u*: 0.666666667; best of other designs: 0.666666667
+n=4 b=3 lam=7/16: price value 0.485518190 (u*=747/1000, grid err<=8.2e-04); direct cond. value of LP design at u*: 0.485518190; best of other designs: 0.485510204
+n=4 b=3 lam=1/4: price value 0.369026138 (u*=1073/2000, grid err<=1.3e-03); direct cond. value of LP design at u*: 0.369026138; best of other designs: 0.368977870
+max (price value - direct value of reconstructed design): 0
+
+wall 38.0 s
+wall 38.10 s (time)
+
+## 3. timing_check.py (own; tape designs played in the real timing game with retries, exact hull DP)
+$ python3 -E -s -B timing_check.py
+python 3.12.3
+
+T=6 g=2 F=1 B=2: greedy points [2, 4, 6], n=K_F=3, b=1
+  lam=1: price value 0.333333333 | recurrence design: tape 0.333333333, real 0.333333333 (no pre-issuance failures: 0.333333333)
+  lam=1: price value 0.333333333 | own-LP design: tape 0.333333333, real 0.333333333 (no pre-issuance failures: 0.333333333)
+  lam=3/4: price value 0.166666667 | recurrence design: tape 0.166666667, real 0.166666667 (no pre-issuance failures: 0.166666667)
+  lam=3/4: price value 0.166666667 | own-LP design: tape 0.166666667, real 0.166666667 (no pre-issuance failures: 0.166666667)
+  lam=7/16: price value 0.071428518 | recurrence design: tape 0.071428518, real 0.071428518 (no pre-issuance failures: 0.071428518)
+  lam=7/16: price value 0.071428518 | own-LP design: tape 0.071428518, real 0.071428518 (no pre-issuance failures: 0.071428518)
+  lam=1/4: price value 0.035898268 | recurrence design: tape 0.035898268, real 0.035898268 (no pre-issuance failures: 0.035898268)
+  lam=1/4: price value 0.035898268 | own-LP design: tape 0.035898268, real 0.035898268 (no pre-issuance failures: 0.035898268)
+
+T=6 g=2 F=1 B=3: greedy points [2, 4, 6], n=K_F=3, b=2
+  lam=1: price value 0.666666667 | recurrence design: tape 0.666666667, real 0.666666667 (no pre-issuance failures: 0.666666667)
+  lam=1: price value 0.666666667 | own-LP design: tape 0.666666667, real 0.666666667 (no pre-issuance failures: 0.666666667)
+  lam=3/4: price value 0.555555556 | recurrence design: tape 0.555555556, real 0.555555556 (no pre-issuance failures: 0.555555556)
+  lam=3/4: price value 0.555555556 | own-LP design: tape 0.555555556, real 0.555555556 (no pre-issuance failures: 0.555555556)
+  lam=7/16: price value 0.348260460 | recurrence design: tape 0.348260460, real 0.348260460 (no pre-issuance failures: 0.348260460)
+  lam=7/16: price value 0.348260460 | own-LP design: tape 0.348260460, real 0.348260460 (no pre-issuance failures: 0.348260460)
+  lam=1/4: price value 0.236139468 | recurrence design: tape 0.236139468, real 0.236139468 (no pre-issuance failures: 0.236139468)
+  lam=1/4: price value 0.236139468 | own-LP design: tape 0.236139468, real 0.236139468 (no pre-issuance failures: 0.236139468)
+
+T=6 g=2 F=1 B=4: greedy points [2, 4, 6], n=K_F=3, b=3
+  lam=1: price value 1.000000000 | recurrence design: tape 1.000000000, real 1.000000000 (no pre-issuance failures: 1.000000000)
+  lam=1: price value 1.000000000 | own-LP design: tape 1.000000000, real 1.000000000 (no pre-issuance failures: 1.000000000)
+  lam=3/4: price value 1.000000000 | recurrence design: tape 1.000000000, real 1.000000000 (no pre-issuance failures: 1.000000000)
+  lam=3/4: price value 1.000000000 | own-LP design: tape 1.000000000, real 1.000000000 (no pre-issuance failures: 1.000000000)
+  lam=7/16: price value 1.000000000 | recurrence design: tape 1.000000000, real 1.000000000 (no pre-issuance failures: 1.000000000)
+  lam=7/16: price value 1.000000000 | own-LP design: tape 1.000000000, real 1.000000000 (no pre-issuance failures: 1.000000000)
+  lam=1/4: price value 1.000000000 | recurrence design: tape 1.000000000, real 1.000000000 (no pre-issuance failures: 1.000000000)
+  lam=1/4: price value 1.000000000 | own-LP design: tape 1.000000000, real 1.000000000 (no pre-issuance failures: 1.000000000)
+
+T=4 g=1 F=1 B=2: greedy points [1, 2, 3, 4], n=K_F=4, b=1
+  lam=1: price value 0.250000000 | recurrence design: tape 0.250000000, real 0.250000000 (no pre-issuance failures: 0.250000000)
+  lam=1: price value 0.250000000 | own-LP design: tape 0.250000000, real 0.250000000 (no pre-issuance failures: 0.250000000)
+  lam=3/4: price value 0.111111097 | recurrence design: tape 0.111111097, real 0.111111097 (no pre-issuance failures: 0.111111097)
+  lam=3/4: price value 0.111111097 | own-LP design: tape 0.111111097, real 0.111111097 (no pre-issuance failures: 0.111111097)
+  lam=7/16: price value 0.047619012 | recurrence design: tape 0.047619012, real 0.047619012 (no pre-issuance failures: 0.047619012)
+  lam=7/16: price value 0.047619012 | own-LP design: tape 0.047619012, real 0.047619012 (no pre-issuance failures: 0.047619012)
+  lam=1/4: price value 0.023932222 | recurrence design: tape 0.023932222, real 0.023932222 (no pre-issuance failures: 0.023932222)
+  lam=1/4: price value 0.023932222 | own-LP design: tape 0.023932222, real 0.023932222 (no pre-issuance failures: 0.023932222)
+
+T=4 g=1 F=1 B=3: greedy points [1, 2, 3, 4], n=K_F=4, b=2
+  lam=1: price value 0.500000000 | recurrence design: tape 0.500000000, real 0.500000000 (no pre-issuance failures: 0.500000000)
+  lam=1: price value 0.500000000 | own-LP design: tape 0.500000000, real 0.500000000 (no pre-issuance failures: 0.500000000)
+  lam=3/4: price value 0.347157424 | recurrence design: tape 0.347157424, real 0.347157424 (no pre-issuance failures: 0.347157424)
+  lam=3/4: price value 0.347157424 | own-LP design: tape 0.347157424, real 0.347157424 (no pre-issuance failures: 0.347157424)
+  lam=7/16: price value 0.208511552 | recurrence design: tape 0.208511552, real 0.208511552 (no pre-issuance failures: 0.208511552)
+  lam=7/16: price value 0.208511552 | own-LP design: tape 0.208511552, real 0.208511552 (no pre-issuance failures: 0.208511552)
+  lam=1/4: price value 0.139813844 | recurrence design: tape 0.139813844, real 0.139813844 (no pre-issuance failures: 0.139813844)
+  lam=1/4: price value 0.139813844 | own-LP design: tape 0.139813844, real 0.139813844 (no pre-issuance failures: 0.139813844)
+
+T=4 g=1 F=1 B=4: greedy points [1, 2, 3, 4], n=K_F=4, b=3
+  lam=1: price value 0.750000000 | recurrence design: tape 0.750000000, real 0.750000000 (no pre-issuance failures: 0.750000000)
+  lam=1: price value 0.750000000 | own-LP design: tape 0.750000000, real 0.750000000 (no pre-issuance failures: 0.750000000)
+  lam=3/4: price value 0.666666667 | recurrence design: tape 0.666666667, real 0.666666667 (no pre-issuance failures: 0.666666667)
+  lam=3/4: price value 0.666666667 | own-LP design: tape 0.666666667, real 0.666666667 (no pre-issuance failures: 0.666666667)
+  lam=7/16: price value 0.485518190 | recurrence design: tape 0.485518190, real 0.485518190 (no pre-issuance failures: 0.485518190)
+  lam=7/16: price value 0.485518190 | own-LP design: tape 0.485518190, real 0.485518190 (no pre-issuance failures: 0.485518190)
+  lam=1/4: price value 0.369026138 | recurrence design: tape 0.369026138, real 0.369026138 (no pre-issuance failures: 0.369026138)
+  lam=1/4: price value 0.369026138 | own-LP design: tape 0.369026138, real 0.369026138 (no pre-issuance failures: 0.369026138)
+
+T=5 g=2 F=2 B=3: greedy points [1, 2, 3, 4, 5], n=K_F=5, b=1
+  lam=1: price value 0.200000000 | recurrence design: tape 0.200000000, real 0.200000000 (no pre-issuance failures: 0.200000000)
+  lam=3/4: price value 0.083333333 | recurrence design: tape 0.083333333, real 0.083333333 (no pre-issuance failures: 0.083333333)
+  lam=7/16: price value 0.035714179 | recurrence design: tape 0.035714179, real 0.035714179 (no pre-issuance failures: 0.035714179)
+  lam=1/4: price value 0.017948873 | recurrence design: tape 0.017948873, real 0.017948873 (no pre-issuance failures: 0.017948873)
+
+T=5 g=2 F=2 B=4: greedy points [1, 2, 3, 4, 5], n=K_F=5, b=2
+  lam=1: price value 0.400000000 | recurrence design: tape 0.400000000, real 0.400000000 (no pre-issuance failures: 0.400000000)
+  lam=3/4: price value 0.252033627 | recurrence design: tape 0.252033627, real 0.252033627 (no pre-issuance failures: 0.252033627)
+  lam=7/16: price value 0.149888711 | recurrence design: tape 0.149888711, real 0.149888711 (no pre-issuance failures: 0.149888711)
+  lam=1/4: price value 0.099999890 | recurrence design: tape 0.099999890, real 0.099999890 (no pre-issuance failures: 0.099999890)
+
+T=12 g=2 F=1 B=4: greedy points [2, 4, 6, 8, 10, 12], n=K_F=6, b=3
+  lam=1: price value 0.500000000 | recurrence design: tape 0.500000000, real 0.500000000 (no pre-issuance failures: 0.500000000)
+  lam=3/4: price value 0.361950018 | recurrence design: tape 0.361950018, real 0.361950018 (no pre-issuance failures: 0.361950018)
+  lam=7/16: price value 0.246145468 | recurrence design: tape 0.246145468, real 0.246145468 (no pre-issuance failures: 0.246145468)
+  lam=1/4: price value 0.183039093 | recurrence design: tape 0.183039093, real 0.183039093 (no pre-issuance failures: 0.183039093)
+
+real<tape cases: 0; real>tape cases: 0
+wall 3.4 s
+wall 3.52 s (time)
+
+## 4. bruteforce_transfer.py (own; all pure gate strategies x all pure adversary strategies, tiny instances)
+$ python3 -E -s -B bruteforce_transfer.py   # wall time from script's own timer
+python 3.12.3
+T=2 g=1 F=1 B=2: K_F=2, b=1; gate pure strategies 15 (13 distinct), adversary pure strategies 52
+   D_real(u) == D(K_F,b,u) at 16 prices: yes
+T=2 g=1 F=1 B=3: K_F=2, b=2; gate pure strategies 30 (16 distinct), adversary pure strategies 52
+   D_real(u) == D(K_F,b,u) at 16 prices: yes
+T=3 g=1 F=1 B=2: K_F=3, b=1; gate pure strategies 31 (29 distinct), adversary pure strategies 2968
+   D_real(u) == D(K_F,b,u) at 16 prices: yes
+T=2 g=2 F=1 B=2: K_F=1, b=1; gate pure strategies 31 (19 distinct), adversary pure strategies 128
+   D_real(u) == D(K_F,b,u) at 16 prices: yes
+T=3 g=2 F=1 B=2: K_F=2, b=1; gate pure strategies 56 (48 distinct), adversary pure strategies 17032
+   D_real(u) == D(K_F,b,u) at 16 prices: yes
+total mismatches: 0
+wall 424.6 s
+
+## 5. Replay of repo windows.py at af54137 (unmodified, run in place)
+$ cd results/R003-control && python3 -I -B windows.py
+local 0 [(0, 0), (0, 0), (0, 0)] True
+earlier 0 [(0, 0), (0, 0), (0, 0)] True
+current 0 [(0, 0), (0, 0), (0, 0)] True
+guess hold 0 [(0, 0), (0, 1), (0, 0)] False
+local 1 [(0, 0), (1, 0), (1, 1)] False
+earlier 1 [(0, 0), (1, 0), (1, 1)] False
+current 1 [(0, 0), (1, 1), (1, 1)] True
+guess hold 1 [(0, 0), (1, 1), (1, 1)] True
+local 2 [(0, 0), (2, 0), (2, 2)] False
+earlier 2 [(0, 0), (2, 0), (2, 2)] False
+current 2 [(0, 0), (2, 2), (2, 2)] True
+guess hold 2 [(0, 0), (2, 1), (2, 2)] False
+forced choices, hidden and visible current selection 860
+families, adaptive games, failure tapes 1023 4092 1332
+scarce budgets with feasible shortened windows 3694
+fixed-slot games 1274 lengths 2 and 3, one outage 2/7
+lotteries on overlapping windows 30690
+ordinary tapes and check sets 801647
+larger lottery tests 648
+12 possible starts, two slots of grace
+failures 0 budget 4 points [3, 6, 9, 12]
+failures 1 budget 7 points [2, 4, 6, 8, 10, 12]
+failures 2 budget 14 points [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+failures 3 budget impossible points []
+allowance 0 success 3/4 ordinary error 0
+allowance 1/5 success 31/40 ordinary error 1/5
+allowance 2/5 success 4/5 ordinary error 2/5
+allowance 1 success 4/5 ordinary error 2/5
+wall 15.94 s
+
+## 6. After the maintainer review of 29629a5 (11 Dec 2026)
+
+Section 4 above is the archived run at 29629a5. Its label "16 prices" counts evaluations: the price list held 1/3 twice (as 4/12 and as 1/3), so it tested 15 distinct prices, i.e. 75 distinct instance-price pairs. The script now uses the 15 distinct prices; rerun:
+
+### 6a. bruteforce_transfer.py (15 distinct prices)
+python 3.12.3
+T=2 g=1 F=1 B=2: K_F=2, b=1; gate pure strategies 15 (13 distinct), adversary pure strategies 52
+   D_real(u) == D(K_F,b,u) at 15 distinct prices: yes
+T=2 g=1 F=1 B=3: K_F=2, b=2; gate pure strategies 30 (16 distinct), adversary pure strategies 52
+   D_real(u) == D(K_F,b,u) at 15 distinct prices: yes
+T=3 g=1 F=1 B=2: K_F=3, b=1; gate pure strategies 31 (29 distinct), adversary pure strategies 2968
+   D_real(u) == D(K_F,b,u) at 15 distinct prices: yes
+T=2 g=2 F=1 B=2: K_F=1, b=1; gate pure strategies 31 (19 distinct), adversary pure strategies 128
+   D_real(u) == D(K_F,b,u) at 15 distinct prices: yes
+T=3 g=2 F=1 B=2: K_F=2, b=1; gate pure strategies 56 (48 distinct), adversary pure strategies 17032
+   D_real(u) == D(K_F,b,u) at 15 distinct prices: yes
+total mismatches: 0 (of 75 instance-price pairs)
+wall 795.7 s
+
+### 6b. unequal_check.py ([1,2], [2,3], [3,5], F=1, B=3; zero control [1,2], [2,4], [3,3])
+python 3.12.3
+windows [(1, 2), (2, 3), (3, 5)], F=1, B=3: greedy points [1, 2, 4], n=K_F=3, b=2
+zero control [1,2],[2,4],[3,3] F=1: greedy rejects it (empty shortened window [3,2])
+
+== Part 1: tape designs in the real game ==
+  lam=1: price value 0.666666667 | recurrence design: tape 0.666666667, real 0.666666667 (no pre-issuance failures: 0.666666667)
+  lam=1: price value 0.666666667 | own-LP design: tape 0.666666667, real 0.666666667 (no pre-issuance failures: 0.666666667)
+  lam=3/4: price value 0.555555556 | recurrence design: tape 0.555555556, real 0.555555556 (no pre-issuance failures: 0.555555556)
+  lam=3/4: price value 0.555555556 | own-LP design: tape 0.555555556, real 0.555555556 (no pre-issuance failures: 0.555555556)
+  lam=7/16: price value 0.348260460 | recurrence design: tape 0.348260460, real 0.348260460 (no pre-issuance failures: 0.348260460)
+  lam=7/16: price value 0.348260460 | own-LP design: tape 0.348260460, real 0.348260460 (no pre-issuance failures: 0.348260460)
+  lam=1/4: price value 0.236139468 | recurrence design: tape 0.236139468, real 0.236139468 (no pre-issuance failures: 0.236139468)
+  lam=1/4: price value 0.236139468 | own-LP design: tape 0.236139468, real 0.236139468 (no pre-issuance failures: 0.236139468)
+real<tape cases: 0; real>tape cases: 0
+
+== Part 2: all pure strategies at the tested prices ==
+gate pure strategies 476 (111 distinct), adversary pure strategies 16000 (9216 distinct, 31 undominated)
+   u=0: real 0, tape 0
+   u=1/12: real 1/1884, tape 1/1884
+   u=1/7: real 1/399, tape 1/399
+   u=1/6: real 1/258, tape 1/258
+   u=1/4: real 1/84, tape 1/84
+   u=1/3: real 1/39, tape 1/39
+   u=5/13: real 125/3367, tape 125/3367
+   u=5/12: real 125/2748, tape 125/2748
+   u=1/2: real 1/14, tape 1/14
+   u=7/12: real 343/3324, tape 343/3324
+   u=2/3: real 8/57, tape 8/57
+   u=3/4: real 27/148, tape 27/148
+   u=5/6: real 125/546, tape 125/546
+   u=11/12: real 1331/4764, tape 1331/4764
+   u=1: real 1/3, tape 1/3
+D_real(u) == D(3,2,u) at 15 distinct prices: yes
+wall 16.5 s
