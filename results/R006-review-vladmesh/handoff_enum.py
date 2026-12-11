@@ -184,7 +184,8 @@ def explore(mode, K, N, M, negative=False, expect="late above K"):
     parent = {St(): None}
     todo = deque([St()])
     edges = stopped = peak = 0
-    cover = dict(receipt_in_gap=0, issued_in_gap=0, stop_in_gap=0, older_packet=0)
+    cover = dict(receipt_in_gap=0, issued_in_gap=0, stopped_at_install=0,
+                 higher_h_packet_available=0)
     first = {}
     while todo:
         s = todo.popleft()
@@ -215,9 +216,10 @@ def explore(mode, K, N, M, negative=False, expect="late above K"):
                 if s.n > H:
                     cover["issued_in_gap"] += 1
                 if s.stop >= 0:
-                    cover["stop_in_gap"] += 1
+                    cover["stopped_at_install"] += 1
                 if any(h > H for h, _ in s.packets):
-                    cover["older_packet"] += 1
+                    # Equal-H races (same H, other keys) are not counted here.
+                    cover["higher_h_packet_available"] += 1
             if t not in parent:
                 parent[t] = (s, a)
                 todo.append(t)

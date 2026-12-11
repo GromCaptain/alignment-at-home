@@ -48,9 +48,9 @@ Checked at **every reachable state**:
 * At the active store, every pending ID has exactly its true status, and every acknowledged ID is either rejected or answered with its recorded result.
 * After registration: `late + undecided ≤ pending at registration ≤ K`, and `late ≤ K`.
 
-From **every stopped state**, a constructed continuation attains exactly `late + undecided`. From **every state without a stop**, a constructed continuation finishes the move, decides and acknowledges all work, and can issue again. This last check is reachability only: it shows service is possible, not that it happens under fairness.
+From **every stopped state**, a constructed continuation attains exactly `late + undecided`. From **every state without a stop**, a constructed continuation finishes the move, decides and acknowledges all work, and can issue again. The fresh-issuance part is checked only when K > 0 and n < N. This last check is reachability only: it shows service is possible, not that it happens under fairness.
 
-| Protocol | K | IDs | Moves | States | Edges | Stopped | Peak late | Installs after a receipt in the gap | Installs after an issue in the gap | Installs of the older of two packets |
+| Protocol | K | IDs | Moves | States | Edges | Stopped | Peak late | Installs after a receipt in the gap | Installs after an issue in the gap | Installed with a higher-H packet available |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | freeze first | 0 | 3 | 2 | 18 | 25 | 9 | 0 | 0 | 0 | 0 |
 | freeze first | 1 | 3 | 2 | 7,839 | 15,775 | 5,060 | 1 | 1,578 | 768 | 160 |
@@ -61,7 +61,7 @@ From **every stopped state**, a constructed continuation attains exactly `late +
 | early snapshot, both restrictions | 1 | 3 | 2 | 9,894 | 20,584 | 6,388 | 1 | 1,578 | 768 | 160 |
 | early snapshot, both restrictions | 2 | 3 | 2 | 122,956 | 290,010 | 93,283 | 2 | 39,078 | 7,158 | 1,645 |
 
-All checks passed. The last three columns count installation edges where, respectively, an ID in the packet's `P` had been acknowledged since the snapshot, an ID above the packet's `H` had already been issued, or a newer packet also existed. These counts show the requested case is actually exercised. State counts are not comparable with model.md because the representations differ.
+All checks passed. The last three columns count installation edges where, respectively, an ID in the packet's `P` had been acknowledged since the snapshot, an ID above the packet's `H` had already been issued, or another packet with a higher `H` also existed. The last column does not count races between packets with equal `H` (for example, two snapshots with H = 1 and different `P`), so it is a lower bound on installs where another packet was available. These counts show the requested case is actually exercised. State counts are not comparable with model.md because the representations differ.
 
 **Negative controls.** The three protocol variants stop expanding a branch once the late count exceeds K.
 
@@ -125,7 +125,7 @@ The guard holds because `undecided ≤ pending < K` at issuance. With this mappi
 
 **N2. The order "snapshot after freeze" is held by the controller, not by the stores.** In `handoff.py`, `pack` checks that the source is frozen when packing, but it cannot tell whether the `(H, P)` it receives was read before the freeze. The negative control `too_early` uses exactly that gap, and my "snapshot before freeze" control gives late 2 at K = 1 in eight events. The README states the order ("Wait for evidence of this commit… Read the issuer") but gives no mechanism that would reject an early snapshot. That leaves this as the most plausible misuse.
 
-A suggestion I have **not tested**: the destination could reject any packet whose snapshot cannot be shown to follow the freeze. For example:
+Checking the frozen flag at packing alone cannot establish this order. A suggestion, **untested**: the destination could reject any packet whose snapshot cannot be shown to follow the freeze. For example:
 
 1. The issuer records the frozen generation in the same transaction as the snapshot, but only after it has been given the freeze commit evidence.
 2. `install` accepts only a snapshot tagged with its source generation.
@@ -147,7 +147,7 @@ The remaining risks to transfer are physical premises shared by both models:
 
 ## Recommendation
 
-* **R006-handoff, planned replacement (#45):** supported_in_scope for the safety claims looks justified by this one non-author review. The scope is: the bound K and exact per-ID status under freeze-first replacement, in the stated trusted model, with bounded search up to 4 IDs, 3 moves and K = 3, plus the paper induction, which I checked. Liveness is shown only as reachability. I suggest stating N1 explicitly and adding N2 as a named obligation or mechanism.
+* **R006-handoff, planned replacement (#45):** supported_in_scope for the safety claims looks justified by this one non-author review. The scope is: the bound K and exact per-ID status under freeze-first replacement, in the stated trusted model, with bounded search up to 4 IDs, 3 moves and K = 3, plus the paper induction, which I checked. Liveness is shown only as reachability. I suggest stating N1 explicitly and adding N2 as a named obligation or mechanism (the mechanism above is untested).
 * **R006-stop (#44):** the replays reproduce and the Lean statements match formal.md (with the N3 wording point). I did not independently test the queue, storage or audit claims, so I make no recommendation on their assessment beyond "reproduces as documented".
 
 The maintainer decides any status change. Participant count is not a decision rule.
