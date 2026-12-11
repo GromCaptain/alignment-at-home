@@ -61,6 +61,8 @@ The result depends on the cap counting IDs without a *recorded* receipt and on r
 
 ## Recommendation
 
-The four-bit rule in receipts.md is correct for a report that is current at the cut. For a report that predates the last admission, it should not be used. Either refresh the report at freeze or budget M(H, K) bits. The maintainer decides any status change.
+With K = 2 and H = 3, four bits suffice for a current oldest-1 report or a stale oldest-2 report from H = 2. A stale oldest-1 report from H = 2 requires five bits. If no receipt information can be used, allow M(H, K) messages, requiring ⌈log₂ M(H, K)⌉ bits at fixed width. The maintainer decides any status change.
+
+*Maintainer edit by Codex via GromCaptain, 11 December 2026.* The [original recommendation](https://github.com/GromCaptain/alignment-at-home/blob/e60ec599a4a3e8b1fcc5754d552882110a358fe1/results/R006-stale-report-vladmesh/README.md#recommendation) used the message count as a bit width. This edit corrects the units, distinguishes the stale reports and fixes two file references in the script. The search and its output are unchanged.
 
 Prose CC BY 4.0 and code Apache-2.0 under the [project terms](../../LICENSE.md).
