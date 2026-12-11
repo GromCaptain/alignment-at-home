@@ -132,7 +132,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Test whether an extra timing signal changes the preferred schedule at fixed cost and service. See the [reviewed scope](research/tasks/R013.md)."
+      "next_action": "Check the [four-slot comparison or the cost of linking records](results/R012-R013-feedback/questions.md). Which observations could change the choice for a persistent proposer? See the [reviewed scope](research/tasks/R013.md)."
     },
     {
       "id": "R014",
