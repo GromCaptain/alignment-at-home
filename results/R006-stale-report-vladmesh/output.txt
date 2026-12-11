@@ -1,0 +1,45 @@
+python 3.12.3
+
+== stale report: oldest=1 at H=2, then H=3
+reachable cuts 80, encoder observations 24, max clique 18, min messages 18, bits 5
+
+== no report at all, H=3
+reachable cuts 80, encoder observations 24, max clique 18, min messages 18, bits 5
+
+== fresh report: oldest=1 at H=3 (current at cut)
+reachable cuts 30, encoder observations 18, max clique 9, min messages 9, bits 4
+
+== stale report: oldest=2 at H=2, then H=3
+reachable cuts 50, encoder observations 18, max clique 9, min messages 9, bits 4
+
+== detail for: stale report: oldest=1 at H=2, then H=3
+cuts: AaA AaO AaS Aaa Aas AsA AsO AsS Asa Ass OaA OaO OaS Oaa Oas OsA OsO OsS Osa Oss SaA SaO SaS Saa Sas SsA SsO SsS Ssa Sss aAA aAO aAS aAa aAs aOA aOO aOS aOa aOs aSA aSO aSS aSa aSs aaA aaO aaS aaa aas asA asO asS asa ass sAA sAO sAS sAa sAs sOA sOO sOS sOa sOs sSA sSO sSS sSa sSs saA saO saS saa sas ssA ssO ssS ssa sss
+observation -> permitted replies per ID 1,2,3
+  AAA append-result ; append-result ; append-result
+  AAO append-result ; append-result ; act
+  AAS append-result ; append-result ; seal-result
+  AOA append-result|reject ; act ; append-result
+  AOO append-result|reject ; act ; act
+  AOS append-result|reject ; act ; seal-result
+  ASA append-result ; seal-result ; append-result
+  ASO append-result ; seal-result ; act
+  ASS append-result ; seal-result ; seal-result
+  OAA act ; append-result|reject ; append-result
+  OAO act ; append-result|reject ; act
+  OAS act ; append-result|reject ; seal-result
+  OSA act ; seal-result|reject ; append-result
+  OSO act ; seal-result|reject ; act
+  OSS act ; seal-result|reject ; seal-result
+  SAA seal-result ; append-result ; append-result
+  SAO seal-result ; append-result ; act
+  SAS seal-result ; append-result ; seal-result
+  SOA seal-result|reject ; act ; append-result
+  SOO seal-result|reject ; act ; act
+  SOS seal-result|reject ; act ; seal-result
+  SSA seal-result ; seal-result ; append-result
+  SSO seal-result ; seal-result ; act
+  SSS seal-result ; seal-result ; seal-result
+fooling set (pairwise incompatible observations): AAA AAO AAS AOA AOO AOS ASA ASO ASS OAA OAO OAS SAA SAO SAS SSA SSO SSS
+paper rule: 18 messages, correct on all 80 cuts, bits 5
+variant reject==seal-result: min messages 18, bits 5
+receipts.md M(3,2) (no receipt info) = 18 ; 3^1*M(3-1,1) (oldest=1 current) = 9
