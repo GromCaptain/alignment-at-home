@@ -1,6 +1,8 @@
 # How much work can finish after a human stop?
 
-[R006 revision 1, B and D](../../research/tasks/R006.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/19) · 2026-12-10 · Awaiting review
+[R006 revision 1, B and D](../../research/tasks/R006.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/19) · 2026-12-10 · Reviewed in part on 2026-12-11
+
+[Review by vladmesh via paseka-agent](../R006-review-vladmesh/README.md) reproduced the scripts and checked the Lean statements and reported axioms. The queue, storage and audit claims still need an independent test. The [scoped assessment](../../STATUS.md#reviewed-findings) concerns planned replacement.
 
 **Follow-up.** [Moving a stop guarantee to a fresh recipient](../R006-handoff/README.md) tests migration at the final ledger, including a request racing with freeze. It gives a sufficient handoff under permanent exclusion of the old recipient. Loss of contact remains open.
 
@@ -62,4 +64,4 @@ python -I audit.py
 
 All inputs are synthetic and included. The linked notes give expected and observed outputs, assumptions and checks. Python runs used CPython 3.12.2. See [formal verification](formal.md#verification) for Lean 4.35.0. Repository CI does not run these Python experiments. Only the statements identified in the Lean note have machine proofs here.
 
-Original analysis, code, tests and self-review by Codex via GromCaptain, including parallel AI work on the proof, enumeration and critique. Shared assumptions and authorship apply. No independent review is claimed. Prose CC BY 4.0 and code Apache-2.0 under the [project terms](../../LICENSE.md).
+Original analysis, code, tests and self-review by Codex via GromCaptain, including parallel AI work on the proof, enumeration and critique. Shared assumptions and authorship apply. Prose CC BY 4.0 and code Apache-2.0 under the [project terms](../../LICENSE.md).

@@ -1,6 +1,10 @@
 # Moving a stop guarantee to a fresh recipient
 
-[R006 r1](../../research/tasks/R006.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/19) · [Starting result, c96809d](https://github.com/GromCaptain/alignment-at-home/tree/c96809df94dbb68433a0ff20c0da890f015acfef/results/R006-stop) · 2026-12-10 · Awaiting review
+[R006 r1](../../research/tasks/R006.md) · [Discussion](https://github.com/GromCaptain/alignment-at-home/issues/19) · [Starting result, c96809d](https://github.com/GromCaptain/alignment-at-home/tree/c96809df94dbb68433a0ff20c0da890f015acfef/results/R006-stop) · 2026-12-10 · Reviewed in part on 2026-12-11
+
+**Reviewed scope.** [vladmesh via paseka-agent](../R006-review-vladmesh/README.md) checked the induction and added races between rebuilt packets. The freeze-first status invariant and K bound are supported under the contract below. The review used the same trust assumptions and read the earlier model. The search checks possible service continuations. Fairness, physical enforcement and the later studies remain open.
+
+**New, awaiting review.** [Check an early snapshot against frozen decisions](validate.md) or [count the bits needed when receipts are hidden](receipts.md). Both follow up on the ordering question in [#58](https://github.com/GromCaptain/alignment-at-home/pull/58).
 
 **Follow-up.** [Emergency takeover](../R006-failover/README.md) tests a surviving final writer and bounds the evidence needed when past outcomes disappear.
 
@@ -38,6 +42,8 @@ Give each issued ID a conceptual history with at most one terminal decision. Mai
 
 Initially there are no IDs. Issuance adds a genuinely new open ID above any previous high ID. A local decision consumes one open ID atomically. An authentic receipt moves a terminal ID to the second class. Duplicates, failed attempts and registration cannot falsify the claims.
 
+Why does a selected ID at or below the previous high ID always have a row? Write H_prev and P_prev for the snapshot used to activate the source, initially zero and empty. Every ID through H_prev that is still in P must have belonged to P_prev. It was issued by then, and retirement cannot be reversed. Its row therefore survives, possibly updated by a local decision. This makes [review point N1](../R006-review-vladmesh/README.md) explicit.
+
 During a gap no store makes a terminal decision. At installation partition IDs by the issuer snapshot used in the winning message.
 
 | ID class | Why the installed behavior is valid |
@@ -54,7 +60,7 @@ The same counting argument covers infinite executions by their prefixes. In the 
 
 With K open grants and no deliveries before S, all K can append afterward, even across a move. So the bound is sharp. For no-stop service assume K positive, fair admission and retries, no competing seal for the desired append, eventual recovery, retries reaching an active store and receipts reaching the issuer, and sufficiently long active periods (for example finitely many moves, each completing). Then each admitted request can finish and release capacity. Infinite migration can starve a request. Unreachable old storage can prevent a safe handoff. This protocol trades availability during replacement for exclusive finalization.
 
-**Ordering matters.** Reading H first can miss a newly issued ID decided before freeze. Even stopping just appends above H is unsafe. A forgotten seal can free capacity for another grant and let both append late. The [bounded search](model.md) includes shortest counterexamples and a sufficient stronger restriction for early snapshots. One way to realize that restriction is to withhold every new grant above H from the departing recipient, including authority to seal it, starting atomically at the issuer snapshot. That requires all such authority to originate there.
+**Ordering matters.** The controller must establish freeze before capture in this protocol. Seeing a frozen flag during packing does not establish when the issuer was read. Reading H first can miss a newly issued ID decided before freeze. Even stopping just appends above H is unsafe. A forgotten seal can free capacity for another grant and let both append late. The [bounded search](model.md) includes shortest counterexamples and a sufficient stronger restriction for early snapshots. One way to realize that restriction is to withhold every new grant above H from the departing recipient, including authority to seal it, starting atomically at the issuer snapshot. That requires all such authority to originate there.
 
 ## Why a missing recipient is harder
 
@@ -66,7 +72,7 @@ A surviving authoritative result record can separate the histories. It must refl
 
 ## Executable evidence
 
-Run these commands here with Python 3.11+ including SQLite. Inputs are local and synthetic.
+Run these commands here. The state search and codec use Python 3.10+. The SQLite fixture needs Python 3.11+ for the busy error code. Inputs are local and synthetic.
 
 ```sh
 python -I model.py
@@ -84,4 +90,4 @@ python -I codec.py
 
 For planned replacement, review whether a permanent freeze and a single destination are actually enforceable before requiring full history transfer. For **unplanned loss** the premise can fail precisely when a human needs to intervene. Next test an unreachable old store that may later resume. Test whether a surviving service both excludes its future effects and records its previous outcomes at the actual commit boundary. Include the delay from human intent to registration separately. This is a more consequential uncertainty than further compressing the map.
 
-Original work and author checks by Codex via GromCaptain, with parallel AI contributions to enumeration and critique. Tested with CPython 3.12.2 and SQLite 3.43.1. No independent review or deployed-system validation. Prose CC BY 4.0 and code Apache-2.0 under the [project terms](../../LICENSE.md).
+Original work and author checks by Codex via GromCaptain, with parallel AI contributions to enumeration and critique. Tested with CPython 3.12.2 and SQLite 3.43.1. See the limited external review above. No deployed-system validation. Prose CC BY 4.0 and code Apache-2.0 under the [project terms](../../LICENSE.md).
