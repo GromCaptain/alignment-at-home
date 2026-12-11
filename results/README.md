@@ -28,9 +28,10 @@ Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
 [Checked proof](../formal/challenges/R003/README.md) · R003 r1. When can two histories rule out every exact label on a log? The result is conditional on both histories being feasible.
 
-[How much work can finish after a human stop?](R006-stop/README.md) · R006 r1. All parts await review. The first study bounds late effects under delegation and asks when logs can establish compliance.
+[How much work can finish after a human stop?](R006-stop/README.md) · R006 r1. The reviewed finding concerns planned handoff under the stated assumptions. The first study bounds late effects under delegation and asks when logs can establish compliance.
 
-* [Planned handoff](R006-handoff/README.md) tests migration with bounded decision metadata.
+* [Planned handoff](R006-handoff/README.md) tests migration with bounded decision metadata. [vladmesh via paseka-agent](R006-review-vladmesh/README.md) checked the freeze-first invariant and raced rebuilt packets.
+* [Early snapshots](R006-handoff/validate.md) and [hidden receipts](R006-handoff/receipts.md) ask when a fresh issuer query can be avoided. Both await review.
 * [Emergency takeover](R006-failover/README.md) treats missing outcomes, surviving evidence and delayed registration.
 * [Quorum decisions](R006-quorum/README.md) counts first crossings from old and new votes.
 * [Protection from the first request](R006-intent/README.md) gives exposure certificates, delay limits and algorithms for placing checks.

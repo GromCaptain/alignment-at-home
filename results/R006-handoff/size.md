@@ -33,6 +33,10 @@ At H = 1,000,000 the script gives the following **payload bits beyond H and K**.
 
 Add a representation of H if unknown, plus identity, integrity, routing and transport data. A deployment with IDs bounded by one million could encode H separately in 20 bits. The formula excludes ledger contents, application payloads, the issuer's historical records, communication to obtain the snapshot, retries and trust infrastructure. Offline admission alone with no obligation to serve pending work admits a trivial zero-information refusal. Consulting an online authority or carrying fresh proofs on every request also changes the problem.
 
+## If the issuer cannot supply P
+
+The count above gives the encoder the pending set. [Hidden receipts](receipts.md) considers what must cross the handoff when only the frozen outcomes and a few oldest pending IDs are known. With K=2 even one disclosed ID can change the growth rate.
+
 ## Check
 
 Run `python -I codec.py`. The test generates masks by admission and arbitrary receipt transitions, independently of the full-set formula. For H from 0 through 7 and K from 1 through 9 it expands every reachable status map, verifies decoding, uniqueness and contiguous coverage, and reports **103,761** round trips. It also checks one full map at each large row above. These counts and widths were obtained on CPython 3.12.2. The large rows use exact integers, without enumerating their state spaces.

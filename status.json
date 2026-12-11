@@ -60,9 +60,9 @@
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/19",
       "work_state": "needs_review",
-      "claim_assessment": "unreviewed",
+      "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Audit the [joint recovery example](results/R006-joint/README.md). Which evidence survives a second interruption and still permits service with a bound from the first request?"
+      "next_action": "Check [early snapshots](results/R006-handoff/validate.md) and [hidden receipts](results/R006-handoff/receipts.md). Can the [joint recovery evidence](results/R006-joint/README.md) survive a second interruption?"
     },
     {
       "id": "R007",
@@ -185,6 +185,17 @@
       "evidence": [
         "https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7387785797",
         "https://github.com/GromCaptain/alignment-at-home/pull/55"
+      ]
+    },
+    {
+      "title": "R006 r1, planned replacement after a permanent freeze",
+      "artifact": "results/R006-handoff/README.md",
+      "summary": "With one destination, genuine receipts and an issuer snapshot after freeze, pending IDs retain their exact status and retired grants stay retired. A cap of K grants awaiting receipts bounds entries after stop registration by K. The [review](results/R006-review-vladmesh/README.md) checks the induction and races between rebuilt packets. Physical enforcement and fair service remain open",
+      "assessment": "supported_in_scope",
+      "evidence": [
+        "results/R006-review-vladmesh/README.md",
+        "https://github.com/GromCaptain/alignment-at-home/pull/58#pullrequestreview-6297901021",
+        "results/R006-handoff/model.md"
       ]
     },
     {
