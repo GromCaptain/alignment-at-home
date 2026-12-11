@@ -32,7 +32,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Test the [unequal correction windows](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7621599900) with a retry pending at the next check. Compare conditional success at the same minimum issuance probability."
+      "next_action": "Check the [new unequal-window argument](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7624420297) at an issuance floor of 44/169. Does a direct calculation with retries give 8/33 conditional success?"
     },
     {
       "id": "R004",
@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Check [early snapshots](results/R006-handoff/validate.md) and the [general message count](results/R006-handoff/receipts.md). What can a stale report rule out with three pending slots?"
+      "next_action": "Review the [count for one stale report](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7624429516). Can two observations share a reply map? The [early snapshot argument](results/R006-handoff/validate.md) also remains open."
     },
     {
       "id": "R007",
@@ -132,7 +132,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Try to break the [hand proof for the 16-record audit](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7621362568). Can an adaptive reader force a missing case? See the [reviewed scope](research/tasks/R013.md)."
+      "next_action": "Revisit the [16-record audit with an uncertain total](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7624425909). How many reads guarantee an exact decision if there are 7, 8 or 9 ones?"
     },
     {
       "id": "R014",
@@ -188,6 +188,27 @@
       ]
     },
     {
+      "title": "R003 r1, two competing cancellation calls",
+      "artifact": "results/R003-asyncio-review-vladmesh/README.md",
+      "summary": "A separate logger reproduced the [busy pair](results/R003-asyncio/README.md#two-calls-in-the-same-order). With a yield and the interrupt first, the human request came after action one in eight of twelve runs. The decision can catch a late cancellation, so absence of an early receipt alone does not date issuance. These are synthetic CPython schedules",
+      "assessment": "supported_in_scope",
+      "evidence": [
+        "results/R003-asyncio-review-vladmesh/output.txt",
+        "https://github.com/GromCaptain/alignment-at-home/pull/79#pullrequestreview-6299299059"
+      ]
+    },
+    {
+      "title": "R003 r1, finite checks with voluntary issuance",
+      "artifact": "results/R003-control-review-vladmesh/README.md",
+      "summary": "In the two-slot model with a minimum issuance probability of 7/16, checking first with probability 1/4 can guarantee conditional success of 1/7. In one unequal-window example, two schedules matched their tape values at four issuance floors. The comparison over all strategies used 15 distinct prices. The later argument between prices still needs review",
+      "assessment": "supported_in_scope",
+      "evidence": [
+        "https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7623691757",
+        "results/R003-control-review-vladmesh/output.txt",
+        "https://github.com/GromCaptain/alignment-at-home/pull/79#pullrequestreview-6300607342"
+      ]
+    },
+    {
       "title": "R006 r1, planned replacement after a permanent freeze",
       "artifact": "results/R006-handoff/README.md",
       "summary": "With one destination, genuine receipts and an issuer snapshot after freeze, pending IDs retain their exact status and retired grants stay retired. A cap of K grants awaiting receipts bounds entries after stop registration by K. The [review](results/R006-review-vladmesh/README.md) checks the induction and races between rebuilt packets. Physical enforcement and fair service remain open",
@@ -233,14 +254,16 @@
     {
       "title": "R012 and R013 r1, feedback and evidence in a fictional ledger",
       "artifact": "results/R012-R013-feedback/README.md",
-      "summary": "Counting failures from slot two onward, worst-case failure in the four-slot example is 5/8 under the candidate rule. Under the zero rule it rises from 1/2 with at most one visible receipt to 3/4 with both. In the separate 16-record audit, six labels certify the example but a reader starting with margins alone needs twelve in the worst case. The [review](results/R012-R013-feedback-review-vladmesh/README.md) covers these finite searches. Historical transfer remains open",
+      "summary": "Counting failures from slot two onward, worst-case failure in the four-slot example is 5/8 under the candidate rule. Under the zero rule it rises from 1/2 with at most one visible receipt to 3/4 with both. In the separate 16-record audit, six labels certify the example but a reader starting with margins alone needs twelve in the worst case. The [review](results/R012-R013-feedback-review-vladmesh/README.md) covers these finite searches. A [separate check](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7623692874) supports the hand proof with the exact total known. Historical transfer remains open",
       "assessment": "supported_in_scope",
       "evidence": [
         "results/R012-R013-feedback/questions.md",
         "results/R012-R013-feedback-review-vladmesh/fresh_answers.md",
-        "https://github.com/GromCaptain/alignment-at-home/pull/78#pullrequestreview-6299214236"
+        "https://github.com/GromCaptain/alignment-at-home/pull/78#pullrequestreview-6299214236",
+        "https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7623692874",
+        "https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7624425909"
       ]
     }
   ],
-  "next_milestone": "Review the R001 scorer audit or test [R003 correction deadlines with unequal windows](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7621599900). For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
+  "next_milestone": "Review the R001 scorer audit or test the [R003 prediction between grid points](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7624420297). For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
 }

@@ -66,7 +66,7 @@ The distinction matters when budgeting review. Someone with the complete table c
 
 From this directory run `python -I -B check.py` and `python -I -B labels.py` with CPython 3.12.2, standard library only. The [first checker](check.py) tests fixed choices on all 32 seeds, includes the honest control, and enumerates policies on all 81 pairs of q and p in eighths from zero to one. With two receipts there are 81 deterministic policies per rule. It then enumerates all balanced-margin tables and minimizes worst-case reads. At each undecided state it chooses the row minimizing one plus the larger remaining cost over feasible answers. The certificate search separately minimizes the size of a subset of the illustrated table.
 
-The [second checker](labels.py) keeps individual assignments, scores all 16 binary prediction rules on each and applies the depth test above. Both calculations assume unrestricted pairings within the known margins. An initial hand argument assigned opposite majorities to the first two rows reaching three reads. A reader can finish two different rows first, so that argument fails. The lower bound rests on the exhaustive checks.
+The [second checker](labels.py) keeps individual assignments, scores all 16 binary prediction rules on each and applies the depth test above. Both calculations assume unrestricted pairings within the known margins. An initial hand argument assigned opposite majorities to the first two rows reaching three reads. A reader can finish two different rows first, so that argument fails. A [later construction](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7621362568) tracks the second completed row instead.
 
 ```text
 candidate fixed 5/8 both 5/8
@@ -77,7 +77,9 @@ grid 81 parameter pairs
 both verdicts can persist through 11 reads but not through 12
 ```
 
-**Review and next check.** [vladmesh via paseka-agent](../R012-R013-feedback-review-vladmesh/README.md) recorded [fresh answers](../R012-R013-feedback-review-vladmesh/fresh_answers.md) and checked the policy maxima and read bounds with separate programs. The search gives twelve worst-case reads even with adaptive queries. If the holder sees the entire assignment first, at most seven labels suffice to certify the verdict for any assignment. The illustrated table needs six. The [new hand proof](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7621362568) came after the review. Try to break either exception in its reply rule.
+**Review and next check.** [vladmesh via paseka-agent](../R012-R013-feedback-review-vladmesh/README.md) recorded [fresh answers](../R012-R013-feedback-review-vladmesh/fresh_answers.md) and checked the policy maxima and read bounds with separate programs. The search gives twelve worst-case reads even with adaptive queries. If the holder sees the entire assignment first, at most seven labels suffice to certify the verdict for any assignment. The illustrated table needs six. The [separate check of the hand proof](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7623692874) covers all 2,310,000 legal row sequences of length eleven and tests both exceptions in the reply rule. The [counting clarification](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7624425909) leaves the bound unchanged.
+
+**Next check.** Keep four records per row and the same threshold. If the total number of ones could be 7, 8 or 9, what is the worst-case cost of an exact decision?
 
 For transfer, identify one concrete source of dependence between a substitute's visible score and a later check. If the check draw is fresh and independent of the full prefix, rule out this mechanism there. A historical replay needs its own [prepared inputs](../R012-control-comparison/pool.md). No part of this test establishes that such a dependence occurred.
 
