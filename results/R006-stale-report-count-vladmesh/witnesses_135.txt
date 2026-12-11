@@ -1,0 +1,328 @@
+# R006: K=3, stale report 'oldest pending = 1' at T=4, final H=5.
+# Each line: one frozen word (encoder view) and its reply map; the 135
+# words are pairwise incompatible (checked by stale_count.py), so no
+# fixed-width code with fewer messages exists. Replies: act, app = report
+# append, sea = report seal, rej = reject.
+
+## 0 of IDs 1..4 open (48 words, 16 before the factor 3)
+AAAAO  app app app app act
+AAAAA  app app app app app
+AAAAS  app app app app sea
+AAASO  app app app sea act
+AAASA  app app app sea app
+AAASS  app app app sea sea
+AASAO  app app sea app act
+AASAA  app app sea app app
+AASAS  app app sea app sea
+AASSO  app app sea sea act
+AASSA  app app sea sea app
+AASSS  app app sea sea sea
+ASAAO  app sea app app act
+ASAAA  app sea app app app
+ASAAS  app sea app app sea
+ASASO  app sea app sea act
+ASASA  app sea app sea app
+ASASS  app sea app sea sea
+ASSAO  app sea sea app act
+ASSAA  app sea sea app app
+ASSAS  app sea sea app sea
+ASSSO  app sea sea sea act
+ASSSA  app sea sea sea app
+ASSSS  app sea sea sea sea
+SAAAO  sea app app app act
+SAAAA  sea app app app app
+SAAAS  sea app app app sea
+SAASO  sea app app sea act
+SAASA  sea app app sea app
+SAASS  sea app app sea sea
+SASAO  sea app sea app act
+SASAA  sea app sea app app
+SASAS  sea app sea app sea
+SASSO  sea app sea sea act
+SASSA  sea app sea sea app
+SASSS  sea app sea sea sea
+SSAAO  sea sea app app act
+SSAAA  sea sea app app app
+SSAAS  sea sea app app sea
+SSASO  sea sea app sea act
+SSASA  sea sea app sea app
+SSASS  sea sea app sea sea
+SSSAO  sea sea sea app act
+SSSAA  sea sea sea app app
+SSSAS  sea sea sea app sea
+SSSSO  sea sea sea sea act
+SSSSA  sea sea sea sea app
+SSSSS  sea sea sea sea sea
+
+## 1 of IDs 1..4 open (72 words, 24 before the factor 3)
+OAAAO  act app app app act
+OAAAA  act app app app app
+OAAAS  act app app app sea
+OAASO  act app app sea act
+OAASA  act app app sea app
+OAASS  act app app sea sea
+OASAO  act app sea app act
+OASAA  act app sea app app
+OASAS  act app sea app sea
+OASSO  act app sea sea act
+OASSA  act app sea sea app
+OASSS  act app sea sea sea
+OSAAO  act sea app app act
+OSAAA  act sea app app app
+OSAAS  act sea app app sea
+OSASO  act sea app sea act
+OSASA  act sea app sea app
+OSASS  act sea app sea sea
+OSSAO  act sea sea app act
+OSSAA  act sea sea app app
+OSSAS  act sea sea app sea
+OSSSO  act sea sea sea act
+OSSSA  act sea sea sea app
+OSSSS  act sea sea sea sea
+AOAAO  app act rej app act
+AOAAA  app act rej app app
+AOAAS  app act rej app sea
+AOASO  app act rej sea act
+AOASA  app act rej sea app
+AOASS  app act rej sea sea
+AAAOO  app app app act act
+AAAOA  app app app act app
+AAAOS  app app app act sea
+AASOO  app app sea act act
+AASOA  app app sea act app
+AASOS  app app sea act sea
+ASAOO  app sea app act act
+ASAOA  app sea app act app
+ASAOS  app sea app act sea
+ASSOO  app sea sea act act
+ASSOA  app sea sea act app
+ASSOS  app sea sea act sea
+AAOAO  app rej act app act
+AAOAA  app rej act app app
+AAOAS  app rej act app sea
+AAOSO  app rej act sea act
+AAOSA  app rej act sea app
+AAOSS  app rej act sea sea
+SOAAO  sea act rej app act
+SOAAA  sea act rej app app
+SOAAS  sea act rej app sea
+SOASO  sea act rej sea act
+SOASA  sea act rej sea app
+SOASS  sea act rej sea sea
+SAAOO  sea app app act act
+SAAOA  sea app app act app
+SAAOS  sea app app act sea
+SASOO  sea app sea act act
+SASOA  sea app sea act app
+SASOS  sea app sea act sea
+SSAOO  sea sea app act act
+SSAOA  sea sea app act app
+SSAOS  sea sea app act sea
+SSSOO  sea sea sea act act
+SSSOA  sea sea sea act app
+SSSOS  sea sea sea act sea
+SAOAO  sea rej act app act
+SAOAA  sea rej act app app
+SAOAS  sea rej act app sea
+SAOSO  sea rej act sea act
+SAOSA  sea rej act sea app
+SAOSS  sea rej act sea sea
+
+## 2 of IDs 1..4 open (15 words, 5 before the factor 3)
+OOAAO  act act rej rej act
+OOAAA  act act rej rej app
+OOAAS  act act rej rej sea
+OAOAO  act rej act rej act
+OAOAA  act rej act rej app
+OAOAS  act rej act rej sea
+OAAOO  act rej rej act act
+OAAOA  act rej rej act app
+OAAOS  act rej rej act sea
+AOAOO  rej act rej act act
+AOAOA  rej act rej act app
+AOAOS  rej act rej act sea
+AAOOO  rej rej act act act
+AAOOA  rej rej act act app
+AAOOS  rej rej act act sea
+
+## 180 cuts reachable without the report but not after it
+aAAaA
+aAAaO
+aAAaS
+aAAaa
+aAAas
+aAAsA
+aAAsO
+aAAsS
+aAAsa
+aAAss
+aAOaA
+aAOaO
+aAOaS
+aAOaa
+aAOas
+aAOsA
+aAOsO
+aAOsS
+aAOsa
+aAOss
+aASaA
+aASaO
+aASaS
+aASaa
+aASas
+aASsA
+aASsO
+aASsS
+aASsa
+aASss
+aOAaA
+aOAaO
+aOAaS
+aOAaa
+aOAas
+aOAsA
+aOAsO
+aOAsS
+aOAsa
+aOAss
+aOOaA
+aOOaO
+aOOaS
+aOOaa
+aOOas
+aOOsA
+aOOsO
+aOOsS
+aOOsa
+aOOss
+aOSaA
+aOSaO
+aOSaS
+aOSaa
+aOSas
+aOSsA
+aOSsO
+aOSsS
+aOSsa
+aOSss
+aSAaA
+aSAaO
+aSAaS
+aSAaa
+aSAas
+aSAsA
+aSAsO
+aSAsS
+aSAsa
+aSAss
+aSOaA
+aSOaO
+aSOaS
+aSOaa
+aSOas
+aSOsA
+aSOsO
+aSOsS
+aSOsa
+aSOss
+aSSaA
+aSSaO
+aSSaS
+aSSaa
+aSSas
+aSSsA
+aSSsO
+aSSsS
+aSSsa
+aSSss
+sAAaA
+sAAaO
+sAAaS
+sAAaa
+sAAas
+sAAsA
+sAAsO
+sAAsS
+sAAsa
+sAAss
+sAOaA
+sAOaO
+sAOaS
+sAOaa
+sAOas
+sAOsA
+sAOsO
+sAOsS
+sAOsa
+sAOss
+sASaA
+sASaO
+sASaS
+sASaa
+sASas
+sASsA
+sASsO
+sASsS
+sASsa
+sASss
+sOAaA
+sOAaO
+sOAaS
+sOAaa
+sOAas
+sOAsA
+sOAsO
+sOAsS
+sOAsa
+sOAss
+sOOaA
+sOOaO
+sOOaS
+sOOaa
+sOOas
+sOOsA
+sOOsO
+sOOsS
+sOOsa
+sOOss
+sOSaA
+sOSaO
+sOSaS
+sOSaa
+sOSas
+sOSsA
+sOSsO
+sOSsS
+sOSsa
+sOSss
+sSAaA
+sSAaO
+sSAaS
+sSAaa
+sSAas
+sSAsA
+sSAsO
+sSAsS
+sSAsa
+sSAss
+sSOaA
+sSOaO
+sSOaS
+sSOaa
+sSOas
+sSOsA
+sSOsO
+sSOsS
+sSOsa
+sSOss
+sSSaA
+sSSaO
+sSSaS
+sSSaa
+sSSas
+sSSsA
+sSSsO
+sSSsS
+sSSsa
+sSSss
