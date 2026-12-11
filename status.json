@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ALIGNMENT@HOME",
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "scope": "This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.",
   "tasks": [
     {
@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Review the [general count for one stale report](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7624429516) beyond [224 finite cases](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7627020996). Can two successive reports impose an extra restriction? The [early snapshot argument](results/R006-handoff/validate.md) also remains open."
+      "next_action": "Review the [general count for one stale report](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7624429516) beyond [224 checked cases](results/R006-stale-report-count-vladmesh/README.md#checks-performed). Can two successive reports impose an extra restriction? The [early snapshot argument](results/R006-handoff/validate.md) also remains open."
     },
     {
       "id": "R007",
@@ -231,6 +231,17 @@
         "results/R006-handoff/receipts.md",
         "https://github.com/GromCaptain/alignment-at-home/pull/77#pullrequestreview-6299212519",
         "https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7621365043"
+      ]
+    },
+    {
+      "title": "R006 r1, message counts after one stale oldest-pending report",
+      "artifact": "results/R006-stale-report-count-vladmesh/README.md",
+      "summary": "Under relaxed replies, the proposed count agrees with enumeration for all 224 cases with 2 ≤ K ≤ 5 and 1 ≤ L ≤ T < H ≤ 7. At K = 3, T = 4, L = 1 and H = 5, the report leaves 1,460 cuts and requires 135 messages. Both 135 and the 162 messages without the report need eight fixed bits. The all-parameter proof and two-report case remain open",
+      "assessment": "supported_in_scope",
+      "evidence": [
+        "https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7624429516",
+        "results/R006-stale-report-count-vladmesh/witnesses_135.txt",
+        "https://github.com/GromCaptain/alignment-at-home/pull/85#pullrequestreview-6306318670"
       ]
     },
     {
