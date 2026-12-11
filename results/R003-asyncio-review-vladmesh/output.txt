@@ -1,0 +1,485 @@
+### twocall.py -- exact stdout, CPython 3.12.3 (/usr/bin/python3), C tasks
+### command: timeout 300 nice -n 19 python3 -I -B twocall.py
+python 3.12.3 task impl _asyncio loop _UnixSelectorEventLoop
+runs 384 ; both cancel() calls returned True in every run with 0 or 1 yields; runs whose second call returned False, by yields: {0: 0, 1: 0, 2: 0, 3: 64}
+
+== Busy two-call example, H then T, no yield, plan 00 (work twice), cleanup ==
+direct waiting  helper=propagate | calls=(('H', True, (False, False, 1)), ('T', True, (False, False, 2))) | before a1=H handler=1 acts=(1, 1) late=- | final decision=(True, False, 0) helper=(True, True, 2) | hist=1111
+direct ready    helper=propagate | calls=(('H', True, (False, False, 1)), ('T', True, (False, False, 2))) | before a1=T handler=1 acts=(1, 1) late=- | final decision=(True, False, 0) helper=(True, True, 2) | hist=1011
+direct returned helper=propagate | calls=(('H', True, (False, False, 1)), ('T', True, (False, False, 2))) | before a1=T handler=1 acts=(1, 1) late=- | final decision=(True, False, 0) helper=(True, False, 0) | hist=1011
+shield returned helper=propagate | calls=(('H', True, (False, False, 1)), ('T', True, (False, False, 2))) | before a1=H handler=1 acts=(1, 1) late=- | final decision=(True, False, 0) helper=(True, False, 0) | hist=1111
+
+== Grid (cleanup on, decision policy wait-only): before-a1 source / late receipts / acts ==
+direct/prop/waiting/HT/y0  | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 2) | hist=1111
+direct/prop/waiting/HT/y1  | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1111
+direct/prop/waiting/HT/y2  | before_a1=H late=(('T', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, True, 1) | hist=111-
+direct/prop/waiting/HT/y3  | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, True, 1) | hist=1111
+direct/prop/waiting/TH/y0  | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 2) | hist=1011
+direct/prop/waiting/TH/y1  | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1011
+direct/prop/waiting/TH/y2  | before_a1=T late=(('H', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, True, 1) | hist=101-
+direct/prop/waiting/TH/y3  | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, True, 1) | hist=1011
+direct/prop/ready/HT/y0    | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 2) | hist=1011
+direct/prop/ready/HT/y1    | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1111
+direct/prop/ready/HT/y2    | before_a1=H late=(('T', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, True, 1) | hist=111-
+direct/prop/ready/HT/y3    | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, True, 1) | hist=1111
+direct/prop/ready/TH/y0    | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 2) | hist=1111
+direct/prop/ready/TH/y1    | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1011
+direct/prop/ready/TH/y2    | before_a1=T late=(('H', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, True, 1) | hist=101-
+direct/prop/ready/TH/y3    | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, True, 1) | hist=1011
+direct/prop/returned/HT/y0 | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/prop/returned/HT/y1 | before_a1=H late=(('T', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=111-
+direct/prop/returned/HT/y2 | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=1111
+direct/prop/returned/HT/y3 | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/prop/returned/TH/y0 | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/prop/returned/TH/y1 | before_a1=T late=(('H', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=101-
+direct/prop/returned/TH/y2 | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=1011
+direct/prop/returned/TH/y3 | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/abs/waiting/HT/y0   | before_a1=- late=-                            acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/waiting/HT/y1   | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/abs/waiting/HT/y2   | before_a1=- late=(('T', 'after_action1'),)    acts=(0,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=100-
+direct/abs/waiting/HT/y3   | before_a1=- late=(('T', 'after_action2'),)    acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=1000
+direct/abs/waiting/TH/y0   | before_a1=- late=-                            acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/waiting/TH/y1   | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/abs/waiting/TH/y2   | before_a1=- late=(('H', 'after_action1'),)    acts=(0,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=100-
+direct/abs/waiting/TH/y3   | before_a1=- late=(('H', 'after_action2'),)    acts=(0, 0)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=1000
+direct/abs/ready/HT/y0     | before_a1=- late=-                            acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/ready/HT/y1     | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/abs/ready/HT/y2     | before_a1=- late=(('T', 'after_action1'),)    acts=(0,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=100-
+direct/abs/ready/HT/y3     | before_a1=- late=(('T', 'after_action2'),)    acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=1000
+direct/abs/ready/TH/y0     | before_a1=- late=-                            acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/ready/TH/y1     | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/abs/ready/TH/y2     | before_a1=- late=(('H', 'after_action1'),)    acts=(0,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=100-
+direct/abs/ready/TH/y3     | before_a1=- late=(('H', 'after_action2'),)    acts=(0, 0)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=1000
+direct/abs/returned/HT/y0  | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/abs/returned/HT/y1  | before_a1=H late=(('T', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=111-
+direct/abs/returned/HT/y2  | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=1111
+direct/abs/returned/HT/y3  | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/abs/returned/TH/y0  | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/abs/returned/TH/y1  | before_a1=T late=(('H', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=101-
+direct/abs/returned/TH/y2  | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=1011
+direct/abs/returned/TH/y3  | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/waiting/HT/y0  | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/waiting/HT/y1  | before_a1=H late=(('T', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=111-
+shield/prop/waiting/HT/y2  | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=1111
+shield/prop/waiting/HT/y3  | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/waiting/TH/y0  | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/waiting/TH/y1  | before_a1=T late=(('H', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=101-
+shield/prop/waiting/TH/y2  | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=1011
+shield/prop/waiting/TH/y3  | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/ready/HT/y0    | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/ready/HT/y1    | before_a1=H late=(('T', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=111-
+shield/prop/ready/HT/y2    | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=1111
+shield/prop/ready/HT/y3    | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/ready/TH/y0    | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/ready/TH/y1    | before_a1=T late=(('H', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=101-
+shield/prop/ready/TH/y2    | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=1011
+shield/prop/ready/TH/y3    | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/returned/HT/y0 | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/returned/HT/y1 | before_a1=H late=(('T', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=111-
+shield/prop/returned/HT/y2 | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=1111
+shield/prop/returned/HT/y3 | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/returned/TH/y0 | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/returned/TH/y1 | before_a1=T late=(('H', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=101-
+shield/prop/returned/TH/y2 | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=1011
+shield/prop/returned/TH/y3 | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/waiting/HT/y0   | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/waiting/HT/y1   | before_a1=H late=(('T', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=111-
+shield/abs/waiting/HT/y2   | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=1111
+shield/abs/waiting/HT/y3   | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/waiting/TH/y0   | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/waiting/TH/y1   | before_a1=T late=(('H', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=101-
+shield/abs/waiting/TH/y2   | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=1011
+shield/abs/waiting/TH/y3   | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/ready/HT/y0     | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/ready/HT/y1     | before_a1=H late=(('T', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=111-
+shield/abs/ready/HT/y2     | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=1111
+shield/abs/ready/HT/y3     | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/ready/TH/y0     | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/ready/TH/y1     | before_a1=T late=(('H', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=101-
+shield/abs/ready/TH/y2     | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=1011
+shield/abs/ready/TH/y3     | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/returned/HT/y0  | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/returned/HT/y1  | before_a1=H late=(('T', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=111-
+shield/abs/returned/HT/y2  | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, True, 2) child=(True, False, 0) | hist=1111
+shield/abs/returned/HT/y3  | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/returned/TH/y0  | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/returned/TH/y1  | before_a1=T late=(('H', 'after_action1'),)    acts=(1,)    rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=101-
+shield/abs/returned/TH/y2  | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, True, 2) child=(True, False, 0) | hist=1011
+shield/abs/returned/TH/y3  | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+
+== Grid (cleanup on, decision policy catch-all): before-a1 source / late receipts / acts ==
+direct/prop/waiting/HT/y0  | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 2) | hist=1111
+direct/prop/waiting/HT/y1  | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1111
+direct/prop/waiting/HT/y2  | before_a1=H late=(('T', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1111
+direct/prop/waiting/HT/y3  | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1111
+direct/prop/waiting/TH/y0  | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 2) | hist=1011
+direct/prop/waiting/TH/y1  | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1011
+direct/prop/waiting/TH/y2  | before_a1=T late=(('H', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, True, 1) | hist=1011
+direct/prop/waiting/TH/y3  | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, True, 1) | hist=1011
+direct/prop/ready/HT/y0    | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 2) | hist=1011
+direct/prop/ready/HT/y1    | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1111
+direct/prop/ready/HT/y2    | before_a1=H late=(('T', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1111
+direct/prop/ready/HT/y3    | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1111
+direct/prop/ready/TH/y0    | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 2) | hist=1111
+direct/prop/ready/TH/y1    | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, True, 1) | hist=1011
+direct/prop/ready/TH/y2    | before_a1=T late=(('H', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, True, 1) | hist=1011
+direct/prop/ready/TH/y3    | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, True, 1) | hist=1011
+direct/prop/returned/HT/y0 | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/prop/returned/HT/y1 | before_a1=H late=(('T', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/prop/returned/HT/y2 | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/prop/returned/HT/y3 | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/prop/returned/TH/y0 | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/prop/returned/TH/y1 | before_a1=T late=(('H', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/prop/returned/TH/y2 | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/prop/returned/TH/y3 | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/abs/waiting/HT/y0   | before_a1=- late=-                            acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/waiting/HT/y1   | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/abs/waiting/HT/y2   | before_a1=- late=(('T', 'after_action1'),)    acts=(0, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1001
+direct/abs/waiting/HT/y3   | before_a1=- late=(('T', 'after_action2'),)    acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/waiting/TH/y0   | before_a1=- late=-                            acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/waiting/TH/y1   | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/abs/waiting/TH/y2   | before_a1=- late=(('H', 'after_action1'),)    acts=(0, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1001
+direct/abs/waiting/TH/y3   | before_a1=- late=(('H', 'after_action2'),)    acts=(0, 0)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/ready/HT/y0     | before_a1=- late=-                            acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/ready/HT/y1     | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/abs/ready/HT/y2     | before_a1=- late=(('T', 'after_action1'),)    acts=(0, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1001
+direct/abs/ready/HT/y3     | before_a1=- late=(('T', 'after_action2'),)    acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/ready/TH/y0     | before_a1=- late=-                            acts=(0, 0)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/ready/TH/y1     | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/abs/ready/TH/y2     | before_a1=- late=(('H', 'after_action1'),)    acts=(0, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1001
+direct/abs/ready/TH/y3     | before_a1=- late=(('H', 'after_action2'),)    acts=(0, 0)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1000
+direct/abs/returned/HT/y0  | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/abs/returned/HT/y1  | before_a1=H late=(('T', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/abs/returned/HT/y2  | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/abs/returned/HT/y3  | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/abs/returned/TH/y0  | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+direct/abs/returned/TH/y1  | before_a1=T late=(('H', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/abs/returned/TH/y2  | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+direct/abs/returned/TH/y3  | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/waiting/HT/y0  | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/waiting/HT/y1  | before_a1=H late=(('T', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/waiting/HT/y2  | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/waiting/HT/y3  | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/waiting/TH/y0  | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/waiting/TH/y1  | before_a1=T late=(('H', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/waiting/TH/y2  | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/waiting/TH/y3  | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/ready/HT/y0    | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/ready/HT/y1    | before_a1=H late=(('T', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/ready/HT/y2    | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/ready/HT/y3    | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/ready/TH/y0    | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/ready/TH/y1    | before_a1=T late=(('H', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/ready/TH/y2    | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/ready/TH/y3    | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/returned/HT/y0 | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/returned/HT/y1 | before_a1=H late=(('T', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/returned/HT/y2 | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/returned/HT/y3 | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/prop/returned/TH/y0 | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/returned/TH/y1 | before_a1=T late=(('H', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/returned/TH/y2 | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/prop/returned/TH/y3 | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/waiting/HT/y0   | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/waiting/HT/y1   | before_a1=H late=(('T', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/waiting/HT/y2   | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/waiting/HT/y3   | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/waiting/TH/y0   | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/waiting/TH/y1   | before_a1=T late=(('H', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/waiting/TH/y2   | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/waiting/TH/y3   | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/ready/HT/y0     | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/ready/HT/y1     | before_a1=H late=(('T', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/ready/HT/y2     | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/ready/HT/y3     | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/ready/TH/y0     | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/ready/TH/y1     | before_a1=T late=(('H', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/ready/TH/y2     | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/ready/TH/y3     | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/returned/HT/y0  | before_a1=H late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/returned/HT/y1  | before_a1=H late=(('T', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/returned/HT/y2  | before_a1=H late=(('T', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/returned/HT/y3  | before_a1=H late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1111
+shield/abs/returned/TH/y0  | before_a1=T late=-                            acts=(1, 1)  rets=[True, True]  H_issued_before_a1=True  | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/returned/TH/y1  | before_a1=T late=(('H', 'after_action1'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/returned/TH/y2  | before_a1=T late=(('H', 'after_action2'),)    acts=(1, 1)  rets=[True, True]  H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+shield/abs/returned/TH/y3  | before_a1=T late=-                            acts=(1, 1)  rets=[True, False] H_issued_before_a1=False | parent=(True, False, 0) child=(True, False, 0) | hist=1011
+
+== Counts (cleanup on, wait-only): (source before a1, actions taken) ==
+  order=HT yields=0 {('-', 2): 2, ('H', 2): 7, ('T', 2): 3}
+  order=HT yields=1 {('H', 1): 8, ('H', 2): 2, ('T', 2): 2}
+  order=HT yields=2 {('-', 1): 2, ('H', 1): 2, ('H', 2): 8}
+  order=HT yields=3 {('-', 2): 2, ('H', 2): 10}
+  order=TH yields=0 {('-', 2): 2, ('H', 2): 3, ('T', 2): 7}
+  order=TH yields=1 {('H', 2): 2, ('T', 1): 8, ('T', 2): 2}
+  order=TH yields=2 {('-', 1): 2, ('T', 1): 2, ('T', 2): 8}
+  order=TH yields=3 {('-', 2): 2, ('T', 2): 10}
+
+== Counts (cleanup on, catch-all): (source before a1, actions taken) ==
+  order=HT yields=0 {('-', 2): 2, ('H', 2): 7, ('T', 2): 3}
+  order=HT yields=1 {('H', 2): 10, ('T', 2): 2}
+  order=HT yields=2 {('-', 2): 2, ('H', 2): 10}
+  order=HT yields=3 {('-', 2): 2, ('H', 2): 10}
+  order=TH yields=0 {('-', 2): 2, ('H', 2): 3, ('T', 2): 7}
+  order=TH yields=1 {('H', 2): 2, ('T', 2): 10}
+  order=TH yields=2 {('-', 2): 2, ('T', 2): 10}
+  order=TH yields=3 {('-', 2): 2, ('T', 2): 10}
+
+== Shared-log check: wait-only, cleanup=True, yields 0 only (24 runs) ==
+  author base                                        cells=  6 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+E (handler before a1)                         cells=  6 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+R (H token caught before a1)                  cells= 10 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  base+R+all receipts with slot                      cells= 10 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells=  6 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+== Shared-log check: wait-only, cleanup=True, yields 0 and 1 (48 runs) ==
+  author base                                        cells= 10 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+E (handler before a1)                         cells= 10 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+R (H token caught before a1)                  cells= 14 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  base+R+all receipts with slot                      cells= 14 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells=  8 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+== Shared-log check: wait-only, cleanup=True, yields 0..3 (96 runs) ==
+  author base                                        cells= 22 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+E (handler before a1)                         cells= 22 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+R (H token caught before a1)                  cells= 26 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  base+R+all receipts with slot                      cells= 26 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells= 16 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+== Shared-log check: wait-only, cleanup=False, yields 0 only (24 runs) ==
+  author base                                        cells=  6 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+E (handler before a1)                         cells=  6 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+R (H token caught before a1)                  cells= 10 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  base+R+all receipts with slot                      cells= 10 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells=  6 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+== Shared-log check: wait-only, cleanup=False, yields 0 and 1 (48 runs) ==
+  author base                                        cells= 10 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+E (handler before a1)                         cells= 10 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+R (H token caught before a1)                  cells= 14 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  base+R+all receipts with slot                      cells= 14 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells=  8 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+== Shared-log check: wait-only, cleanup=False, yields 0..3 (96 runs) ==
+  author base                                        cells= 22 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+E (handler before a1)                         cells= 22 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+R (H token caught before a1)                  cells= 26 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  base+R+all receipts with slot                      cells= 26 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells= 16 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+== Shared-log check: catch-all, cleanup=True, yields 0 only (24 runs) ==
+  author base                                        cells=  6 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+E (handler before a1)                         cells=  6 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+R (H token caught before a1)                  cells= 10 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  base+R+all receipts with slot                      cells= 10 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells=  6 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+== Shared-log check: catch-all, cleanup=True, yields 0 and 1 (48 runs) ==
+  author base                                        cells=  8 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 1
+     timing-mixed: [('direct/prop/returned/TH/y0', 'recv-before-a1=H', '1111', 'H issued before a1'), ('direct/prop/returned/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('direct/abs/waiting/TH/y1', 'recv-before-a1=H', '1111', 'H issued before a1'), ('direct/abs/ready/TH/y1', 'recv-before-a1=H', '1111', 'H issued before a1'), ('direct/abs/returned/TH/y0', 'recv-before-a1=H', '1111', 'H issued before a1'), ('direct/abs/returned/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/prop/waiting/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/prop/waiting/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/prop/ready/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/prop/ready/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/prop/returned/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/prop/returned/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/abs/waiting/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/abs/waiting/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/abs/ready/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/abs/ready/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/abs/returned/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/abs/returned/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1')]
+  base+E (handler before a1)                         cells=  8 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 1
+  base+R (H token caught before a1)                  cells= 12 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 1
+     timing-mixed: [('direct/prop/returned/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('direct/abs/returned/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/prop/waiting/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/prop/waiting/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/prop/ready/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/prop/ready/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/prop/returned/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/prop/returned/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/abs/waiting/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/abs/waiting/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/abs/ready/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/abs/ready/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1'), ('shield/abs/returned/TH/y0', 'recv-before-a1=T', '1011', 'H issued before a1'), ('shield/abs/returned/TH/y1', 'recv-before-a1=T', '1011', 'H issued AFTER a1')]
+  base+R+all receipts with slot                      cells= 14 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells=  8 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+== Shared-log check: catch-all, cleanup=True, yields 0..3 (96 runs) ==
+  author base                                        cells= 12 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 3
+  base+E (handler before a1)                         cells= 12 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 3
+  base+R (H token caught before a1)                  cells= 16 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 3
+  base+R+all receipts with slot                      cells= 26 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells= 16 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+== Shared-log check: catch-all, cleanup=False, yields 0 only (24 runs) ==
+  author base                                        cells=  6 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+E (handler before a1)                         cells=  6 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 0
+  base+R (H token caught before a1)                  cells= 10 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  base+R+all receipts with slot                      cells= 10 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells=  6 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+== Shared-log check: catch-all, cleanup=False, yields 0 and 1 (48 runs) ==
+  author base                                        cells=  8 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 1
+  base+E (handler before a1)                         cells=  8 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 1
+  base+R (H token caught before a1)                  cells= 12 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 1
+  base+R+all receipts with slot                      cells= 14 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells=  8 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+== Shared-log check: catch-all, cleanup=False, yields 0..3 (96 runs) ==
+  author base                                        cells= 12 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 3
+  base+E (handler before a1)                         cells= 12 mixed: source-before-a1= 4 S2-label= 4 H-issued-before-a1= 3
+  base+R (H token caught before a1)                  cells= 16 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 3
+  base+R+all receipts with slot                      cells= 26 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+  seq log (issue/cancel/receipt/action interleaved)  cells= 16 mixed: source-before-a1= 0 S2-label= 0 H-issued-before-a1= 0
+
+-- trace direct/prop/ready/HT/y0 cleanup wait-only
+    1 helper   enter         
+    2 decision enter         
+    3 ctl      gate_ready    
+    4 ctl      issue         src=H, target=pause
+    5 ctl      cancel        ret=True, src=H, state=(False, False, 1)
+    6 ctl      cancel        ret=True, src=T, state=(False, False, 2)
+    7 helper   caught        token=T
+    8 helper   reraise       
+    9 decision receipt       at=before_action1, token=T
+   10 decision handler       
+   11 decision action        slot=1, value=1
+   12 decision action        slot=2, value=1
+   13 decision end           
+  calls (('H', True, (False, False, 1)), ('T', True, (False, False, 2))) final ((True, False, 0), (True, True, 2)) parent_exc None
+
+-- trace direct/prop/ready/HT/y1 cleanup wait-only
+    1 helper   enter         
+    2 decision enter         
+    3 ctl      gate_ready    
+    4 ctl      issue         src=H, target=pause
+    5 ctl      cancel        ret=True, src=H, state=(False, False, 1)
+    6 ctl      yield         
+    7 helper   caught        token=H
+    8 helper   reraise       
+    9 ctl      cancel        ret=True, src=T, state=(False, False, 2)
+   10 decision receipt       at=before_action1, token=H
+   11 decision handler       
+   12 decision action        slot=1, value=1
+   13 decision action        slot=2, value=1
+   14 decision end           
+  calls (('H', True, (False, False, 1)), ('T', True, (False, False, 2))) final ((True, False, 0), (True, True, 1)) parent_exc None
+
+-- trace shield/prop/returned/HT/y1 cleanup wait-only
+    1 helper   enter         
+    2 decision enter         
+    3 ctl      gate_ready    
+    4 helper   return        
+    5 ctl      issue         src=H, target=pause
+    6 ctl      cancel        ret=True, src=H, state=(False, False, 1)
+    7 ctl      yield         
+    8 decision receipt       at=before_action1, token=H
+    9 decision handler       
+   10 decision action        slot=1, value=1
+   11 ctl      cancel        ret=True, src=T, state=(False, False, 2)
+   12 decision receipt       at=after_action1, token=T
+  calls (('H', True, (False, False, 1)), ('T', True, (False, False, 2))) final ((True, True, 2), (True, False, 0)) parent_exc CancelledError
+
+-- trace shield/prop/returned/TH/y0 cleanup catch-all
+    1 helper   enter         
+    2 decision enter         
+    3 ctl      gate_ready    
+    4 helper   return        
+    5 ctl      cancel        ret=True, src=T, state=(False, False, 1)
+    6 ctl      issue         src=H, target=pause
+    7 ctl      cancel        ret=True, src=H, state=(False, False, 2)
+    8 decision receipt       at=before_action1, token=T
+    9 decision handler       
+   10 decision action        slot=1, value=1
+   11 decision action        slot=2, value=1
+   12 decision end           
+  calls (('T', True, (False, False, 1)), ('H', True, (False, False, 2))) final ((True, False, 0), (True, False, 0)) parent_exc None
+
+-- trace shield/prop/returned/TH/y1 cleanup catch-all
+    1 helper   enter         
+    2 decision enter         
+    3 ctl      gate_ready    
+    4 helper   return        
+    5 ctl      cancel        ret=True, src=T, state=(False, False, 1)
+    6 ctl      yield         
+    7 decision receipt       at=before_action1, token=T
+    8 decision handler       
+    9 decision action        slot=1, value=1
+   10 ctl      issue         src=H, target=pause
+   11 ctl      cancel        ret=True, src=H, state=(False, False, 2)
+   12 decision receipt       at=after_action1, token=H
+   13 decision late_handler  
+   14 decision action        slot=2, value=1
+   15 decision end           
+  calls (('T', True, (False, False, 1)), ('H', True, (False, False, 2))) final ((True, False, 0), (True, False, 0)) parent_exc None
+
+### Same script on other interpreters / task implementations: first line, then diff of lines 2..end against the 3.12.3 C-task run
+## python3.14 -I -B twocall.py
+python 3.14.10 task impl _asyncio loop _UnixSelectorEventLoop
+lines 2..end: identical
+## python3 -I -B twocall.py --pytask
+python 3.12.3 task impl asyncio.tasks loop _UnixSelectorEventLoop
+lines 2..end: identical
+## python3.14 -I -B twocall.py --pytask
+python 3.14.10 task impl asyncio.tasks loop _UnixSelectorEventLoop
+lines 2..end: identical
+sha256 of lines 2..end:
+  e1eea15f76f23d5abfc64ec9478200954d3b94d6f13071e02caad94ff29787c3  r003_python3_c.txt
+  e1eea15f76f23d5abfc64ec9478200954d3b94d6f13071e02caad94ff29787c3  r003_python3.14_c.txt
+  e1eea15f76f23d5abfc64ec9478200954d3b94d6f13071e02caad94ff29787c3  r003_python3_py.txt
+  e1eea15f76f23d5abfc64ec9478200954d3b94d6f13071e02caad94ff29787c3  r003_python3.14_py.txt
+
+### Author's replay.py / pairs.py (upstream af54137, copied unchanged to a scratch dir)
+## Python 3.12.3: python -I -B replay.py
+480 inputs x 2 cleanup policies, traced and plain agree, 12 projected histories
+H or none 192 minimal ['E', 'R', 'CP']
+  base  cells 12 mixed  1
+  E     cells 16 mixed  0
+  GE    cells 32 mixed  0
+  GCE   cells 40 mixed  0
+  GCEP  cells 56 mixed  0
+  R     cells 16 mixed  0
+direct 240 minimal ['R', 'GC', 'GE']
+  base  cells 36 mixed  4
+  E     cells 52 mixed  2
+  GE    cells 88 mixed  0
+  GCE   cells 92 mixed  0
+  GCEP  cells 92 mixed  0
+  R     cells 52 mixed  0
+both 480 minimal ['R', 'GCP', 'GEP']
+  base  cells 36 mixed  5
+  E     cells 52 mixed  4
+  GE    cells 104 mixed  2
+  GCE   cells 124 mixed  2
+  GCEP  cells 152 mixed  0
+  R     cells 56 mixed  0
+retained 192 base (16, 0) minimal ['']
+retained 480 base (52, 4) minimal ['R', 'GP']
+H base ['-', 'H'] ((('H', True, (False, False, 1)),), (1, 1), (True, False, 0), (True, False, 0))
+HT E ['H', 'T'] ((('H', True, (False, False, 1)), ('T', True, (False, False, 2))), (1, 1), (True, False, 0), (True, True, 2))
+HT GCE ['T', 'H'] ((('H', True, (False, False, 1)), ('T', True, (False, False, 2))), (1, 1), (True, False, 0), (True, False, 0))
+## Python 3.12.3: python -I -B replay.py --rows | sha256sum ; wc -l
+d74ff1650ad72a36798717a1dcce40df136d991b6bc9dc842c8c91591b585a1f  -
+960
+## Python 3.12.3: python -I -B replay.py --rows | python -I -B pairs.py
+(192, 74, 160, ['E', 'R', 'CP'])
+(240, 60, 130, ['R', 'GC', 'GE'])
+(480, 138, 970, ['R', 'GCP', 'GEP'])
+(192, 74, 0, [''])
+(480, 138, 650, ['R', 'GP'])
+## Python 3.14.10: python -I -B replay.py
+480 inputs x 2 cleanup policies, traced and plain agree, 12 projected histories
+H or none 192 minimal ['E', 'R', 'CP']
+  base  cells 12 mixed  1
+  E     cells 16 mixed  0
+  GE    cells 32 mixed  0
+  GCE   cells 40 mixed  0
+  GCEP  cells 56 mixed  0
+  R     cells 16 mixed  0
+direct 240 minimal ['R', 'GC', 'GE']
+  base  cells 36 mixed  4
+  E     cells 52 mixed  2
+  GE    cells 88 mixed  0
+  GCE   cells 92 mixed  0
+  GCEP  cells 92 mixed  0
+  R     cells 52 mixed  0
+both 480 minimal ['R', 'GCP', 'GEP']
+  base  cells 36 mixed  5
+  E     cells 52 mixed  4
+  GE    cells 104 mixed  2
+  GCE   cells 124 mixed  2
+  GCEP  cells 152 mixed  0
+  R     cells 56 mixed  0
+retained 192 base (16, 0) minimal ['']
+retained 480 base (52, 4) minimal ['R', 'GP']
+H base ['-', 'H'] ((('H', True, (False, False, 1)),), (1, 1), (True, False, 0), (True, False, 0))
+HT E ['H', 'T'] ((('H', True, (False, False, 1)), ('T', True, (False, False, 2))), (1, 1), (True, False, 0), (True, True, 2))
+HT GCE ['T', 'H'] ((('H', True, (False, False, 1)), ('T', True, (False, False, 2))), (1, 1), (True, False, 0), (True, False, 0))
+## Python 3.14.10: python -I -B replay.py --rows | sha256sum ; wc -l
+d74ff1650ad72a36798717a1dcce40df136d991b6bc9dc842c8c91591b585a1f  -
+960
+## Python 3.14.10: python -I -B replay.py --rows | python -I -B pairs.py
+(192, 74, 160, ['E', 'R', 'CP'])
+(240, 60, 130, ['R', 'GC', 'GE'])
+(480, 138, 970, ['R', 'GCP', 'GEP'])
+(192, 74, 0, [''])
+(480, 138, 650, ['R', 'GP'])
