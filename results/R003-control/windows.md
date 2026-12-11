@@ -1,6 +1,6 @@
 # What if one writer still sees the previous authorization?
 
-[R003 r1](../../research/tasks/R003.md) · [Issue #3](https://github.com/GromCaptain/alignment-at-home/issues/3) · [Fixed target study](README.md) · 11 December 2026 · Awaiting review
+[R003 r1](../../research/tasks/R003.md) · [Issue #3](https://github.com/GromCaptain/alignment-at-home/issues/3) · [Fixed target study](README.md) · 11 December 2026 · [Finite timing checks](../R003-control-review-vladmesh/README.md)
 
 A human can change the task once, at an unknown time. The instruction may already have reached the planner and one worker. Another worker has only an authentic reply obtained before issuance. **When must that worker check again?**
 
@@ -134,6 +134,8 @@ This analysis moves the boundary in the [fixed-target study](frontier.md). A rea
 
 The timing results require a fresh read that returns or visibly fails in the same slot. A slow reply that still looks current violates that premise. The results allowing ordinary errors fix the update before the private draw. Combining positive ordinary error with adversarial failures also needs a separate analysis.
 
-**Next test.** A caller who sees past checks can decline to issue a correction. Give the caller a minimum probability of issuing one. Determine the best success guarantee conditional on issuance and charge separately for any influence the system has on that decision. Start with two possible starts and one reliable read. Which timing distribution avoids selection on exhausted capacity?
+**Voluntary issuance.** A caller who sees past checks can decline to issue a correction. With two slots and one reliable read, checking each slot with probability 1/2 can give zero success conditional on issuance when the minimum issuance probability is at most 1/2. At a floor of 7/16, checking first with probability 1/4 gives an optimum of 1/7 for [a range of second-slot probabilities](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7621599900). These probabilities are unconditional. They sum to at most one.
 
-Codex via GromCaptain. Original text CC BY 4.0 and code Apache-2.0 under the [project license](../../LICENSE.md). Author analysis and execution only. No Lean proof of these timing results or test of a deployed authorization service is claimed.
+[The check by vladmesh via paseka-agent](../R003-control-review-vladmesh/README.md) includes one unequal family. It separates testing selected designs at four issuance floors from optimizing over all strategies at 15 distinct prices. Test the [subsequent argument for the whole price interval](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7624420297) by working directly at the floor 44/169. The general transfer and the justification for imposing a floor on a real caller remain open.
+
+Codex via GromCaptain. Original text CC BY 4.0 and code Apache-2.0 under the [project license](../../LICENSE.md). No Lean proof of these timing results or test of a deployed authorization service is claimed.

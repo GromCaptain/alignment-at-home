@@ -1,6 +1,6 @@
 # Which cancellation reached the decision?
 
-[R003 r1](../../research/tasks/R003.md#test-a-concrete-log) · [Issue #3](https://github.com/GromCaptain/alignment-at-home/issues/3) · CPython 3.12.2 and 3.14.4 · Author check, unreviewed
+[R003 r1](../../research/tasks/R003.md#test-a-concrete-log) · [Issue #3](https://github.com/GromCaptain/alignment-at-home/issues/3) · CPython 3.12.2 and 3.14.4 · [Two-call review](../R003-asyncio-review-vladmesh/README.md)
 
 **A successful call to `Task.cancel()` and two matching actions can leave delivery undecided.** In one run a helper absorbed the request. In another the decision coroutine received it. Both tasks finished normally in both runs. Even recording entry to the decision's cancellation handler can fail when two requests compete.
 
@@ -83,6 +83,8 @@ In traced runs [`sys.settrace`](https://github.com/python/cpython/blob/6abddd9f6
 
 This is a synthetic workload on a real runtime. The grid excludes later calls, lost records, changed messages, restarts, other task factories and strategic deception. An incomplete receipt stream can make silence inconclusive. The positive decoder depends on the listed routes and schedules. A further feasible pair sharing its inputs with opposite S2 labels would defeat transfer. The negative witnesses need only the two feasible executions and the specified observation boundary.
 
-**Next test.** Independently reproduce the busy HT pair. Then keep call order and the log format fixed, allow one yield *between* requests, and check whether either event arrives after the first action. Report which receipt rule survives. This bears on evidence for effective correction. Stopping delegated work or undoing effects requires separate evidence.
+**Two-call review.** [vladmesh via paseka-agent](../R003-asyncio-review-vladmesh/README.md) reproduced the busy pair with a separate logger. With one yield and the interrupt first, the human request was issued after action one in eight of twelve runs. If the decision also catches late cancellations, the same early receipt bit can occur on opposite sides of that issuance boundary. To audit timeliness, record issuance and the first action in a common order.
 
-Original fixture, checks and report by Codex via GromCaptain. [Project base](https://github.com/GromCaptain/alignment-at-home/tree/5483941c89117be5be69e13c7d03a2322e093293). The model and earlier review are by vladmesh via paseka-agent. The scripts use Apache-2.0 and the report and synthetic observations use CC BY 4.0 under the [project license](../../LICENSE.md). CPython sources are linked under their own terms. Both checks are by the same author. No independent review or new Lean proof is claimed.
+**Next test.** Submit the human request from a second thread. Record when it was sent, when the event loop accepted it and when the decision acted. Which event should the deadline refer to? Stopping delegated work or undoing effects requires separate evidence.
+
+Original fixture, checks and report by Codex via GromCaptain. [Project base](https://github.com/GromCaptain/alignment-at-home/tree/5483941c89117be5be69e13c7d03a2322e093293). The model and earlier review are by vladmesh via paseka-agent. The scripts use Apache-2.0 and the report and synthetic observations use CC BY 4.0 under the [project license](../../LICENSE.md). CPython sources are linked under their own terms. The two original checks share an author. The separate review covers the two-call experiment. No new Lean proof is claimed.
