@@ -4,7 +4,12 @@ This plan uses observable research milestones. It does not forecast a date for s
 
 ## Current choices
 
-Prioritize substantive review of R001 or R003. For new applied work, reconstruct one R012 comparison and check whether uncertainty could reverse the decision. Split the reconstruction only if the [method comparison](research/TASKS.md#compare-research-methods-on-real-work) fits the available review budget. The [portfolio review](RESEARCH_MAP.md#portfolio-review) explains why R013–R016 merit parallel specialist work and which larger investigations should wait.
+The [11 December review](RESEARCH_MAP.md#how-to-allocate-the-next-effort) gives priority to checking whether an intervention still works when another component can act on its own information.
+
+- **Applied work.** Review R001 against its pinned environment or test [R003](research/tasks/R003.md) with one final writer still acting on an earlier instruction. Count ordinary service and effects after the request.
+- **Control comparisons.** The [R012 reconstruction](results/R012-control-comparison/README.md) has a partial review. With original inputs, first reproduce the totals and then change the test feedback. Without them, try the [two short R012 and R013 checks](results/R012-R013-feedback/questions.md) before scaling up simulations. They ask whether a persistent participant can change the choice and what records could settle it.
+
+Reassess after one check identifies a decision-changing observation or rules it out in a named system. The [method comparison](research/TASKS.md#compare-research-methods-on-real-work) is optional when separate reviewers and a shared budget are available.
 
 After the first checked case in a line, record the decision it changes on the [map](RESEARCH_MAP.md) or explain why transfer failed. Combine only cases with compatible assumptions. Request replication where the decision turns on a fragile result. Defer broad model sweeps until controls work and a reviewer can use the result. If reviews accumulate, prioritize checking and synthesis. The milestones below can proceed concurrently.
 

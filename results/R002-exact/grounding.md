@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Can a prewritten goal equal the output on the entire state space?
 
+The [direct review](../R002-review/audit-direct.md) checks the identity assumptions and tests Proposition 3.4 in a modification of this world.
+
 Yes, under the following reading of [Hudson, v2](https://arxiv.org/html/2510.15395v2). Section 2 identifies the active goal by a reward and a discount. We use the parameter representation allowed in Appendix D, with one canonical code per numerical table. Algorithm 1, line 5, tests the active identity at each continuation state. A write through a nondesignated channel can install an existing code, including the code the algorithm returns. The test has no information about how it became active.
 
 This note gives a model for that reading. The environment and its write destinations are specified before computing any equilibrium. We then check the defining equations of the transformation for every input state, including states with other active goals. We also explain how to close the parameter family under repeated applications with a fixed equilibrium convention. That last construction is optional for understanding the failed implication.

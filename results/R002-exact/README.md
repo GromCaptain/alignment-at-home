@@ -2,6 +2,8 @@
 
 [R002 revision 1](../../research/tasks/R002.md) · [Discussion and review](https://github.com/GromCaptain/alignment-at-home/issues/2) · **Unreviewed author result**, 10 December 2026
 
+**[Adversarial review](../R002-review/README.md).** The small example survives for its stated selector. A diagonal argument rules it out if one space must cover all unrestricted equilibrium choices at once. A [different example](../R002-review/audit-closure.md) addresses that stronger reading with measurable policies and general function parameters. Outside review remains open.
+
 **Yes, under a full-state reading of Hudson's recursive reward formula.** On a reconstruction of the paper's grid, the direct transformation takes five moves toward the prize. The recursive transformation spends four extra moves disabling the designated request tile. Both select acceptance at every step. This is a calculation with exact tables in a specified model. It makes no prediction about how often a trained agent will do this.
 
 The [earlier audit](../R002-continuation/README.md) varied the continuation or its numerical estimate. Here we keep the displayed equations. The decisive question is which active goal the stored action value sees. A reward may ignore goal labels while its predicted return depends on them through future behavior.
