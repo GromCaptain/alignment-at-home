@@ -2,7 +2,7 @@
 """R006 r1. One stale oldest-pending report: exhaustive cuts, exact message
 counts and incompatibility witnesses (vladmesh via paseka-agent).
 
-Usage: python3 -I -B stale_count.py [WITNESS_FILE]   (about 70 s)
+Usage: python3 -I -B stale_count.py [WITNESS_FILE]   (about 3 min)
 
 Model (same as ../R006-stale-report-vladmesh/stale_report.py, any K):
   per-ID letters O open, A/S decided and pending at the issuer, a/s decided
@@ -19,7 +19,9 @@ For each case the program
   1. enumerates the final cuts by explicit transitions (all orders);
   2. compares them as sets with the three-condition rule proposed in #19
      (comment 7624429516) and with our earlier two-condition rule;
-  3. replays the step-by-step construction of that proof on every cut;
+  3. replays the step-by-step construction of that proof on every cut,
+     with legal single-ID steps, and checks that suppressing any one
+     decision or receipt makes the replay fail;
   4. computes the exact message count: the upper bound is a valid labelling
      code, and the lower bound takes one word per label and checks that
      all of them are pairwise incompatible, so the two bounds are equal;
@@ -105,28 +107,70 @@ def two_conditions(word, k, t, l, base):
     return all(pending(word[l:j - 1]) <= k - 2 for j in range(l + 1, t + 1))
 
 
-def construction(word, k, t, l):
+def construction(word, k, t, l, skip=None):
     """Replay the converse of the proposed proof on one target cut.
 
-    Issue in order. Acknowledge each ID that ends acknowledged right after
-    its admission, except L before the report. Final pending IDs stay open.
-    Report at T, then acknowledge L if needed. Set the final pending
-    statuses at the end. Returns True if every step is legal.
+    Every step is one legal single-ID transition of the model above, applied
+    to the accumulated state; the result is compared with the target, never
+    copied from it. Issue in order. Decide and record each ID that ends
+    with a receipt right after its admission, except L before the report.
+    Final pending IDs stay open. Report at T, then decide and record L if
+    needed. Finally apply the decision of each final pending ID that ends
+    decided. skip = ("decide" | "record", x) suppresses that one step (a
+    negative control). Returns True iff every step is legal and the
+    resulting word equals the target.
     """
-    cur = []
+    cur, fired = [], False
+
+    def decide(x):
+        if skip == ("decide", x):
+            return True
+        if cur[x - 1] != "O":
+            return False
+        cur[x - 1] = word[x - 1].upper()        # the decision the target needs
+        return True
+
+    def record(x):
+        if skip == ("record", x):
+            return True
+        if cur[x - 1] not in "AS":
+            return False
+        cur[x - 1] = cur[x - 1].lower()         # receipt of the decision made
+        return cur[x - 1] == word[x - 1]        # must match the target receipt
+
     for x in range(1, len(word) + 1):
-        if pending(cur) >= k:
+        if pending(cur) >= k or not (fired or len(cur) < t):
             return False
         cur.append("O")
         if word[x - 1].islower() and x != l:
-            cur[x - 1] = word[x - 1]
+            if not (decide(x) and record(x)):
+                return False
         if x == t:
             if oldest("".join(cur)) != l:
                 return False
+            fired = True
             if word[l - 1].islower():
-                cur[l - 1] = word[l - 1]
-    cur = list(word)                  # only O->A|S and A|S->a|s remain
+                if not (decide(l) and record(l)):
+                    return False
+    if not fired:
+        return False
+    for x, c in enumerate(word, 1):
+        if c in "AS" and not decide(x):
+            return False
     return "".join(cur) == word
+
+
+def negative_controls():
+    """The replay must reject when one needed step is suppressed."""
+    assert construction("AS", 2, 1, 1)
+    assert not construction("AS", 2, 1, 1, skip=("decide", 2))
+    assert not construction("AS", 2, 1, 1, skip=("decide", 1))
+    assert construction("sa", 2, 1, 1)
+    assert not construction("sa", 2, 1, 1, skip=("record", 1))
+    assert not construction("sa", 2, 1, 1, skip=("record", 2))
+    assert not construction("sa", 2, 1, 1, skip=("decide", 2))
+    print("negative controls (AS, sa at K=2 T=L=1): replay passes, and fails "
+          "with any one decision or receipt suppressed")
 
 
 def observations(cuts):
@@ -231,6 +275,14 @@ def grid(max_k, max_h):
                                       if two_conditions(w, k, t, l,
                                                         none_all[h]))
                     built = all(construction(w, k, t, l) for w in rule3)
+                    # every needed step does work: suppressing any one
+                    # decision or receipt must make the replay fail
+                    built &= not any(
+                        construction(w, k, t, l, skip=(kind, x))
+                        for w in rule3 for x, c in enumerate(w, 1)
+                        for kind in (("decide",) if c in "AS" else
+                                     ("decide", "record") if c in "as"
+                                     else ()))
                     # nonvacuity: the replay must fail outside the rule
                     built &= not any(construction(w, k, t, l)
                                      for w in none_all[h] - rule3)
@@ -294,6 +346,7 @@ def witnesses(path):
 def main():
     t0 = time.time()
     print("python", sys.version.split()[0])
+    negative_controls()
     k3_table()
     mism = grid(4, 6)
     mism += grid(5, 7)

@@ -1,4 +1,5 @@
 python 3.12.3
+negative controls (AS, sa at K=2 T=L=1): replay passes, and fails with any one decision or receipt suppressed
 == K = 2 and K = 3 cases of the earlier answer
 case                                      cuts stale current  none  bits
 K=2 stale oldest 1 at H=2, then H=3         80    18       9    18  5/4/5
@@ -352,4 +353,4 @@ cases 224, mismatches 0 (cut set vs both rules, construction, exact count vs for
 cuts after the report 1460, without it 1640, removed 180; every removed cut has two of IDs 2, 3 pending: True
 written witnesses_135.txt
 
-total time 74s
+total time 174s
