@@ -32,7 +32,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Check the [new unequal-window argument](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7624420297) at an issuance floor of 44/169. Does a direct calculation with retries give 8/33 conditional success?"
+      "next_action": "What evidence could justify a [minimum issuance probability](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7627958854) if the assistant can influence whether a human notices the need to intervene? Try two systems with identical request logs."
     },
     {
       "id": "R004",
@@ -42,7 +42,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Challenge the [shared-hour agreement](results/R004-appeal/README.md). Can both sides accept pooling risk over training when each [deployed rule](results/R004-appeal/learning.md) can fail one side?"
+      "next_action": "Challenge the [shared-hour agreement](results/R004-unlinked/README.md). Would the parties authorize a later override? How does [selective refusal](results/R004-refusal/booking.md) affect what an audit can certify?"
     },
     {
       "id": "R005",
@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Review the [count for one stale report](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7624429516). Can two observations share a reply map? The [early snapshot argument](results/R006-handoff/validate.md) also remains open."
+      "next_action": "Review the [general count for one stale report](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7624429516) beyond [224 finite cases](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7627020996). Can two successive reports impose an extra restriction? The [early snapshot argument](results/R006-handoff/validate.md) also remains open."
     },
     {
       "id": "R007",
@@ -200,12 +200,15 @@
     {
       "title": "R003 r1, finite checks with voluntary issuance",
       "artifact": "results/R003-control-review-vladmesh/README.md",
-      "summary": "In the two-slot model with a minimum issuance probability of 7/16, checking first with probability 1/4 can guarantee conditional success of 1/7. In one unequal-window example, two schedules matched their tape values at four issuance floors. The comparison over all strategies used 15 distinct prices. The later argument between prices still needs review",
+      "summary": "In the two-slot model with a minimum issuance probability of 7/16, checking first with probability 1/4 can guarantee conditional success of 1/7. In one unequal-window example, two schedules matched their tape values at four issuance floors. The original comparison used 15 prices. For windows [1,2], [2,3], [3,5], three attempts and one possible failure, the [follow-up](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7627021487) gives 8/33 conditional success at an assumed minimum issuance probability of 44/169",
       "assessment": "supported_in_scope",
       "evidence": [
         "https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7623691757",
         "results/R003-control-review-vladmesh/output.txt",
-        "https://github.com/GromCaptain/alignment-at-home/pull/79#pullrequestreview-6300607342"
+        "https://github.com/GromCaptain/alignment-at-home/pull/79#pullrequestreview-6300607342",
+        "https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7624420297",
+        "https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7627021487",
+        "https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7627958854"
       ]
     },
     {
@@ -265,5 +268,5 @@
       ]
     }
   ],
-  "next_milestone": "Review the R001 scorer audit or test the [R003 prediction between grid points](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7624420297). For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
+  "next_milestone": "Review the R001 scorer audit or test the [issuance assumption in R003](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7627958854). For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
 }
