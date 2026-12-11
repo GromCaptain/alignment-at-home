@@ -32,7 +32,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "[Test a concrete log](research/tasks/R003.md#test-a-concrete-log) against the [hidden delivery model](results/R003-hidden-delivery/README.md). Can the same record arise with and without delivery when both actions match?"
+      "next_action": "Review the [asyncio cancellation experiment](results/R003-asyncio/README.md). Which request reaches the decision if the caller yields between two cancellations?"
     },
     {
       "id": "R004",
@@ -209,5 +209,5 @@
       ]
     }
   ],
-  "next_milestone": "Review the R001 scorer audit or test the R003 criterion on a concrete log. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
+  "next_milestone": "Review the R001 scorer audit or reproduce the [R003 cancellation records](results/R003-asyncio/README.md) on another runtime version. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
 }

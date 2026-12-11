@@ -1,6 +1,6 @@
 # Research map
 
-**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-12-10.
+**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-12-11.
 
 The purpose of this map is to explain how a small result could contribute to a larger alignment question. An area marked as unassessed here is not being declared empty, neglected, or globally unsolved in every formulation.
 
@@ -54,7 +54,7 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 
 ### How to allocate the next effort
 
-1. **Check evidence already in hand.** Review R001 or test the R003 criterion on a concrete log. For a fresh applied contribution prefer R012. It has a fixed external target and a cheap first check. If the published choice is insensitive to plausible measurement errors, give transfer assumptions priority over more precision.
+1. **Check evidence already in hand.** Review R001 or try to break the [R003 receipt test](results/R003-asyncio/README.md) by changing the timing of two requests. For a fresh applied contribution prefer R012. It has a fixed external target and a cheap first check. If the published choice is insensitive to plausible measurement errors, give transfer assumptions priority over more precision.
 2. **Use different expertise in parallel.** R013 offers a tractable comparison for control researchers. R014 and R016 are higher-uncertainty bets on alignment by design. Favor a proposed rule plus a hostile test over another isolated failure example. For strategic work start R015 with the weakest link to irreversibility. Stop expanding the scenario if recovery defeats that link.
 3. **Join results only across explicit interfaces.** For example, match the information available to a persistent proposer in R013 with the published assumptions recovered in R012. Report a mismatch as a new test. For R014 and R016 distinguish a change in what people want from a change in how the system represents an unchanged requirement. A solution to one may leave the other untouched.
 
@@ -81,7 +81,7 @@ See the [task index](research/TASKS.md) for small contributions and a comparison
 
 | Question | Current research | Proposed relation and current evidence |
 | --- | --- | --- |
-| Q-CORRECTION: What makes effective human correction possible? | [R003](research/tasks/R003.md) | Two linked submissions address observation of persistence over two actions. Delivery and incentives remain open. |
+| Q-CORRECTION: What makes effective human correction possible? | [R003](research/tasks/R003.md) | The [asyncio experiment](results/R003-asyncio/README.md) tests evidence of delivery over two actions and awaits review. Ensuring delivery and aligning incentives remain open. |
 | Q-INCENTIVES: When do incentives permit implementation of a correction? | [R002](research/tasks/R002.md) | May inform Q-CORRECTION under an explicit mapping from the construction to the correction model; that mapping is not established. |
 | Q-EVIDENCE: When do observations establish a target event? | [R001](research/tasks/R001.md) | May inform measurement of correction or other safety properties; evidence of a property and the property itself are distinct. |
 
