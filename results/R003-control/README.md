@@ -34,11 +34,13 @@ For example, take four relays, six workers and **one** retry. Before blocking a 
 
 This separates a design obligation from an evidential one. More detailed logs alone leave the retry threshold unchanged. A better channel can lower the threshold while leaving an unmediated old writer free to act. A blanket pause fails both the ordinary and replacement tests. Authentication, human freedom to issue a correction, a credible replacement executor and control of the last writer still need independent justification.
 
-## Next discriminating test
+<a name="next-discriminating-test"></a>
 
-**Can one worker safely use a valid ordinary reply while another has already learned a replacement?** Put two final writers and one previously queued action on a common time line. Allow one relay to return an older, still authenticated authorization. Fix the deadline relative to issuance, include ordinary service and run the old action on both sides of the deadline. Compare a gate that stores the latest epoch it has seen locally with one that checks a shared current epoch at commit. Charge the latter for unavailable checks and missed ordinary work.
+## When one writer still sees the previous authorization
 
-Look for two feasible histories indistinguishable to one writer at commit that require different actions, or give the timing and availability bounds that exclude such a pair. This would test the assumption behind the zero-error construction that a reachable source can already speak for the current choice. The reset calculation in [the proof](frontier.md#more-than-one-decision-date) assumes that problem away.
+[The follow-up on changing targets](windows.md) allows one correction at an unknown time. The fast writer sees it immediately. Another can act under a still-authentic earlier reply. For twelve possible starts and two slots of grace, four reliable reads of the current choice suffice. Allow one failed attempt and seven are necessary and sufficient. With only four attempts and perfect ordinary service, the best worst-case success probability falls to one half.
+
+This uses a separate model of fresh reads at commit. A relay retry and a fresh read need different guarantees. [Seeing previous checks](windows.md#can-the-caller-exploit-past-checks) does not reduce the guarantee for a caller who must issue a correction and cannot see the current selection. Conditioning on voluntary issuance can change the answer.
 
 ## Provenance
 
