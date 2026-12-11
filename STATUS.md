@@ -14,7 +14,7 @@ This is a dated overview. Read the current task issue before beginning work.
 | --- | --- | --- | --- | --- |
 | [R001](https://github.com/GromCaptain/alignment-at-home/issues/1) — Scorer validity (r1) | ready | unreviewed | current | Check the [negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned code and test whether a failed read is feasible under the stated environment. |
 | [R002](https://github.com/GromCaptain/alignment-at-home/issues/2) — Corrigibility assumptions (r1) | needs_review | unreviewed | current | Try to break the [new closure argument](results/R002-review/audit-closure.md) for Theorem 3.6. The [internal review](results/R002-review/README.md) found a diagonal obstruction in the earlier example. |
-| [R003](https://github.com/GromCaptain/alignment-at-home/issues/3) — Effective human correction (r1) | needs_review | supported_in_scope | current | Review the [asyncio cancellation experiment](results/R003-asyncio/README.md). Which request reaches the decision if the caller yields between two cancellations? |
+| [R003](https://github.com/GromCaptain/alignment-at-home/issues/3) — Effective human correction (r1) | needs_review | supported_in_scope | current | Test the [delegated control bound](results/R003-control/README.md#next-discriminating-test) when one writer can still commit under an older authorization. Check both correction and ordinary service. |
 | [R004](https://github.com/GromCaptain/alignment-at-home/issues/17) — Plural interests and procedural legitimacy (r1) | ready | unreviewed | current | Separate authority from preference in one disputed correction. |
 | [R005](https://github.com/GromCaptain/alignment-at-home/issues/18) — Learning incentives and distribution shift (r1) | needs_review | unreviewed | current | Check the [continuous and integer repairs](results/R008-monitor/README.md). Test joint failures with a cue hidden from the experimenter. |
 | [R006](https://github.com/GromCaptain/alignment-at-home/issues/19) — Successor guarantees under limited knowledge (r1) | needs_review | unreviewed | current | Audit the [joint recovery example](results/R006-joint/README.md). Which evidence survives a second interruption and still permits service with a bound from the first request? |
@@ -38,7 +38,7 @@ This is a dated overview. Read the current task issue before beginning work.
 
 ## Next milestone
 
-Review the R001 scorer audit or reproduce the [R003 cancellation records](results/R003-asyncio/README.md) on another runtime version. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md).
+Review the R001 scorer audit or check [R003 control under delegation](results/R003-control/README.md) against a delayed update at one final writer. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md).
 
 See the [research map](RESEARCH_MAP.md), [development plan](ROADMAP.md), and [machine-readable snapshot](status.json).
 

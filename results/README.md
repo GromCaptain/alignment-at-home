@@ -2,6 +2,8 @@
 
 Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
+[Can a human redirect every delegated action?](R003-control/README.md) · R003 r1, awaiting review. Sharp retry and error bounds under one blocked relay, with a formal counting argument and executable checks of the final actions.
+
 [Which cancellation reached the decision?](R003-asyncio/README.md) · R003 r1, awaiting review. A CPython replay tests when a handler can receive a different request even though both actions match the human correction.
 
 [When can a human use the last free slot?](R009-reserve/README.md) · R009 r1, awaiting review. Includes an exact admission test, [recovery after two losses](R009-reserve/recovery/README.md) and a [pause that arrives earlier yet allows more effects](R009-reserve/recovery/proxy_probe.md).
