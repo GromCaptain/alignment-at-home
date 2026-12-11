@@ -2,6 +2,8 @@
 
 Current questions are listed in [research/TASKS.md](../research/TASKS.md).
 
+[Which cancellation reached the decision?](R003-asyncio/README.md) · R003 r1, awaiting review. A CPython replay tests when a handler can receive a different request even though both actions match the human correction.
+
 [When can a human use the last free slot?](R009-reserve/README.md) · R009 r1, awaiting review. Includes an exact admission test, [recovery after two losses](R009-reserve/recovery/README.md) and a [pause that arrives earlier yet allows more effects](R009-reserve/recovery/proxy_probe.md).
 
 [How close can inspection get to the minimum?](R008-cost/README.md) · R008 r1, awaiting review. Includes a resumable audit, the price of one unlocated mistake, three transfer tests and an exploratory exact match on edited captions.
