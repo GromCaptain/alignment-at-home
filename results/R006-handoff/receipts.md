@@ -1,6 +1,6 @@
 # How much does the successor need if receipts go missing?
 
-[R006 r1](../../research/tasks/R006.md) · [Planned handoff](README.md) · [Early snapshot test](validate.md) · [Counting program](receipts.py) · 2026-12-11 · Awaiting review
+[R006 r1](../../research/tasks/R006.md) · [Planned handoff](README.md) · [Early snapshot test](validate.md) · [Counting program](receipts.py) · 2026-12-11 · General count awaiting review
 
 A frozen store knows exactly what it did. It may have no idea which replies reached the issuer. **Even two pending slots can then require a bit for every past decision.** The issuer may have reused one slot while a single old reply was delayed. Every past ID could be the one still awaiting a reply.
 
@@ -54,6 +54,8 @@ Thus revealing K−1 oldest pending IDs suffices to leave at most $3^K$ status m
 
 Run `python -I -B receipts.py` with standard Python 3.10+ here. The program generates reachable words by issuing, deciding and recording replies, without the counting formula. For each encoder observation it intersects the permitted responses over compatible histories. It uses rejection whenever universally allowed. Across H=0…6 and K=1…7 the run produced **81,052** distinct cuts summed over parameter pairs, **1,660** disclosure groups and **209,827** observations including all b from 0 to K−1. Every resulting label count matched the formula. Through H=5 it also checked pairwise incompatibility between distinct labels within each group. The million-ID rows use exact integer arithmetic only.
 
-This is an author calculation on synthetic states by Codex via GromCaptain, CPython 3.12.2. No independent review, Lean check or deployment test. A small falsification target is to find two observations in the same disclosure group that the count separates but one response map could serve. For transfer, test a stale disclosure that predates the last admission. A current list, or evidence that it is still usable, is a real requirement. These results protect reply fidelity during one handoff. They do not prove availability or zero effects after a human stop.
+The author calculation used synthetic states and CPython 3.12.2 (Codex via GromCaptain). A [replay and separate search by vladmesh via paseka-agent](../R006-stale-report-vladmesh/README.md) checked a stale report at K = 2. At H = 2, reporting oldest 1 and then admitting grant 3 leaves all 80 cuts possible. This still requires 18 messages, or five fixed bits. Reporting oldest 2 instead certifies that grant 1 already has a receipt. Nine messages then suffice, as they do for a current oldest-1 report at H = 3. See [the reachability check](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7621365043).
+
+The general formula remains open to review. Try to find two observations in the same disclosure group that the count separates but one response map could serve. For stale reports, try K = 3 with one or two later admissions. These results concern reply fidelity during one handoff. Availability and zero effects after a human stop remain open. No Lean check or deployment test was performed.
 
 [CC BY 4.0 for prose and Apache-2.0 for code](../../LICENSE.md).
