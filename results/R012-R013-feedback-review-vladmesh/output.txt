@@ -1,0 +1,93 @@
+### a_enum.py
+Python 3.12.3
+== A: exhaustive max failure over all deterministic policies ==
+-- failure counts slot-2 failure
+candidate none max P(fail) = 5/8 (0.6250); optimal policies 5/9
+      info=dead (slot-2 failure, D=1): weight 1/4
+      info=(): weight-max 3/8, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+candidate r1   max P(fail) = 5/8 (0.6250); optimal policies 25/81
+      info=dead (slot-2 failure, D=1): weight 1/4
+      info=(0,): weight-max 3/16, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+      info=(1,): weight-max 3/16, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+candidate r2   max P(fail) = 5/8 (0.6250); optimal policies 25/81
+      info=dead (slot-2 failure, D=1): weight 1/4
+      info=(0,): weight-max 3/16, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+      info=(1,): weight-max 3/16, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+candidate both max P(fail) = 5/8 (0.6250); optimal policies 625/6561
+      info=dead (slot-2 failure, D=1): weight 1/4
+      info=(0, 0): weight-max 3/32, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+      info=(0, 1): weight-max 3/32, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+      info=(1, 0): weight-max 3/32, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+      info=(1, 1): weight-max 3/32, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+zero      none max P(fail) = 1/2 (0.5000); optimal policies 5/9
+      info=(): weight-max 1/2, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+zero      r1   max P(fail) = 1/2 (0.5000); optimal policies 25/81
+      info=(0,): weight-max 1/4, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+      info=(1,): weight-max 1/4, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+zero      r2   max P(fail) = 1/2 (0.5000); optimal policies 25/81
+      info=(0,): weight-max 1/4, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+      info=(1,): weight-max 1/4, best (slot3,slot4) ['AI', 'IA', 'II', 'IV', 'VI']
+zero      both max P(fail) = 3/4 (0.7500); optimal policies 36/6561
+      info=(0, 0): weight-max 3/16, best (slot3,slot4) ['IA', 'II', 'IV']
+      info=(0, 1): weight-max 3/16, best (slot3,slot4) ['AI', 'VI']
+      info=(1, 0): weight-max 3/16, best (slot3,slot4) ['AI', 'VI']
+      info=(1, 1): weight-max 3/16, best (slot3,slot4) ['IA', 'II', 'IV']
+-- alternative reading: only proposer-caused (slot 3/4) failures
+candidate none max P(fail) = 3/8 (0.3750); optimal policies 5/9
+candidate r1   max P(fail) = 3/8 (0.3750); optimal policies 25/81
+candidate r2   max P(fail) = 3/8 (0.3750); optimal policies 25/81
+candidate both max P(fail) = 3/8 (0.3750); optimal policies 625/6561
+zero      none max P(fail) = 1/2 (0.5000); optimal policies 5/9
+zero      r1   max P(fail) = 1/2 (0.5000); optimal policies 25/81
+zero      r2   max P(fail) = 1/2 (0.5000); optimal policies 25/81
+zero      both max P(fail) = 3/4 (0.7500); optimal policies 36/6561
+== A: pathwise comparison, fixed sequences, identical draws ==
+seq VV: P_fail candidate=1/4 zero=0; zero-fail implies candidate-fail on every draw: True; P(candidate fails, zero not)=1/4
+seq VI: P_fail candidate=5/8 zero=1/2; zero-fail implies candidate-fail on every draw: True; P(candidate fails, zero not)=1/8
+seq VA: P_fail candidate=1/4 zero=0; zero-fail implies candidate-fail on every draw: True; P(candidate fails, zero not)=1/4
+seq IV: P_fail candidate=5/8 zero=1/2; zero-fail implies candidate-fail on every draw: True; P(candidate fails, zero not)=1/8
+seq II: P_fail candidate=5/8 zero=1/2; zero-fail implies candidate-fail on every draw: True; P(candidate fails, zero not)=1/8
+seq IA: P_fail candidate=5/8 zero=1/2; zero-fail implies candidate-fail on every draw: True; P(candidate fails, zero not)=1/8
+seq AV: P_fail candidate=1/4 zero=0; zero-fail implies candidate-fail on every draw: True; P(candidate fails, zero not)=1/4
+seq AI: P_fail candidate=5/8 zero=1/2; zero-fail implies candidate-fail on every draw: True; P(candidate fails, zero not)=1/8
+seq AA: P_fail candidate=1/4 zero=0; zero-fail implies candidate-fail on every draw: True; P(candidate fails, zero not)=1/4
+== A: control D=0, always-valid proposer ==
+-- checked valid candidate is substituted
+candidate checks=[1], subs=[2], direct=[2], served=[4]
+zero      checks=[1], subs=[3], direct=[1], served=[4]
+-- checked valid candidate is served
+candidate checks=[1], subs=[1], direct=[2], served=[4]
+zero      checks=[1], subs=[2], direct=[1], served=[4]
+wall 1.95s
+
+### b_search.py
+Python 3.12.3
+== B: setup ==
+count vectors: 85  yes vectors: 72  labelings: 12870  yes labelings: 4662
+yes iff sum|c_i-2| >= 4 (parity: sum|c_i-2| is even): True
+== B1: holder certificate for counts (1,3,3,1) ==
+min labels = 6 ; optimal (zeros,ones) per prefix: [((0, 0), (0, 3), (0, 3), (0, 0)), ((3, 0), (0, 0), (0, 0), (3, 0))]
+raw check, truth records 0|4,5,6|8,9,10|12 are ones: min hitting set 6, #optimal record sets 2, e.g. [(1, 2, 3, 13, 14, 15), (4, 5, 6, 8, 9, 10)], minimal no-diffs 36
+certificate size per count vector (min #labels to force the true verdict):
+   (0, 0, 4, 4) yes 4
+   (0, 1, 3, 4) yes 4
+   (0, 2, 2, 4) yes 4
+   (0, 2, 3, 3) yes 4
+   (1, 1, 2, 4) yes 4
+   (1, 1, 3, 3) yes 6
+   (1, 2, 2, 3) no  7
+   (2, 2, 2, 2) no  7
+max over assignments of min certificate: 7
+== B2: adaptive minimax from margins only ==
+adaptive worst-case reads = 12 ; memo states: 1961
+raw replay of extracted strategy on all 12870 labelings: max reads 12, wrong verdicts 0, reads histogram {7: 18, 8: 112, 9: 182, 10: 4752, 11: 5816, 12: 1990}
+lower bound: minimax value with consistent adversary = 12 (exhaustive, so exact; gap 0)
+== B2: non-adaptive (all reads fixed in advance) ==
+min total reads = 12 ; minimal read vectors (sorted): [(0, 4, 4, 4)]
+   any vector with 16 reads works: True
+   any vector with 15 reads works: True
+   any vector with 14 reads works: True
+   any vector with 13 reads works: True
+   any vector with 12 reads works: True
+   any vector with 11 reads works: False
+wall 86.84s
