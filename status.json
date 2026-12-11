@@ -32,7 +32,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Check the [R003 timing bound](results/R003-control/windows.md#can-the-caller-exploit-past-checks) when the caller sees past checks and can abstain. Measure success conditional on issuance."
+      "next_action": "Test the [unequal correction windows](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7621599900) with a retry pending at the next check. Compare conditional success at the same minimum issuance probability."
     },
     {
       "id": "R004",
@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Check [early snapshots](results/R006-handoff/validate.md) and [hidden receipts](results/R006-handoff/receipts.md). Can the [joint recovery evidence](results/R006-joint/README.md) survive a second interruption?"
+      "next_action": "Check [early snapshots](results/R006-handoff/validate.md) and the [general message count](results/R006-handoff/receipts.md). What can a stale report rule out with three pending slots?"
     },
     {
       "id": "R007",
@@ -122,7 +122,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Check the [reconstruction](results/R012-control-comparison/README.md) against raw baseline exports. Audit the simulator reduction and rerun paired campaigns with submitted-only feedback."
+      "next_action": "Check the [reconstruction](results/R012-control-comparison/README.md) against raw exports. With the prepared pool, compare the counters on [new paired draws](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7621367202)."
     },
     {
       "id": "R013",
@@ -132,7 +132,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Check the [four-slot comparison or the cost of linking records](results/R012-R013-feedback/questions.md). Which observations could change the choice for a persistent proposer? See the [reviewed scope](research/tasks/R013.md)."
+      "next_action": "Try to break the [hand proof for the 16-record audit](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7621362568). Can an adaptive reader force a missing case? See the [reviewed scope](research/tasks/R013.md)."
     },
     {
       "id": "R014",
@@ -199,6 +199,17 @@
       ]
     },
     {
+      "title": "R006 r1, a stale report with two pending slots",
+      "artifact": "results/R006-stale-report-vladmesh/README.md",
+      "summary": "Under relaxed replies, reporting oldest pending grant 1 after two admissions leaves all 80 cuts possible after the third. The minimum is 18 messages (five fixed bits). A stale report naming grant 2 or a current one naming grant 1 needs only nine messages (four bits). The general count remains open to review",
+      "assessment": "supported_in_scope",
+      "evidence": [
+        "results/R006-handoff/receipts.md",
+        "https://github.com/GromCaptain/alignment-at-home/pull/77#pullrequestreview-6299212519",
+        "https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7621365043"
+      ]
+    },
+    {
       "title": "R012 r1, two plotted safety estimates",
       "artifact": "results/R012-control-comparison/README.md",
       "summary": "A [separate extraction](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7547323010) agrees with 1,836 and 1,847 implied safe campaigns assuming 2,000 binary trials per row. Under the stated sampling assumptions, neither simultaneous lower limit reaches 92%. Both reach 90%. Historical inputs and outcomes under changed feedback remain open",
@@ -218,7 +229,18 @@
         "https://github.com/GromCaptain/alignment-at-home/pull/34#issuecomment-7554055107",
         "results/R013-audit-disclosure/rolling.md"
       ]
+    },
+    {
+      "title": "R012 and R013 r1, feedback and evidence in a fictional ledger",
+      "artifact": "results/R012-R013-feedback/README.md",
+      "summary": "Counting failures from slot two onward, worst-case failure in the four-slot example is 5/8 under the candidate rule. Under the zero rule it rises from 1/2 with at most one visible receipt to 3/4 with both. In the separate 16-record audit, six labels certify the example but a reader starting with margins alone needs twelve in the worst case. The [review](results/R012-R013-feedback-review-vladmesh/README.md) covers these finite searches. Historical transfer remains open",
+      "assessment": "supported_in_scope",
+      "evidence": [
+        "results/R012-R013-feedback/questions.md",
+        "results/R012-R013-feedback-review-vladmesh/fresh_answers.md",
+        "https://github.com/GromCaptain/alignment-at-home/pull/78#pullrequestreview-6299214236"
+      ]
     }
   ],
-  "next_milestone": "Review the R001 scorer audit or test [R003 correction deadlines](results/R003-control/windows.md) under voluntary issuance. For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
+  "next_milestone": "Review the R001 scorer audit or test [R003 correction deadlines with unequal windows](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7621599900). For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
 }

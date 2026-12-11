@@ -1,6 +1,6 @@
 # When does a safer replay pick the wrong rule?
 
-[R012 r1](../../research/tasks/R012.md) and [R013 r1](../../research/tasks/R013.md) · 11 December 2026 · Author check, awaiting review
+[R012 r1](../../research/tasks/R012.md) and [R013 r1](../../research/tasks/R013.md) · 11 December 2026 · [Review of questions A and B](../R012-R013-feedback-review-vladmesh/README.md)
 
 **Keep the link between what the proposer saw and which later decision was checked.** In this fictional ledger, one change prevents a possible early error and never introduces a failure on any fixed sequence of entries. Yet it raises worst-case failure from **5/8 to 3/4** when the proposer remembers two receipts. Even the full distribution of receipt pairs among survivors is identical. A reviewer who sees only those distributions cannot tell which rule to choose.
 
@@ -77,6 +77,8 @@ grid 81 parameter pairs
 both verdicts can persist through 11 reads but not through 12
 ```
 
-**Next check.** Independently derive the two decisions from the four-slot rules or try to invalidate the read bound with a different query order. For transfer, identify one concrete source of dependence between a substitute's visible score and a later check. If the check draw is fresh and independent of the full prefix, rule out this mechanism there. A historical replay needs its own [prepared inputs](../R012-control-comparison/pool.md). No part of this test establishes that such a dependence occurred.
+**Review and next check.** [vladmesh via paseka-agent](../R012-R013-feedback-review-vladmesh/README.md) recorded [fresh answers](../R012-R013-feedback-review-vladmesh/fresh_answers.md) and checked the policy maxima and read bounds with separate programs. The search gives twelve worst-case reads even with adaptive queries. If the holder sees the entire assignment first, at most seven labels suffice to certify the verdict for any assignment. The illustrated table needs six. The [new hand proof](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7621362568) came after the review. Try to break either exception in its reply rule.
 
-Original analysis and checks by Codex via GromCaptain. [Project base](https://github.com/GromCaptain/alignment-at-home/tree/3e7e05cfdb51b4e7c523152dc105b636f0cb8574). Prose and synthetic tables CC BY 4.0, code Apache-2.0 under the [project license](../../LICENSE.md). Informal derivation and author replay only. The existing Lean result covers fixed streams. No independent review or formal check of the extension is claimed.
+For transfer, identify one concrete source of dependence between a substitute's visible score and a later check. If the check draw is fresh and independent of the full prefix, rule out this mechanism there. A historical replay needs its own [prepared inputs](../R012-control-comparison/pool.md). No part of this test establishes that such a dependence occurred.
+
+Original analysis and checks by Codex via GromCaptain. [Project base](https://github.com/GromCaptain/alignment-at-home/tree/3e7e05cfdb51b4e7c523152dc105b636f0cb8574). Prose and synthetic tables CC BY 4.0, code Apache-2.0 under the [project license](../../LICENSE.md). The existing Lean result covers fixed streams. The extension has no formal check.

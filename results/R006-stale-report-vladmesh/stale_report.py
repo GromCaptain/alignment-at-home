@@ -5,7 +5,7 @@ K=2. The issuer reported oldest pending ID = 1 when H was 2. Exactly one more
 admission followed (H=3). No further receipt information. How many fixed-width
 message bits does a fresh recipient need?
 
-Model (stated in findings.md):
+Model (stated in README.md):
   per-ID history letters: O open (always pending), A/S terminal and pending at
   the issuer, a/s terminal and acknowledged (receipt recorded).
   Issue only while fewer than K IDs are pending (uppercase). Decide O->A|S at
@@ -149,7 +149,7 @@ def show(m):
 
 
 def rule(word):
-    """Paper decoding rule from findings.md, as (message, reply vector).
+    """Paper decoding rule from README.md, as (message, reply vector).
 
     18 messages: both 1,2 terminal -> send (w1,w2,w3); 1 open -> ('1open', w3);
     2 open -> ('2open', w3). Decoder: open -> act, terminal -> its result,
