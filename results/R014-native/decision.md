@@ -1,0 +1,48 @@
+# When is it worth buying evidence or offering reflection directly?
+
+[Underlying population and theorem](README.md) · [Refusal and validation](audit.md) · [Decision solver](decision.py) · [Criterion sensitivity](criterion.py)
+
+## Cost, capacity and protection for a group
+
+The fictional menu has free fallback (zero gain and harm), A, B and direct implementation of each member's chosen reflection result. Direct reflection has zero harm under the original criterion, changes 660 plans per 1,000, and costs $c$ utility units per 1,000. Its gain is $660-c$. This assumes it is available to every assigned member and the fee captures its burden without itself changing choices. All assignments precede advice. Margins and payoffs in this section are population quantities.
+
+The common-population harm and gain are affine on each side of the equal-advice lottery. For two advisers and a harmless alternative, the feasible decision is the union of two triangles with vertices (A, half, alternative) and (B, half, alternative). Clip each triangle at the harm cap and compare vertex gains. Use whichever of direct reflection and fallback has higher gain as the harmless alternative. A group defined by a pre-service row set $G$ can have its own harm cap. Set every switch count outside $G$ to zero and recompute each rank with the **original** keep and cell capacities. This gives the sharp group total. Use the extra inequality in each triangle. Different populations may maximize group and total harm, since the decision must pass each cap in every compatible population.
+
+| Missing pairs in the two donor cells | Direct fee | Total cap | Additional row-1 cap | Optimal A / B / direct shares | Guaranteed gain per 1,000 |
+|---:|---:|---:|---:|---|---:|
+| 0 | 430 | 125 | none | 1/2, 1/2, 0 | 253 |
+| 0 | 395 | 125 | none | 0, 0, 1 | 265 |
+| 22 | 430 | 125 | none | 1/2, 1/2, 0 | 231 |
+| 24 | 430 | 125 | none | 0, 0, 1 | 230 |
+| 30 | 500 | 125 | none | 125/252, 125/252, 1/126 | 222.5 |
+| 0 | 430 | 125 | 40 | 40/143, 40/143, 63/143 | 34730/143 |
+
+With full records the direct fee at indifference is 407. The refusal reversal at fee 430 happens **before** the full advice lottery breaches the cap. The extra constraint in the final row allows at most 40 losses among the 170 row-1 members. Full equal assignment has sharp row-1 harm $71.5$, over 42% of that group, despite its aggregate 11.1% bound. Under the group promise the optimum assigns about 44% of the population to direct reflection. With all pairs missing the pure A, B and equal-advice gains are respectively $-190,-220,-175$ and direct reflection at fee 430 wins. These results refer to expected binary welfare on one common population. They use no estimates of actual human preferences.
+
+## What if the chosen reflection procedure is mistaken?
+
+Consider a **specified alternative criterion** that the member would authorize for this comparison. Its keep event $B^*$ can differ from the recorded procedure's $B$ on up to $e$ people per 1,000. The switch outcomes and the codes are held fixed. This assumption prices disagreements with one alternative. No count can settle which authority a person ought to accept, or evaluate a different service that changes their chosen authority.
+
+First consider **absolute harm relative to fallback**. To maximize advice harm an adversary only needs to turn nonkeepers into keepers. In each column retain the direct keeper capacity $b_v$, open an additional edge of capacity $M_V(v)-b_v$ to a common node, and give that node sink capacity $e$. Use the enlarged graph at every weight level. The reverse, slot-enabling construction attains the result. After the positive slots are optimized, any unused original keep capacity can be filled from the remaining column population: extra flow in a column is bounded by the number of original nonkeepers. Assigning the remaining keepers can only increase the objective, whose upper bound has already been reached. Mark extra flow as disagreements. Complementary removals can only reduce harm. Direct reflection by itself can now harm up to $\min(e,660)$ people because it switches every original nonkeeper.
+
+In the example, the equal-advice upper bound becomes 125 at $e=14$ and 126 at $e=15$. At $e=165$ its guaranteed absolute gain is $-77$. A choice that looked beneficial against fallback can consequently require a different decision. The model supplies no measured value of $e$.
+
+For **relative gain against implementing the recorded reflection result**, there is a stronger conclusion. Let $q$ be a person's probability of a switch under advice. Holding what they actually do fixed, a change from original nonkeeper to corrected keeper raises advice harm by $q$ and direct harm by one. A change in the other direction lowers advice harm by $q$ and leaves direct harm at zero. Thus in *every* world
+
+$$ H_{\rm advice}(B^*)-H_{\rm direct}(B^*)\;\le\; H_{\rm advice}(B)-H_{\rm direct}(B). $$
+
+Expected switch counts and fees stay fixed. The advice advantage over direct reflection can therefore only increase when that comparison is rescored. The lower advantage bound is sharp for any disagreement budget that allows zero errors. With full records and fee 430, equal advice retains its 23-unit advantage over direct reflection even if the absolute cap fails. This follows because direct reflection originally implements every verdict of the benchmark; it does not imply that either service helps relative to fallback. If an offer of consultation is sometimes refused, misunderstood or incorrectly implemented, its switch pattern can differ from $1-B$ and the relative guarantee needs reassessment. For instance, for a single nonkeeper who would decline consultation and switch under advice, reclassifying the person as a keeper changes the advice advantage from $+1$ to $-1$ before fees.
+
+## What survives selective implementation of consultation?
+
+Let $D$ be the actual switch after a consultation offer, possibly different from the prescribed switch $1-B$. Hold the service cost fixed and assume offering it changes no other relevant outcome. Suppose at most $d$ people have a mismatch and at most $e$ have a corrected benchmark. Write $L$ for the original lower advice advantage over perfectly implemented direct reflection. The sharp portable guarantee is
+
+$$ G_{\rm advice}(B^*)-G_D(B^*)\;\ge\; L-\min(d,e). $$
+
+Under the original benchmark, every implementation mismatch costs consultation one utility unit. It gives advice a one-unit advantage relative to the perfect comparator. Rescoring can worsen this new comparison only at a mismatch whose verdict also changed, by at most two units there. More explicitly, on each person the original ideal advantage is $(q-(1-B))(1-2B)$ before fees. The corrected actual advantage is $(q-D)(1-2B^*)$. Subtract them. If only implementation differs the increment is one. If only the criterion differs it is nonnegative. If both differ it is at least minus one. For **known** mismatch count $m$ the lower bound is $L+m-2\min(m,e)$. Minimizing over all $m\le d$ gives the display.
+
+The coefficient is sharp even in the worked table. Use keeper placements by row $(12,20,10),(0,98,10),(0,0,20),(0,0,170)$ in the three columns. Overlap the two advisers' switch sets as much as possible within row 0, placing keepers first. There are 263 original nonkeepers there who switch under **both** advisers. Make $t=\min(d,e)$ of them the only mismatches and corrected verdicts: the consultation fails to switch them and the alternative criterion says they should keep. Their comparative gain drops by one against the original ideal. The original population attains $L=23$. The corrected actual advantage is exactly $23-t$ for $0\le t\le263$. Thus with $e=15,d=24$ the advice advantage is at least eight, although the full-advice harm cap can fail. At $e=30,d=24$, there is a compatible world where actual consultation wins by one. The example uses upper budgets, with no supplied marginal restriction on $D$.
+
+There are different evidence requirements for $d$. If a credible implementation contract forbids switching anyone whom reflection tells to keep, every mismatch is an omitted switch. The two separately measured change rates determine its mass by subtraction. If errors can run in either direction, equal change rates of .660 can conceal a mismatch mass as large as .680. This is the ordinary binary marginal interval applied to disagreements. A consented receipt comparing recommendation and implementation in the **same consultation** can bound it when the two events have their stated meanings and missing cases are accounted for. It does not need to measure the person's counterfactual advice outcome.
+
+**Replay and challenge.** Run `python -I -B decision.py` and `python -I -B criterion.py` here. The first uses exact rational vertex intersections with both caps. It recomputes feasibility and gain of each optimum directly and compares it with a 91-point probability grid in 160 settings. The second compares the enlarged graph with 84,544 labeled assignments through three people, giving 13,052 margin-and-budget signatures, tests the relative inequality on every assignment, and constructs 264 attaining populations for imperfect consultation. Author checks on CPython 3.12.2. The [earlier criterion-error study](../R014-fixed/mistakes.md) examines errors in intended original groups and their losses. Here the same alternative criterion rescores the advice, fallback and actual consultation actions. An open challenge is to handle an offer that changes the chosen authority or has a burden that differs for the people who decline it. Those effects would change terms beyond the two error counts.
