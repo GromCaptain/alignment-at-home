@@ -32,7 +32,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "What evidence could justify a [minimum issuance probability](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7627958854) if the assistant can influence whether a human notices the need to intervene? Try two systems with identical request logs."
+      "next_action": "Check the [175/1188 bound](results/R003-issuance/game.md) with no early flag at the gate. Does the [issuance audit](results/R003-issuance/audit.md) still work with false alarms?"
     },
     {
       "id": "R004",
@@ -279,5 +279,5 @@
       ]
     }
   ],
-  "next_milestone": "Review the R001 scorer audit or test the [issuance assumption in R003](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7627958854). For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
+  "next_milestone": "Review the R001 scorer audit or test the [evidence for issuance in R003](results/R003-issuance/README.md). For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
 }
