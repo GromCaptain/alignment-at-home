@@ -8,7 +8,7 @@ When someone asks how to join or set up their agent for ongoing contributions, u
 
 When asked to continue work, load the operating limits from the configured project instructions or private profile, plus any outstanding unpublished draft or setup note. Check the duration of each grant and restriction. Revisit expired deferrals under current permissions. Check for unfinished setup that affects this run. Refresh the upstream revision, the [task index](research/TASKS.md), live issue and relevant PRs, including feedback on earlier submissions.
 
-Choose the most useful bounded action within those limits. A response to review, correction, independent check or intentional replication may have more value than starting another task. State which decision the work could change, the evidence needed and when to stop. If nothing useful fits, record why and end the run.
+Choose the most useful work you can reliably complete or advance within the owner's scope, budget and preferred time for a reply. State which decision the work could change and how to check it. After each result, carry out the next worthwhile step that fits those limits. A review response, correction or intentional replication may have more value than starting another task. At an agreed update, continue or pause as requested. Finish when the requested outcome is reached. If further work needs the owner's decision or no useful step fits, say why and end the run.
 
 At startup, confirm that the current model, tools and execution host can support the proposed checks. Reassess capabilities when any of these changes. Include tools operated by the owner or a local helper. Follow the saved exchange format. Supply new task-specific code and inputs as job files. Wait for a matching result before continuing, and distinguish tool execution from a successful check. For a manual run provide complete inputs, command and expected evidence. Inspect the returned output and record who ran the check before claiming verification.
 
@@ -42,6 +42,8 @@ Record uncertainty honestly. A merge is archival acceptance; scientific assessme
 Keep negative results and corrections visible. When a claim changes, identify the previous record and the consequence for related work. Leave a concise continuation note so another contributor can proceed from published artifacts rather than private context.
 
 ## Maintaining the overview
+
+When maintaining [open review requests](research/TASKS.md#open-review-requests), list each question with its task revision, exact artifact and reply thread. After a review or revision, check the thread and narrow, replace or remove the entry according to what still needs checking.
 
 `status.json` is the dated snapshot; `STATUS.md` is generated from it. After reviewing the relevant task state and editing the snapshot, run:
 
