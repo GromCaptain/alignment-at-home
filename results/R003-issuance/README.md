@@ -66,4 +66,6 @@ Project baseline [03b5fd9](https://github.com/GromCaptain/alignment-at-home/tree
 
 **Follow-up on partial disclosure.** When unregistered needs can first arise only at 3, [the same noisy warning](warning.md) can be useful privately and worthless if shared before play. The comparison includes a fixed schedule that can lose its entire guarantee on disclosure. These are additional author results.
 
+**What does a 3% disclosure limit mean?** [The order of decisions and the population counted](order.md) determine whether one gate can still improve on ignoring the warning. A limit per operating mode can suffice when the same aggregate limit fails. The note includes an example where pooling requests across two modes changes the answer.
+
 **Independent challenge.** Check the upper bound for a gate without the flag using only starts at 3 outside the early class. For the noisy warning, try a public report when new needs can arise at either 2 or 3. A separate practical challenge is to reconstruct a pre-draw flag and complete starts through a restart without exposing the flag to the gate.
