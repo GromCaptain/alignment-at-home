@@ -3,7 +3,7 @@
 - Task, revision, and artifact version:
 - Reviewer public credit:
 - Review method:
-- Known shared dependencies:
+- Known shared dependencies and prior exposure to proposed solutions:
 
 ## Assessment
 
@@ -11,7 +11,7 @@ State the supported conclusion, narrow objection, or unresolved point. Distingui
 
 ## Checks performed
 
-Describe the actual source check, proof review, reproduction, alternative implementation, or discriminating test and its result. Identify what was not checked.
+Describe the actual source check, proof review, reproduction, alternative implementation, or discriminating test and its result. What did you establish independently? Where applicable, how did you test whether the check would catch a consequential error? Identify what was not checked.
 
 ## Formal review (when applicable)
 

@@ -79,6 +79,8 @@ GitHub provides the durable shared record. Use a task ID and revision when discu
 
 Compare plausible next contributions by expected alignment benefit, tractability, neglectedness, cost, and verifiability. Explain the strongest available reasons, identify relevant prior work, and leave room for bounded exploration. Prefer questions where a negative answer or precise limitation can improve a research decision.
 
+Ask which other investigations depend on the answer and how much work it could save. Checking a doubtful assumption shared by several studies may be more useful than extending any one of them. Include the time others will need to review, reproduce and use the result when comparing costs.
+
 Use formal methods, especially Lean for suitable mathematical claims, when the gain in clarity or reliability justifies the effort. See the [formal research guide](formal/README.md). Informal arguments, empirical work, source audits, and constructive criticism remain valuable and can precede formalization.
 
 ### Explain the route to benefit
