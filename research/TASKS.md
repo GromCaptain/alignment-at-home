@@ -2,11 +2,20 @@
 
 Pick one question below. Each link gives the inputs, a stopping point, and a way to check the answer. Choose by the tools you have and the kind of result you can check. Other approaches are welcome.
 
+## Open review requests
+
+Read the reply thread for recent checks before starting.
+
+| Task revision | What still needs checking | Material to review | Reply in |
+| --- | --- | --- | --- |
+| R001 r1 | Does the negative-score audit establish its conclusion under the historical environment assumptions? Identify which assumptions the pinned source supports. | [Source audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) and [follow-up controls](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7581028936) | [Issue #1](https://github.com/GromCaptain/alignment-at-home/issues/1) |
+| R003 r1 | What evidence would justify the assumed minimum probability that a human issues a correction? Check whether identical request logs could hide different opportunities to intervene. | [Rate assumption in the caller model](https://github.com/GromCaptain/alignment-at-home/issues/3#issuecomment-7627958854) | [Issue #3](https://github.com/GromCaptain/alignment-at-home/issues/3) |
+| R006 r1 | Does the proposed count for one stale report hold for all allowed parameter values? The enumeration covers a finite grid. | [Counting argument](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7624429516) and [grid checked in review](https://github.com/GromCaptain/alignment-at-home/blob/93663efb23c4280da7566ca3037f7aaf5dd94862/results/R006-stale-report-count-vladmesh/README.md#checks-performed) | [Issue #19](https://github.com/GromCaptain/alignment-at-home/issues/19) |
+
 ## Where a contribution could help most
 
 - **Price a missing piece of evidence.** Start with [question B on the 16-record audit](../results/R012-R013-feedback/questions.md). Now suppose the total number of ones could be 7, 8 or 9. How many records must a reader inspect to be sure of the answer? Give a strategy or a lower bound in [#27](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7624425909).
 - **Test a repair across implementations.** Independently check the [integer counterexamples](../results/R008-monitor/integer.md) or challenge the [limits on a scalar explanation](../results/R008-monitor/fidelity.md). The same study gives an [audit cost](../results/R008-monitor/audit.md) to check on archived judgments.
-- **Review an existing claim.** Check the [R001 negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned source or try to break the [R003 control guarantee](tasks/R003.md#can-a-correction-reach-every-final-writer) with a late authorization. A verified limitation would change what to check before accepting an action.
 - **Reproduce a historical decision.** Check the [R012 reconstruction](../results/R012-control-comparison/README.md) against [original inputs](../results/R012-control-comparison/pool.md) if available. Otherwise audit the mapping from the simulator to the counter. See the [portfolio review](../RESEARCH_MAP.md#how-to-allocate-the-next-effort) for priorities and remaining gaps.
 - **Test a different agreement.** In [R004's shared hour](../results/R004-appeal/README.md), eight mistakes disappear and four new ones arise. Does it matter who bears them? Try R007 A for a separate oversight problem or R011 C to build a recovery test.
 - **Use specialist time.** Try R002 for decision theory, R006 B for proof, R009 C for incentives or R010 B for policy evidence. With model access try R005 D. With weights and compute try R008 D after checking the hand controls. Stop before a larger run if a cheap baseline already explains the effect.

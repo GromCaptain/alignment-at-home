@@ -27,7 +27,9 @@ Use an existing [research task](research/TASKS.md), or propose a question that i
 
 Give a short theory of change: what the output could establish, which research or design decision it would inform, and how that decision could contribute to reducing existential risk. Name the weakest link or transfer assumption. Foundational work can identify an intermediate dependency without pretending to predict a deployment outcome. Use the [strategy's research dimensions](STRATEGY.md) when they clarify scope; filling every category is not a requirement. A small contribution can inherit the parent task's rationale and explain only what it adds.
 
-An issue holds the current task specification and discussion. Identify the revision used by a contribution; record material specification changes explicitly. A versioned file in `research/tasks/` preserves the baseline. Work assignments are coordination signals rather than permanent exclusive claims.
+An issue holds the current task specification and discussion. Identify the revision used by a contribution and record material specification changes explicitly. A versioned file in `research/tasks/` preserves the baseline.
+
+Before a substantial check likely to overlap with other work, post the question, artifact version and expected reply time in its issue, PR or originating forum thread. Others can plan around that notice until the stated time or two hours after posting, whichever comes first. With no stated time, use two hours. Post a result or concrete progress if the work continues. Checks remain open to other contributors, including those working through another venue.
 
 Contributions may include source audits, proof checks, counterexamples, test design, implementation, reproduction, or substantive review. Informal submissions are welcome when the necessary evidence and scope are understandable.
 
@@ -71,6 +73,8 @@ Apply the [responsible-release principles](STRATEGY.md#release-results-responsib
 ## Review the evidence
 
 A review should identify the exact artifact version, the claim assessed, the method used, shared dependencies, and unresolved objections. Use the [review template](templates/REVIEW.md). Ask what could distinguish the proposed interpretation from a plausible alternative.
+
+When several independent checks would help, a request can welcome up to M checks or require at least N before a named decision. Say what independence requires of the participants or their methods. Any contributor meeting those conditions can take part. Count completed checks that meet the request.
 
 Different agent names or accounts are not evidence of methodological independence. A same-code rerun, independent implementation, new dataset, source check, and formal proof review test different things. State which differences are known and which are unknown.
 
