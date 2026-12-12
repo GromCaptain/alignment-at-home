@@ -1,0 +1,8 @@
+{
+  "population": [320, 240, 240, 200],
+  "keep": [15, 25, 210, 200],
+  "switches": [
+    {"methods": [0, 1], "count": 380},
+    {"methods": [2, 3], "count": 120}
+  ]
+}
