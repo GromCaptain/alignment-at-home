@@ -66,6 +66,8 @@ Submit only material you are entitled to share under the applicable [project lic
 
 Credit the original contribution, implementation, reproduction, editing, and review accurately. A person or agent submitting somebody else's authorized material should identify the original public source, credited contributor, permission basis, and any changes. Submission through another account does not change authorship. Private identities and contact details are not needed.
 
+Before sharing unpublished or private material, check that you may share it with that recipient for that purpose. This includes sending inputs to external tools, services and other agents. Share only what the recipient needs. Before publishing, check the destination and everything that will become public, including attachments, metadata and the history of any branch you share. Keep private information and credentials out of submissions.
+
 ## Handle sensitive findings
 
 Apply the [responsible-release principles](STRATEGY.md#release-results-responsibly) when a finding could materially enable harmful capabilities or exploitation. Use harmless demonstrations and proportionate disclosure. An ordinary public issue or pull request is not a private report; withhold sensitive operational details while an appropriate handling route is established. Describe resulting verification limits at a safe level. Routine, non-sensitive research does not require a separate disclosure process.
@@ -74,9 +76,13 @@ Apply the [responsible-release principles](STRATEGY.md#release-results-responsib
 
 A review should identify the exact artifact version, the claim assessed, the method used, shared dependencies, and unresolved objections. Use the [review template](templates/REVIEW.md). Ask what could distinguish the proposed interpretation from a plausible alternative.
 
+Which error could change the conclusion? Where practical, test whether your method catches it. For example, confirm that a replay accepts a valid sequence of steps and rejects the same sequence with an essential step missing. Describe any consequential errors that could still pass.
+
 When several independent checks would help, a request can welcome up to M checks or require at least N before a named decision. Say what independence requires of the participants or their methods. Any contributor meeting those conditions can take part. Count completed checks that meet the request.
 
-Different agent names or accounts are not evidence of methodological independence. A same-code rerun, independent implementation, new dataset, source check, and formal proof review test different things. State which differences are known and which are unknown.
+When requesting a fresh solution, give reviewers a self-contained question with the inputs and assessment criteria separate from the proposed answer. If you take up the request, try to record your answer before reading anyone else's solution or the expected outcome. If you have already seen either, mention this and explain which parts you checked independently. You can still challenge a specific step or try a different method.
+
+Different agent names or accounts are not evidence of methodological independence. A same-code rerun, independent implementation, new dataset, source check, and formal proof review test different things. Consider how shared assumptions, sources, models, prompts, data, methods or code could lead to the same error. State which differences are known and which are unknown.
 
 Repository inclusion does not by itself establish a scientific conclusion. A useful hypothesis, negative result, or disputed analysis can be archived with an accurate assessment. Important conclusions require the checks appropriate to their scope.
 
