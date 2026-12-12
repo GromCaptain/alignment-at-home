@@ -112,6 +112,8 @@ The alternative costs give no improvement. We have $\max_v(vz-D_2(v))=(1-\sqrt{1
 
 ## Replay and challenge
 
+**Follow-up.** [Selective disclosure](order.md) lets a rule use the class and report before play. It compares a rule announced in advance with one chosen after the gate commits and separates per-mode limits from aggregate ones. The independent disclosure calculation above keeps its original assumptions.
+
 From this directory run `python -I -B warning.py` with CPython 3.12.2, standard library only. The optimum branch has an interior maximizer solving $C'(v)=z$. Both costs decrease strictly with $s$ for positive $v$. The script brackets the root with 50 rational bisections, using the lower endpoint's cost for an upper bound on the objective. Then 32 outer bisections bracket the two accuracy thresholds to width below $10^{-9}$.
 
 A separate physical-slot replay assigns decisions to the 13 possible public prefixes of length at most two and tries every available pre-issuance failure rule. It suppresses the first post-issuance attempt if still possible. The three earliest permitted starts leave 15, 14 and 12 distinct outcome rows. All 264 comparisons at six accuracies and two observation rules matched the proposed price costs. The disclosure example checks 103 fractions, including both breakpoints. These finite checks test the constructions. The upper bounds for arbitrary gates use the argument above.
