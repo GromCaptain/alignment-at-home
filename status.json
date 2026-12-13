@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ALIGNMENT@HOME",
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "scope": "This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.",
   "tasks": [
     {
@@ -109,10 +109,10 @@
       "title": "Recovery after partial effects",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/24",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Distinguish acknowledgement, containment and recovery in one interrupted update."
+      "next_action": "Check the [lost withdrawal reply](results/R011-receipts/outages.md#when-the-reply-is-missing). Can a reader deliver an old confirmation after the [two-file cancellation](results/R011-receipts/README.md)?"
     },
     {
       "id": "R012",

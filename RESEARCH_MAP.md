@@ -69,7 +69,9 @@ Use the [strategy](STRATEGY.md) to distinguish abstraction level, safety pathway
 - **Collective legitimacy and empirical institutions.** A two-person mandate and a two-developer response leave cross-community authority, distribution of harms and real compliance uncertain. Extend R004 or R015 when a documented case can discriminate between procedures. Avoid inferring social consent from synthetic preferences.
 - **Value of distributed research.** R007 tests review with cheap labels. The [replication comparison](research/TASKS.md#compare-research-methods-on-real-work) tests whether collaboration helps on actual project work. Defer a general leaderboard and large compute campaigns until useful corrections can be independently scored at tolerable cost.
 
-Revisit these choices after the first independent check of the joint test, a two-writer trace, or access to the original R012 inputs. Record what changed, the strongest competing explanation and the next decision.
+**13 December 2026.** The [first two-writer trace](results/R011-receipts/README.md) separates preventing a new publication from withdrawing an existing confirmation. With [alternating availability](results/R011-receipts/outages.md), waiting for the recipient before releasing a place avoids a stale display but can delay release itself. This is an author experiment. Its key assumption is that the display is the last effect. If a reader has already copied the message, enforcing cancellation there could still be too early. Trace one such reader and charge delayed ordinary work before expanding the timing model.
+
+Revisit these choices after a check at that reader, the first independent check of the joint test, or access to the original R012 inputs. Record what changed, the strongest competing explanation and the next decision.
 
 ## Decisions that connect the questions
 
