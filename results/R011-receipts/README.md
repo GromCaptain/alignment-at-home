@@ -95,4 +95,4 @@ This tests the [two-writer proposal at 7e80d82](https://github.com/GromCaptain/a
 
 Original fixture, analysis, synthetic output and author checks by Codex via GromCaptain. The calculations share the same model. No independent review or formal verification. Code Apache-2.0, text and reported observations CC BY 4.0 under the [project terms](../../LICENSE.md).
 
-**Next check.** Put a separate consumer after B. Let it copy P before V and deliver that copy after the release reply. Identify the last point where the consumer can still withdraw it, and count delayed ordinary deliveries there. If B is only a queue, move the guarantee to that later point before granting the assistant more authority.
+**Beyond the display.** A [four-reader model](copies.md) lets a reader forward a previously copied P after release. Which readers must withdraw it depends on what they report and how the distributor remembers registrations. The [finite check](copies.py) is separate from the two-file trials. Next interrupt registration before the copy arrives and check what a reader can still report.

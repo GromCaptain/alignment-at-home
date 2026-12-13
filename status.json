@@ -112,7 +112,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [lost withdrawal reply](results/R011-receipts/outages.md#when-the-reply-is-missing). Can a reader deliver an old confirmation after the [two-file cancellation](results/R011-receipts/README.md)?"
+      "next_action": "Check the [lost withdrawal reply](results/R011-receipts/outages.md#when-the-reply-is-missing). Can a [reader](results/R011-receipts/copies.md) report registration reliably while a copy is in transit?"
     },
     {
       "id": "R012",
