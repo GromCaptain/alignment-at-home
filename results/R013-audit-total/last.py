@@ -29,15 +29,16 @@ def boards():
     return legal, groups
 
 
-def replay(plan, cap, legal, groups):
+def replay(plan, cap, legal, groups, *, request_from=12, track_order=False):
     hist, seen = Counter(), set()
 
     def walk(ys, rows, key, last=-1, d=0, q=0, f=0, when=0):
         if not ys:
             return
-        op = plan[key, q, f]
+        state = (key, q, f, bool(q and when == d)) if track_order else (key, q, f)
+        op = plan[state]
         if op in T:
-            assert not q and d in ((12, 13) if cap == 13 else (14,))
+            assert not q and (request_from <= d <= 13 if cap == 13 else d == 14)
             for ans in (0, 1):
                 child = [y for y in ys if (y.bit_count() == op) == ans]
                 walk(child, rows, key, last, d, op, ans, d)

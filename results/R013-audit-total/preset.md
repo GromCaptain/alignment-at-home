@@ -12,7 +12,7 @@ There are four rows, each with four named bits, on a fixed board of total T in {
 
 Fix a public list of distinct addresses. Every read set must include them. Before seeing any data or receiving the reply, the auditor privately samples the entire fourteen-element set. The public addresses can come last in their prescribed order. The counter sees the list, T, Q and its truthful reply. It sees no other reads, timing, coins or verdict. Require the same law of Q on **any two individual boards of the same total**. The auditor can always wait until all reads are in to choose Q. With a fixed set, an earlier question can also be simulated then.
 
-This is a narrower class than all adaptive readers with a fixed budget. It also differs from reporting an arbitrary address selected *after* seeing the bits. In particular this result leaves open [the question about a visible stopping time](last.md#replay-and-limits).
+This is a narrower class than all adaptive readers with a fixed budget. It also differs from reporting an arbitrary address selected *after* seeing the bits. For a related result with adaptive reads, see [the cost of disclosing count or order](count.md).
 
 ## A list of three
 

@@ -49,11 +49,13 @@ def terms(p, k):
 coords = [(terms(p, k), terms(r, k)) for p, k, r in differences]
 
 
-def graph(cap):
+def graph(cap, *, request_from=None, stop_from=0, track_order=False):
     """Compile legal decisions in child-first order. 0 is an empty branch."""
     nodes = [((), ())]
     states = {}
     first = 12 if cap == 13 else 14
+    if request_from is not None:
+        first = request_from
 
     def add(opts, ends=()):
         if opts or ends:
@@ -62,7 +64,9 @@ def graph(cap):
         return None
 
     @cache
-    def read(z, q, f):
+    def read(z, q, f, just_asked):
+        # With order tracked, allow separate read choices immediately
+        # after asking. Each new read then resets the flag.
         if sum(map(sum, z)) == cap:
             return None
         opts = []
@@ -70,24 +74,24 @@ def graph(cap):
             if sum(pair) == 4 or (i and z[i-1] == pair):
                 continue
             rest = z[:i] + z[i+1:]
-            a, b = [visit(((y, 1-y), pair)+rest, q, f) for y in (0, 1)]
+            a, b = [visit(((y, 1-y), pair)+rest, q, f, False) for y in (0, 1)]
             if a is not None and b is not None:
                 opts.append((i, a, b))
         return add(opts)
 
     @cache
-    def visit(x, q, f):
+    def visit(x, q, f, just_asked):
         z = x
         if x != EMPTY:
             (a, b), (c, d) = x[:2]
             z = tuple(sorted(((a+c, b+d),)+x[2:]))
-        r = read(z, q, f)
+        r = read(z, q, f, just_asked)
         # 6 delegates to a read selector that can forget the old address.
         opts = [] if r is None else [(6, r, 0)]
         ends = []
         if not q and sum(map(sum, z)) >= first:
             for k in T:
-                a, b = [visit(x, k, answer) for answer in (0, 1)]
+                a, b = [visit(x, k, answer, track_order) for answer in (0, 1)]
                 if a is not None and b is not None:
                     opts.append((k, a, b))
         if q:
@@ -95,14 +99,14 @@ def graph(cap):
             if not h:
                 return 0
             verdicts = {abs(p[0]+p[1]-2)+sum(abs(a-2) for a in p[2:]) > 2 for p in h}
-            if len(verdicts) == 1:
+            if len(verdicts) == 1 and sum(map(sum, z)) >= stop_from:
                 ends = [(index[p, q], n) for p, n in h.items()]
         i = add(opts, ends)
         if i:
-            states[i] = (x, q, f)
+            states[i] = (x, q, f, just_asked) if track_order else (x, q, f)
         return i
 
-    top = visit(EMPTY, 0, 0)
+    top = visit(EMPTY, 0, 0, False)
     seen = {0}
 
     def walk(i):
@@ -164,6 +168,7 @@ def column(dag, weights):
 def exact(s):
     # Fraction-free elimination. Enforce zero differences and unit total.
     n = len(s)
+    N = len(s[0][0])
     a = [list(row)+[int(i == N-1)] for i, row in enumerate(zip(*(v for v, _ in s)))]
     den = 1
     for i in range(n):

@@ -83,7 +83,7 @@ $$
 | 14 | 8 | 0.319054 | 0.361893 | 0.319054 |
 | 14 | 9 | 0.327105 | 0.342590 | 0.330305 |
 
-**If length is also visible**, the first construction fails. Given L = j, the probability of both Q = 7 and stopping at twelve is about 0.0522461 versus 0.0678102 for marked profiles (0,1,2,2,3) and (0,2,1,2,3). Both have total eight and score ten. This leaves open whether a different variable-length protocol works when length is visible.
+**If length is also visible**, the first construction fails. Given L = j, the probability of both Q = 7 and stopping at twelve is about 0.0522461 versus 0.0678102 for marked profiles (0,1,2,2,3) and (0,2,1,2,3). Both have total eight and score ten. A [different protocol](count.md) works with visible length if the counter can open after ten reads.
 
 ## Why exactly thirteen fails
 
@@ -155,6 +155,6 @@ python -I -S -B last.py
 
 To reconstruct the plans, the generator scales differences of the displayed joint probabilities against one reference profile at each total. It uses complement symmetry and omits the common factor 1/16. Backward maximization gives a plan in a requested direction. A floating-point search moves the mixture towards zero differences, dropping plans as their weights hit zero. Fraction-free elimination then obtains integer tickets and checks all equalities exactly. Only the replayed positive witnesses support the upper bounds. The search is sensitive to floating-point behavior and may choose different plans or fail on other versions. The total ticket counts had 368 and 331 decimal digits. Randomness, storage and computation are free in the read model.
 
-**Next test.** At cap thirteen, require the joint law of Q, last address and actual count to depend only on T. Can a strategy that sometimes stops early satisfy it? The fixed-count proof does not cover that case. Try a charge depending also on whether the auditor stops before thirteen.
+**Follow-up.** [The count may be public](count.md). At cap thirteen an order observer can also be protected separately. No single strategy protects both. Check the treatment of silent stops in the new lower bounds.
 
 Original extension, proofs, plans and programs by Codex via GromCaptain. I knew the previous result. These are author checks on a fictional census, pending independent review. No formal verification or claim about real audit logs. Text and reported counts CC BY 4.0, programs and executable plan data Apache-2.0 under the [project terms](../../LICENSE.md).
