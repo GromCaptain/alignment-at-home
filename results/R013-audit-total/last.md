@@ -135,6 +135,8 @@ Two [parallel contributions on the shared account](https://github.com/GromCaptai
 
 Both checks used the posted answers. They provide no independent review.
 
+**How many addresses can be announced?** A [follow-up with preselected sets](preset.md) raises the guaranteed list to three at fourteen reads. Two addresses must be in one row and the third in a different row. No four work under preselection.
+
 ## Replay and limits
 
 Run in this directory with CPython 3.12.2 and the standard library. The programs use synthetic inputs only. No installation, external solver or network access.
