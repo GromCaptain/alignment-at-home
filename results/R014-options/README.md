@@ -28,6 +28,8 @@ In the 16-slot case below, [binding the first booking](sequential.md) before the
 
 **What can the second person find out before choosing?** With the same five moves, [one question about ordinary work](signals.md) permits five jobs if the service knows in advance which slot it will concern. A rule covering any such question fits four. [Asking whether a room can actually be booked](availability.md) can reduce the limit to two. The answer depends on what else the member already knows and which alternatives their strategy must handle.
 
+**Can a question help without revealing the assignments to the sender?** With the same five moves and one bookability question, [a single bit](sender.md) from the member's device lets the allocator serve three ordinary jobs. It can be sent before the answer. A longer message can reveal less to the allocator. Showing the random group to the outside observer breaks one guarantee.
+
 ## Exact batch admission rule
 
 Let $V$ be the slots, $O$ the slots currently occupied by one ordinary job each and $b$ the move budget. An ordinary job can go anywhere. A job that keeps its home costs no move. Each named request $e$ has acceptable slots $B_e$ before and $C_e$ after the service change. A feasible selection uses at most one request per member and has an injection to acceptable slots in the relevant system. Use all of $V$ for the original system, before the ordinary jobs entered.
@@ -77,6 +79,7 @@ python -I -S -B sequential.py
 python -I -S -B signals.py
 python -I -S -B question.py
 python -I -S -B availability.py
+python -I -S -B sender.py
 ```
 
 * [menus.py](menus.py) compares the formula with named requests, all matching assignments and final ordinary layouts. Two people each have two options. With two slots the old sets are nonempty and the new sets arbitrary. With three slots the sets stay unchanged. Across 102,152 cases including all initial layouts, 88,832 were impossible and 5,387 required a positive number of moves. The rest needed none.
@@ -86,6 +89,7 @@ python -I -S -B availability.py
 * [sequential.py](sequential.py) checks [binding deliveries](sequential.md#check-and-limits), including a failed policy without a pause.
 * [signals.py](signals.py) checks the [one-question policies](signals.md#how-to-check-the-tables) against actual layout probabilities. [question.py](question.py) checks the [sharp comparison](question.md#attainment) with no move limit.
 * [availability.py](availability.py) checks the [integer bound](availability.md#why-three-jobs-require-the-sixth-move) for truthful answers and the strategies with no side information. Each program took under a minute of computation on the author's machine.
+* [sender.py](sender.py) checks the [message bounds](sender-proof.md), both layout comparisons, the visible-group failure and the example that saves moves.
 
 ## Scope and next check
 
