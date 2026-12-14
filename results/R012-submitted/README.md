@@ -29,6 +29,10 @@ An illustrative requirement of 80% scaled usefulness needs 4,716,000 passes. Los
 
 A large loss would warrant recalibrating the alarm for the actual feedback stream, then measuring safety again. We keep the original alarm fixed here. This calculation says nothing about attack outcomes, editing, an adaptive proposer or whether either row satisfies the separate 92% campaign safety floor.
 
+## What if we update only on observed U tests and fill the gaps?
+
+[Two alternative rules](alternative.md) retain a lower limit above 81% for honest usefulness without knowing the shutdown count. Both can lose where the original wins. A rule that randomizes only the missing results preserves every win of the more optimistic rule on fixed streams under the simulator's safety assumptions. Resampling a known audit result can break this comparison.
+
 ## Why a bound is possible
 
 The original counter sees an ordinary sample of candidate tests, so we can bound how often the low-score path would be blocked by its temporary alarms. A reference process keeps the same budget and score-dependent audits but turns off the alarms. Its total can be bounded from the original aggregate and the shutdown count.
