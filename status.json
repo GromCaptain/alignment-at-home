@@ -132,7 +132,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Check the [audit with one question about the total](results/R013-audit-total/README.md). Can thirteen reads suffice if the question must be chosen by read eleven?"
+      "next_action": "Check the [thirteen-read audit](results/R013-audit-total/privacy.md). Can the question and the last row read together reveal nothing beyond the total?"
     },
     {
       "id": "R014",
