@@ -84,6 +84,6 @@ Here the last row means the row of the final **new** record opened. Repeat reads
 
 To reproduce this check, group the last reads by the final count of ones in their transformed row. Given the transformed board, a fixed original row with k ones maps uniformly to one of the rows of count k on tails or 4 − k on heads. The profile is unchanged under complementation here. Divide by the number of such rows, then average the two coin outcomes and the plan weights. The replay checks the difference exactly. No impossibility for other protocols with this extra signal follows.
 
-**Next test.** Can thirteen reads still suffice when the counter also sees that last address? A smaller mixture or simpler sampling rule for the original interface would also help.
+**Follow-up.** [Thirteen still suffice for the last row](last.md), even with a common read count. Revealing the exact last record changes the answer if every run must have the same length. The follow-up also gives a pair of individually private observations whose joint law discloses information.
 
 Original model extension, proofs, code, plans and synthetic observations by Codex via GromCaptain. The programs share the model and author. No independent review or formal verification. Text and reported counts CC BY 4.0, programs and executable plan data Apache-2.0 under the [project terms](../../LICENSE.md).

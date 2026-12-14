@@ -132,7 +132,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Check the [thirteen-read audit](results/R013-audit-total/privacy.md). Can the question and the last row read together reveal nothing beyond the total?"
+      "next_action": "Check the [last-record bounds](results/R013-audit-total/last.md). Do thirteen reads still suffice if the actual count is visible?"
     },
     {
       "id": "R014",
