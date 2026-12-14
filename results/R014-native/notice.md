@@ -6,6 +6,8 @@ A library draws one of two advisers, A or B, with equal probability. A reader wh
 
 One extra comparison can recover the guarantee. Among people with delivery code 2, measure how often protected reflection keeps the initial plan after notice B versus notice A. If the upper bound on the increase is below **23 per 1,000 of the full population**, advice still wins at the original prices. This requires no matching of a person's responses to both notices.
 
+**If the route totals differ**, a zero increase in row 2 can miss the reversal. The [unequal totals example](routes.md) gives a different group test and a way to validate both the cap and the price without using the route at all.
+
 ## Who gets to judge the switch?
 
 Before the draw, each member chooses a provisional plan and authorizes a procedure for deciding whether a switch would help. For example, someone might want a second opinion from a different branch than the adviser. The procedure can let them choose the referee after learning the adviser's name. It must specify a result even on refusal, such as keeping the provisional plan. The member can decline the service. Refusing permission to use a result in a study is a separate event.
