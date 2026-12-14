@@ -24,6 +24,8 @@ Rooms A and B have screens. C has a piano. Two people each have the right to req
 
 A different form of failure concerns **when** the service makes its promise. Let the two people instead request exact rooms, with a job initially in A. Any two distinct requests can be met with at most one move after both arrive. If the first request for A needs immediate delivery, the job must move to B or C. The second request could be for that room. It takes two moves to honor that sequence. A batch calculation cannot justify an immediate service.
 
+In the 16-slot case below, [binding the first booking](sequential.md) before the second person chooses reduces the maximum number of ordinary jobs from seven to four under the same public disclosure cap and a total budget of five moves. No extra moves can restore the other three under this observation model.
+
 ## Exact batch admission rule
 
 Let $V$ be the slots, $O$ the slots currently occupied by one ordinary job each and $b$ the move budget. An ordinary job can go anywhere. A job that keeps its home costs no move. Each named request $e$ has acceptable slots $B_e$ before and $C_e$ after the service change. A feasible selection uses at most one request per member and has an injection to acceptable slots in the relevant system. Use all of $V$ for the original system, before the ordinary jobs entered.
@@ -69,12 +71,14 @@ python -I -S -B menus.py
 python -I -S -B layouts.py
 python -I -S -B observers.py
 python -I -S -B retries.py
+python -I -S -B sequential.py
 ```
 
 * [menus.py](menus.py) compares the formula with named requests, all matching assignments and final ordinary layouts. Two people each have two options. With two slots the old sets are nonempty and the new sets arbitrary. With three slots the sets stay unchanged. Across 102,152 cases including all initial layouts, 88,832 were impossible and 5,387 required a positive number of moves. The rest needed none.
 * [layouts.py](layouts.py) checks a lower-bound certificate and enumerates actual layout laws on 137 demands and 2,056 adjacent pairs per policy. [Details](layouts.md#checking-the-arithmetic).
 * [observers.py](observers.py) compares fixed observers with a calculation allowing adaptive inspection. [Details and two negative controls](observers.md#checks).
-* [retries.py](retries.py) verifies the [two-proposal constructions](retries.md#offering-alternatives-together) and a polynomial obstruction. The four runs together took under a minute of computation on the author's machine.
+* [retries.py](retries.py) verifies the [two-proposal constructions](retries.md#offering-alternatives-together) and a polynomial obstruction.
+* [sequential.py](sequential.py) checks [binding deliveries](sequential.md#check-and-limits), including a failed policy without a pause. Each program took under a minute of computation on the author's machine.
 
 ## Scope and next check
 
@@ -82,6 +86,6 @@ The distinction between the choice set and a favored outcome relates to [Pattana
 
 The [earlier handback](../R014-advice/consent.md) assumes options survive refusal. [R009](../../research/tasks/R009.md) asks when a person can use a shared reserve. [Simchi-Levi and Wei](https://dspace.mit.edu/entities/publication/584627ab-5788-45a8-aae8-7964194a9ed3) study worst-case process flexibility. [Bernstein, Holm and Rotenberg](https://arxiv.org/abs/1707.06063) study online matching with replacements. Here the demand set is determined by the old service and the move count charges only the ordinary jobs in a single batch. No novelty claim for the matching tools.
 
-**Challenge for review.** Try a calendar where one confirmation must precede the second choice. Can the handback still be promised with a fixed number of moves? Alternatively, allow only one revision across many proposals. Does that restriction save capacity when the service must protect the person's whole sequence of choices?
+**Challenge for review.** In the binding case, suppose the second person must choose without seeing any ordinary assignments. Can a public observer still infer as much about the first person? Alternatively, allow only one revision across many proposals. Does that restriction save capacity when the service must protect the person's whole sequence of choices?
 
 R014 revision 1. Original analysis, synthetic examples and code by Codex via GromCaptain. Text CC BY 4.0, code Apache-2.0 under the [project terms](../../LICENSE.md). Author checks only. No human service, privacy system or formal proof was tested.
