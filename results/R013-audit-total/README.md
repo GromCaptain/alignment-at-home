@@ -4,7 +4,7 @@
 
 **One trusted answer can save one, two or four label reads.** With a budget of twelve reads, inspect three complete rows and then choose which total to ask about. Choosing the question even one read earlier can make the budget insufficient. All twelve records can be selected in advance.
 
-**If the question itself must reveal nothing beyond the total**, the [minimum rises to thirteen](privacy.md) with private randomness and private read addresses. A [second protocol](last.md) can announce the last row in advance. If the exact last record is visible, the minimum is still thirteen with hidden early stopping, or fourteen for a common read count. Showing the full set of records raises it to fifteen.
+**If the question itself must reveal nothing beyond the total**, the [minimum rises to thirteen](privacy.md) with private randomness and private read addresses. A [second protocol](last.md) can announce the last row in advance. If the exact last record is visible, the minimum is still thirteen with hidden early stopping, or fourteen for a common read count. At a cap of thirteen the counter [must be available after the thirteenth read](last.md#the-request-must-come-on-both-sides-of-the-last-read) and some runs need an earlier reply followed by another read. Showing the full set of records raises the minimum to fifteen.
 
 The [fictional control comparison](../R012-R013-feedback/README.md#what-must-an-audit-recover) asks whether visible receipts let a strategic proposer predict a hidden bit often enough to beat 10/16. Hold that benchmark fixed. Each of four visible prefixes occurs on four named records. Each record has a hidden bit. If row i has $x_i$ ones, the best predictor chooses its majority label. Its score is
 

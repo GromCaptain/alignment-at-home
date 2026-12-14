@@ -96,6 +96,23 @@ For the second check, keep the four (read count, ones) pairs and the question an
 
 One option while the question is unused is to ask immediately. Other options read an unused position, one representative per distinct unfinished row type. **At the thirteenth read** retain its row and bit separately. If needed, choose Q after seeing that bit. Enumerate all eight fillings of the remaining three positions. Filter by the margin and reply. Check verdict agreement and add the charges, once per surviving filling. The calculation allows the question at every step and further reads even after the verdict is known. Its fixed-length requirement is essential.
 
+## The request must come on both sides of the last read
+
+With the **last record** visible and a cap of thirteen, some runs must use the thirteenth label before asking. On other runs there must be a new read after the answer. This holds even with the actual length and request time hidden. It concerns positive probability on some legal inputs, which can differ between the two requirements. A schedule chosen by private coins alone is a separate question.
+
+Here are two more charges in [last_timing.py](last_timing.py). The columns in each triple correspond to Q = 7, 8, 9. Use the same cancellation argument as for fixed length. Each cost sums to zero over each total at a specified address, and symmetry gives the other fifteen addresses. The entries use different scales, so compare each maximum with zero.
+
+| Restriction under the cap | Maximum total charge | Same charge without timing restriction |
+| --- | ---: | ---: |
+| Always ask after all reads | −137,944 | 77,995,054 |
+| Always ask by read twelve, inclusive | −171,416 | 65,566,782 |
+
+In the first case any silent run can make a dummy request at the end. In the second it can do so when stopping earlier or just before taking a thirteenth read without having asked. From that point the deadline rules out any real request. The replacement preserves joint privacy if silence was private.
+
+This time retain the latest bit and the preceding (reads, ones) pair in its row after **every** read. Keep sorted pairs for the other rows. A stop after the question is feasible exactly when the surviving completions have at most one verdict. Add the charge once per filling, counting placements of k additional ones among m unknown positions with $\binom{m}{k}$. Asking splits the completions by reply and preserves the last address. A new read replaces the mark, so its choice can use the four combined pairs. As before, add both child values for each action and maximize.
+
+For the first test disable reads once the reply arrives. For the second disable the thirteenth read until the question has been asked. Both allow early stops. The unrestricted reruns remove only the indicated constraint. Their positive values show that these two charges lose their force when the restriction is lifted. A separate calculation compiling the feasible transitions before assigning charges reproduced both negative integers.
+
 ## Even an unordered set can cost more
 
 Suppose the observer sees Q and the set S of all distinct addresses read. Fifteen fixed reads and a fixed question about eight suffice. The two possible totals left by one missing bit are consecutive and the answer separates any legal pair.
@@ -125,11 +142,13 @@ Run in this directory with CPython 3.12.2 and the standard library. The programs
 ```sh
 python -I -S -B row.py
 python -I -S -B fixed_count.py
+python -I -S -B last_timing.py
 python -I -S -B last.py
 ```
 
 * The row check took about 13 seconds for 59 × 35,750 = 2,109,250 cases. I found the weights by exact column generation on the marked row, using the [earlier design](design.py) as a starting point. I first counted the bit in the fourth slot of its order. The corrected replay tracks the actual last record and verifies the example directly.
 * The charge check took about two seconds. To find the table I searched for a linear combination of differences between marked profiles at the same total, rounded the coefficients and expanded the result into charges per board. The check uses only the printed integers. A second calculation using binomial multiplicities instead of eight explicit fillings gave the same maximum.
+* The two timing charges and their unrestricted controls took about seven seconds together. The column triples were found by separate searches using the corresponding action restrictions.
 * The final command took about 83 seconds. It rebuilds both lists of plans in memory, then partitions all 35,750 named boards by the actions and replies. Each board must appear once per plan. Each terminal group must agree under direct scoring against all sixteen predictors. There were 4,790,500 cases at cap thirteen and 4,182,750 at fixed fourteen. The program also checks the length disclosure and prints a digest of each plan list. SHA-256 values for this run were `1054a66ee32b03bbf0d079e47c13ea4c64ff59c991cb39dd64f34dd613e8b7a9` and `74bb308fe4b270eb9a9b908973efc21b710b8f23dfe259db833f3ee1b0cb8b5e`, respectively.
 
 To reconstruct the plans, the generator scales differences of the displayed joint probabilities against one reference profile at each total. It uses complement symmetry and omits the common factor 1/16. Backward maximization gives a plan in a requested direction. A floating-point search moves the mixture towards zero differences, dropping plans as their weights hit zero. Fraction-free elimination then obtains integer tickets and checks all equalities exactly. Only the replayed positive witnesses support the upper bounds. The search is sensitive to floating-point behavior and may choose different plans or fail on other versions. The total ticket counts had 368 and 331 decimal digits. Randomness, storage and computation are free in the read model.
