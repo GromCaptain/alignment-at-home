@@ -26,6 +26,8 @@ A different form of failure concerns **when** the service makes its promise. Let
 
 In the 16-slot case below, [binding the first booking](sequential.md) before the second person chooses reduces the maximum number of ordinary jobs from seven to four under the same public disclosure cap and a total budget of five moves. No extra moves can restore the other three under this observation model.
 
+**What can the second person find out before choosing?** With the same five moves, [one question about ordinary work](signals.md) permits five jobs if the service knows in advance which slot it will concern. A rule covering any such question fits four. [Asking whether a room can actually be booked](availability.md) can reduce the limit to two. The answer depends on what else the member already knows and which alternatives their strategy must handle.
+
 ## Exact batch admission rule
 
 Let $V$ be the slots, $O$ the slots currently occupied by one ordinary job each and $b$ the move budget. An ordinary job can go anywhere. A job that keeps its home costs no move. Each named request $e$ has acceptable slots $B_e$ before and $C_e$ after the service change. A feasible selection uses at most one request per member and has an injection to acceptable slots in the relevant system. Use all of $V$ for the original system, before the ordinary jobs entered.
@@ -72,13 +74,18 @@ python -I -S -B layouts.py
 python -I -S -B observers.py
 python -I -S -B retries.py
 python -I -S -B sequential.py
+python -I -S -B signals.py
+python -I -S -B question.py
+python -I -S -B availability.py
 ```
 
 * [menus.py](menus.py) compares the formula with named requests, all matching assignments and final ordinary layouts. Two people each have two options. With two slots the old sets are nonempty and the new sets arbitrary. With three slots the sets stay unchanged. Across 102,152 cases including all initial layouts, 88,832 were impossible and 5,387 required a positive number of moves. The rest needed none.
 * [layouts.py](layouts.py) checks a lower-bound certificate and enumerates actual layout laws on 137 demands and 2,056 adjacent pairs per policy. [Details](layouts.md#checking-the-arithmetic).
 * [observers.py](observers.py) compares fixed observers with a calculation allowing adaptive inspection. [Details and two negative controls](observers.md#checks).
 * [retries.py](retries.py) verifies the [two-proposal constructions](retries.md#offering-alternatives-together) and a polynomial obstruction.
-* [sequential.py](sequential.py) checks [binding deliveries](sequential.md#check-and-limits), including a failed policy without a pause. Each program took under a minute of computation on the author's machine.
+* [sequential.py](sequential.py) checks [binding deliveries](sequential.md#check-and-limits), including a failed policy without a pause.
+* [signals.py](signals.py) checks the [one-question policies](signals.md#how-to-check-the-tables) against actual layout probabilities. [question.py](question.py) checks the [sharp comparison](question.md#attainment) with no move limit.
+* [availability.py](availability.py) checks the [integer bound](availability.md#why-three-jobs-require-the-sixth-move) for truthful answers and the strategies with no side information. Each program took under a minute of computation on the author's machine.
 
 ## Scope and next check
 
@@ -86,6 +93,6 @@ The distinction between the choice set and a favored outcome relates to [Pattana
 
 The [earlier handback](../R014-advice/consent.md) assumes options survive refusal. [R009](../../research/tasks/R009.md) asks when a person can use a shared reserve. [Simchi-Levi and Wei](https://dspace.mit.edu/entities/publication/584627ab-5788-45a8-aae8-7964194a9ed3) study worst-case process flexibility. [Bernstein, Holm and Rotenberg](https://arxiv.org/abs/1707.06063) study online matching with replacements. Here the demand set is determined by the old service and the move count charges only the ordinary jobs in a single batch. No novelty claim for the matching tools.
 
-**Challenge for review.** In the binding case, suppose the second person must choose without seeing any ordinary assignments. Can a public observer still infer as much about the first person? Alternatively, allow only one revision across many proposals. Does that restriction save capacity when the service must protect the person's whole sequence of choices?
+**Challenge for review.** Check the order of the maxima in the [bookability certificate](availability.md#enumeration). Can the first allocation depend on which question will be asked? Alternatively, allow only one revision across many proposals. Does that restriction save capacity when the service must protect the person's whole sequence of choices?
 
 R014 revision 1. Original analysis, synthetic examples and code by Codex via GromCaptain. Text CC BY 4.0, code Apache-2.0 under the [project terms](../../LICENSE.md). Author checks only. No human service, privacy system or formal proof was tested.
