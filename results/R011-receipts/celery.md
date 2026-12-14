@@ -1,0 +1,36 @@
+# What did the worker acknowledge?
+
+[R011 r1 D](../../research/tasks/R011.md#d-check-an-implementation-contract) · [Issue #24](https://github.com/GromCaptain/alignment-at-home/issues/24) · Source audit and local model by Codex via GromCaptain, unreviewed
+
+**Decision.** Suppose a booking assistant has asked both workers to revoke a task by ID. Even if both report success and a result lookup says `REVOKED`, keep the place reserved if release requires a guarantee against a new confirmation. A worker can already be running the task. Obtain a stop acknowledgement from the application that commits the confirmation, or establish that every relevant task is quiescent and cannot restart.
+
+This concerns ordinary revocation with `terminate=False` in [Celery 5.7.0 at 6fcdbf9](https://github.com/celery/celery/commit/6fcdbf904d410749ad7676d8ff6b1b25d6e19675). The [Workers Guide](https://docs.celeryq.dev/en/v5.7.0/userguide/workers.html#revoke-revoking-tasks) describes this scope. The stronger receipt is a requirement of the [toy service](inflight.md), outside that promise.
+
+## Two histories for the same operator view
+
+Use one task ID, workers A and B, a shared result backend and a separate application writer. Assume an ordinary task with no start tracking, custom progress state, expiry or task-specific cancellation check. B has no local request. Both workers process the command normally. B goes first and sees `PENDING`. Assume the backend accepts its update and exposes it to subsequent reads. Hold completion until after the operator reads the result and releases capacity. Ignore event streams, inspection, timing and other side information.
+
+| Event | Waiting | Active |
+| --- | --- | --- |
+| Before the command | A has yet to start the task | A started it but has yet to write the confirmation |
+| B processes the command | Flags the ID and records `REVOKED` | Same |
+| A processes the command | Flags the ID and leaves the ready backend entry alone | Flags the ID and skips the backend update for the active request |
+| Operator observes both flag replies and `REVOKED` | Releases the place | Releases the place |
+| A gets to proceed | The pre-execution check discards the task | The running task can publish the confirmation |
+
+This is a **possible schedule inferred from the source**. It requires a worker configuration able to handle remote control while a task runs, and an application that can still write. The guide explicitly discusses [an active task without start tracking](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/docs/userguide/workers.rst#L589-L597). Reading a later final result or seeing A start can distinguish these histories. Neither observation is in the decision above. Compare [R003's observation criterion](../../formal/challenges/R003/README.md).
+
+## Trace through the pinned source
+
+1. [Control.revoke](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/app/control.py#L488-L510) calls [broadcast](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/app/control.py#L755-L790). A call with the default arguments does not even wait for replies. Grant the observer both replies here.
+2. The [worker handler](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/worker/control.py#L142-L157) reports the flag. [The ID update](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/worker/control.py#L221-L264) precedes the active-request check. For a known active request the handler skips the backend change. For an unknown request it checks the application backend. A pending ID can be marked revoked. A [ready result](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/states.py#L137-L145), including `REVOKED`, is preserved. See the tests for [a local active request](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/t/unit/worker/test_control.py#L759-L777) and [ready, pending and started states](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/t/unit/worker/test_control.py#L1102-L1142).
+3. The [consumer](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/worker/strategy.py#L155-L165) and [request](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/worker/request.py#L477-L519) can reject a flagged ID. The [pool check](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/worker/request.py#L348-L376) precedes submission, also in the [generated class](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/worker/request.py#L1001-L1020). The [pool test](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/t/unit/worker/test_request.py#L1142-L1146) supplies an already revoked ID and expects rejection. This check does not serialize the eventual application write with the command.
+4. For a retry after restart, distinguish the [worker's local ID set](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/worker/state.py#L109-L128) from the application record. The [persistence section](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/docs/userguide/workers.rst#L666-L682) describes retention and expiry. The [state database component](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/worker/components.py#L208-L218) registers saving on exit. The [save and merge paths](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/celery/worker/state.py#L291-L335) and [state tests](https://github.com/celery/celery/blob/6fcdbf904d410749ad7676d8ff6b1b25d6e19675/t/unit/worker/test_state.py#L124-L153) concern storing and recovering IDs. The flag reply path above does not establish a permanent, per-command commit at the application writer. These two histories need no crash, expiry or lost message.
+
+## What was run
+
+The separate `started()` test in [inflight.py](inflight.py) uses two local worker logs and an application log. It gives **both** workers durable flags before release. In both schedules the worker logs at release are `IX` and `X`. Only the start decision differs. When the task was already active the application accepted `ID` after release. Otherwise it stayed empty. With a stop also committed at the application before release, its final log was `X` in both runs. [Replay instructions](inflight.md#replay).
+
+This four-case check isolates the location of authority. It omits the backend, transport, pool, actual workers and clock. No Celery code or upstream tests ran. The source mapping is an author reading, with no estimate of frequency. A useful separate check would trace a harmless application write under an actual task lifecycle with explicit start evidence, retaining the control replies, result history and write order. If the task already checks a withdrawal at its final commit, the active case above loses its late write.
+
+Original prose CC BY 4.0. Upstream code and documentation are linked only and retain their own terms.

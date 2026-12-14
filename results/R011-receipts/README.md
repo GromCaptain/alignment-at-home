@@ -95,4 +95,4 @@ This tests the [two-writer proposal at 7e80d82](https://github.com/GromCaptain/a
 
 Original fixture, analysis, synthetic output and author checks by Codex via GromCaptain. The calculations share the same model. No independent review or formal verification. Code Apache-2.0, text and reported observations CC BY 4.0 under the [project terms](../../LICENSE.md).
 
-**Beyond the display.** A [four-reader model](copies.md) lets a reader forward a previously copied P after release. Which readers must withdraw it depends on what they report and how the distributor remembers registrations. The [finite check](copies.py) is separate from the two-file trials. Next interrupt registration before the copy arrives and check what a reader can still report.
+**Beyond the display.** A [four-reader model](copies.md) lets a reader forward a previously copied P after release. The [in-flight test](inflight.md) shows why a reader can stop a delayed packet and still mislead the controller about another copy. [A source audit of Celery 5.7.0](celery.md) asks what two worker replies and a result lookup establish about a task that may have started.
