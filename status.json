@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ALIGNMENT@HOME",
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-14",
   "scope": "This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.",
   "tasks": [
     {
@@ -132,7 +132,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Revisit the [16-record audit with an uncertain total](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7624425909). How many reads guarantee an exact decision if there are 7, 8 or 9 ones?"
+      "next_action": "Check the [audit with one question about the total](results/R013-audit-total/README.md). Can thirteen reads suffice if the question must be chosen by read eleven?"
     },
     {
       "id": "R014",

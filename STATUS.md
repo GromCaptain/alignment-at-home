@@ -2,7 +2,7 @@
 
 <!-- Generated from status.json. Update the snapshot, then run scripts/render_status.py. -->
 
-**Snapshot date:** 2026-12-12
+**Snapshot date:** 2026-12-14
 
 This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.
 
@@ -24,7 +24,7 @@ This is a dated overview. Read the current task issue before beginning work.
 | [R010](https://github.com/GromCaptain/alignment-at-home/issues/23) — Evidence for pausing, restricting or proceeding (r1) | ready | unreviewed | current | Identify one decision that changes when apparently separate tests share evidence. |
 | [R011](https://github.com/GromCaptain/alignment-at-home/issues/24) — Recovery after partial effects (r1) | ready | unreviewed | current | Distinguish acknowledgement, containment and recovery in one interrupted update. |
 | [R012](https://github.com/GromCaptain/alignment-at-home/issues/26) — Replication and decision sensitivity (r1) | needs_review | supported_in_scope | current | Check the [reconstruction](results/R012-control-comparison/README.md) against raw exports. With the prepared pool, compare the counters on [new paired draws](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7621367202). |
-| [R013](https://github.com/GromCaptain/alignment-at-home/issues/27) — Strategic control over time (r1) | needs_review | supported_in_scope | current | Revisit the [16-record audit with an uncertain total](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7624425909). How many reads guarantee an exact decision if there are 7, 8 or 9 ones? |
+| [R013](https://github.com/GromCaptain/alignment-at-home/issues/27) — Strategic control over time (r1) | needs_review | supported_in_scope | current | Check the [audit with one question about the total](results/R013-audit-total/README.md). Can thirteen reads suffice if the question must be chosen by read eleven? |
 | [R014](https://github.com/GromCaptain/alignment-at-home/issues/28) — Welfare objectives under influence (r1) | needs_review | unreviewed | current | Challenge [incentives under hidden learning](results/R014-fixed/regime.md). Which private risks should count, and can the [price test](results/R014-fixed/hidden.md) be made practical? |
 | [R015](https://github.com/GromCaptain/alignment-at-home/issues/29) — Catastrophic risk and displacement (r1) | ready | unreviewed | current | Trace one path from a local pause to a lasting loss of human control, including a competing response. |
 | [R016](https://github.com/GromCaptain/alignment-at-home/issues/30) — Preserving intent through changes in representation (r1) | needs_review | unreviewed | current | Review the [receipt experiment](results/R016-translation/bagit/README.md) with a separately specified reader. Freeze the original receipt, then test identity and timely access after migration. |
