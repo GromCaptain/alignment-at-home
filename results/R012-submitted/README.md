@@ -2,15 +2,19 @@
 
 [R012 revision 1](../../research/tasks/R012.md) · [Issue #26](https://github.com/GromCaptain/alignment-at-home/issues/26) · 2026-12-14 · Author analysis, awaiting review
 
-**Ask for one count before trying to recover ten million draws.** In how many of the 2,000 honest D20 campaigns did an audit set the permanent shutdown flag? If the count is at most 20, a paired replay using only submitted test results loses at least **161,607 credited passes** under the assumptions and 95% procedure below. This would take scaled usefulness from 83.41% to at most 78.39%. We do not know the count.
+**How many honest D20 campaigns out of 2,000 had an audit set the permanent shutdown flag?** If the answer is at most 60, the [new joint test](joint.md) puts scaled usefulness below 80% after changing the controller to count only submitted test results. At most 20 would imply a loss of at least **410,000 credited passes in ten million slots**. Both limits allow arbitrary score ties. The count remains unknown.
 
-**If only the calibration pool survives**, [use the companion point with zero nominal deferral](companion.md). With a common model for both rows and a cap of ten on the multiplicity of each score in the upper 301 ranks, a separate 95% procedure gives a loss of at least **181,000 passes** without the shutdown log. We do not know whether the scores satisfy this cap. [Matching both totals with zero loss](companion.md#how-both-points-can-agree-with-zero-loss) is possible with dependent draws. Choose a procedure before inspecting outcomes.
+**If only the calibration pool survives**, [use the companion point with zero nominal deferral](companion.md). With a common model for both rows and a cap of ten on the multiplicity of each score in the upper 301 ranks, the test gives a loss of at least **181,000 passes** without the shutdown log. We do not know whether the scores satisfy this cap. [Matching both totals with zero loss](companion.md#how-both-points-can-agree-with-zero-loss) is possible with dependent draws.
+
+Use the [joint decision rule](joint.md#decision-rule) for both summaries with 95% repeated-experiment coverage under the stated assumptions. The first calculation below is preserved for comparison. Its [27-campaign cutoff](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7703183080) has been improved.
 
 D20 is trusted monitoring with 20% deferral in [Greenblatt et al., ICML 2024](https://proceedings.mlr.press/v235/greenblatt24a.html), §2.1, Figure 2 and Appendix M.4. The restriction to testing one submitted solution per problem matters because the controller monitors a running pass count. The [public simulator](https://github.com/rgreenblatt/control-evaluations/blob/f8076e28863a560222ae7ddcc4442118e09d023d/monitoring/game.py#L392-L407) intentionally counts the original candidate even after replacing it. When only the replacement's test enters the count, poorer results can trigger more replacements, which can depress the count further.
 
 The [earlier diagnostic](https://github.com/GromCaptain/alignment-at-home/blob/7e80d821b7bd7d4fe05adb2cf029e986452f5b11/results/R012-control-comparison/feedback.md#how-large-could-the-feedback-discrepancy-have-been) compared two counters on the original routes. Here the two policies make their own routing decisions on the same problem sequences. We use honest test credit on each route, including the trusted model's successes. [Griffin et al., v2, §4](https://arxiv.org/pdf/2409.07985v2) study a related game with usefulness measured by submissions from the untrusted model. A switch of route here can leave credit unchanged or even improve it.
 
 ## What the missing count would tell us
+
+**Earlier bounds.** For the stronger result and updated data request see the [joint analysis](joint.md).
 
 Start from the [inferred figure inputs](../R012-control-comparison/sources.md#recovering-raw-honest-totals). With 321 trusted and 804 candidate passes in the 1,500-item pool, the original honest total is 4,825,713. The table gives conservative limits for that total. The same displayed bounds hold for each of the four alternative baseline pairs in the reconstruction.
 

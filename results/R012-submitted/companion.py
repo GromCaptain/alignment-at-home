@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-"""R012 r1. Verify the cross-row bound in companion.md. No external inputs."""
+"""R012 r1. Verify the cross-row bound in companion.md and joint.md. No external inputs."""
 from fractions import Fraction as F
 from math import comb, isqrt
+from functools import cache
 
 N, H, M, B = 2000, 5000, 4990, 100
 S = 10**14
@@ -138,6 +139,11 @@ def normal_lower(x):
     # Round argument down on a .001 grid. Integrate the Taylor polynomial
     # of exp(-t^2/2). Odd order gives a lower bound, even an upper bound.
     k = min(3000, 1000*x // 1)
+    return grid(k)
+
+
+@cache
+def grid(k):
     if k <= -3000:
         return F(0)
     t = F(abs(k), 1000)
@@ -149,7 +155,7 @@ def normal_lower(x):
     return F(1, 2)+c*acc
 
 
-def window():
+def window(g, *, arbitrary=False):
     # Prefix sums indexed by number of post-free draws already exposed.
     l = F(".0070001")
     alpha = F(B, M)
@@ -172,21 +178,55 @@ def window():
         # Each rounded harmonic increment has a nonnegative coefficient.
         drift = F(areas[end]-areas[i], S)-pairs*F(areas[i], S*i)
         dev = v*(l*(pairs+drift)+F(noise[end]-noise[i], S)+80*(c+alpha)+F(".0001"))
-        dev = min(dev, 100*max(1, 2*v)*(1-v)+F(".0001"))
-        mean = v*H*F(".508")+(1-v)*10*U+dev
+        coarse = 100*max(1, 2*v)*(1-v)+F(".0001")
+        dev = coarse if arbitrary else min(dev, coarse)
+        mean = v*H*g+(1-v)*10*U+dev
         sd = root(F(n, 4))
         gap = n*F(802, 1500)-F("2.58")*(sd+F(1, S))-mean
         arg = gap/(sd if gap < 0 else sd+F(1, S))
         vm = F(".21")*(n-100)
-        cost = F(".122")*400*4/n+F(".125")*(F(n, 4)-vm)/vm+F(".56")/root(vm)
+        berry = F(".56")/root(vm)
+        if arbitrary:
+            vm = F(".2475")*n-113
+            berry = F(".56")*(1-2*vm/n)/root(vm)+F(".00001")
+        cost = F(".122")*400*4/n+F(".125")*(F(n, 4)-vm)/vm+berry
         prob = max(0, normal_lower(arg)-cost-F(".00000001"))
         charged += int(S*prob)
-    z = F(charged, S*H)
+    return F(charged, S*H)
+
+
+def decisions():
+    z = window(F(".508"))
     print("Expected window fraction >=", float(z))
     assert z > F(".171")
     drop = F(".245")*(F(".171")-F(".020")-F(".071"))-F(".0015")
     assert drop*N*H == 181000
     print("Certified loss", int(drop*N*H), "scaled ceiling", float((Y-drop-T)/(U-T)))
+
+
+def joint():
+    # Bound P(sum of predicted audit probabilities > 160).
+    assert exp_lower(F(".4"))*(1-F(".329")) > 1
+    assert exp_lower(160*F(".329")-40) > 100000
+    # A single temporary-alarm event and the SAME submitted window
+    # suffice for all rows, including when a shutdown count is available.
+    tail(".042", ".028", ".001909")
+    print("Shutdown cap | arbitrary ties | g upper | window lower | loss | scaled ceiling")
+    for count, ceiling, limited, unrestricted in [
+        (0, ".49691", 750000, 550000), (20, ".50027", 600000, 410000),
+        (42, ".50405", 400000, 250000), (60, ".50721", 220000, 110000),
+        (70, ".50899", 118000, 35000),
+    ]:
+        c = F(count, N)
+        a = F(".042")+c
+        g = (F(".4826")+F(".0015")+F(".678")*F(".02")*c+(F(".022")-T)*a)/(1-a)
+        assert g <= F(ceiling) < F(".51")
+        for arbitrary, target in [(False, limited), (True, unrestricted)]:
+            z = window(F(ceiling), arbitrary=arbitrary)
+            loss = F(".245")*(z-F(".020")-a)-F(".0015")
+            assert loss*N*H >= target
+            scaled = (Y-F(target, N*H)-T)/(U-T)
+            print(count, arbitrary, ceiling, float(z), target, float(scaled))
 
 
 def errors():
@@ -198,7 +238,7 @@ def errors():
     assert 1/exp_lower(2*N*F(100, 2720)**2) < F(".00449")
     # Include the two fixed alternative policies, see alternative.md.
     err = sum(map(F, (".00105", ".00132", ".01867", ".00010",
-                      ".000021", ".00449", ".001411", ".009369")))+4*F(".00236")
+                      ".001909", ".000021", ".00449", ".001411", ".009369")))+4*F(".00236")
     print("Joint error below", float(err))
     assert err < F(".05")
 
@@ -210,5 +250,6 @@ if __name__ == "__main__":
     edge()
     budgets()
     transfer()
-    window()
+    decisions()
+    joint()
     errors()

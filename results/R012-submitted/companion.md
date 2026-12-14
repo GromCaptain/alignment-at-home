@@ -4,7 +4,7 @@
 
 **Yes, under an additional check on the calibration scores.** Sort the 1,500 converted honest scores in ascending order. Does every value appearing at zero-based positions 1199 through 1499 occur at most ten times in the **whole** array? A yes or no is enough. We do not have this answer. In particular, the first of those values can have copies further down the array.
 
-If the answer is yes and the two rows share the model below, using submitted tests in the original correctness alarm costs at least **181,000 credited passes in ten million honest D20 slots** under a 95% procedure. This takes the reconstructed scaled usefulness from 83.41% to at most **77.79%**. The earlier [shutdown-count test](README.md#what-the-missing-count-would-tell-us) allows arbitrary ties. Choose the procedure before seeing the sample outcomes. Neither test recovers a historical count.
+If the answer is yes and the two rows share the model below, using submitted tests in the original correctness alarm costs at least **181,000 credited passes in ten million honest D20 slots** under a 95% procedure. This takes the reconstructed scaled usefulness from 83.41% to at most **77.79%**. The earlier [shutdown-count test](README.md#what-the-missing-count-would-tell-us) allows arbitrary ties. The [new joint procedure](joint.md) allows both summaries to inform a single decision and strengthens the shutdown-count result. None of these tests recovers a historical count.
 
 | Fixed update on D20 | Limit on realized scaled usefulness at the reconstructed totals |
 | --- | ---: |
@@ -156,7 +156,7 @@ Use [conditional range and bounded-variable Chernoff inequalities](proof.md#erro
 | [Two alternative-policy errors](alternative.md#why-the-bounds-need-no-shutdown-count) | 0.010780 |
 | **Sum** | **0.045871** |
 
-Each slot charge uses $\exp(-2\cdot10^7\cdot0.00055^2)$ and the window uses $\exp(-4000(100/2720)^2)$. The table does not also cover selecting whichever of this and the [earlier shutdown-count test](proof.md) looks stronger after seeing both results.
+Each slot charge uses $\exp(-2\cdot10^7\cdot0.00055^2)$ and the window uses $\exp(-4000(100/2720)^2)$. The table does not also cover selecting whichever of this and the [earlier shutdown-count test](proof.md) looks stronger after seeing both results. To combine available evidence, use the [rederived shutdown rows](joint.md#one-set-of-errors) with joint error below 0.047780.
 
 ## How both points can agree with zero loss
 
