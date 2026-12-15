@@ -112,4 +112,9 @@ These primary sources provide context; listing them does not claim a complete li
 - Greenblatt et al., *AI Control: Improving Safety Despite Intentional Subversion*, ICML 2024: https://proceedings.mlr.press/v235/greenblatt24a.html . Safety protocols evaluated with an untrusted model in a specified setting.
 - Demski and Garrabrant, *Embedded Agency*: https://arxiv.org/abs/1902.09469 . A foundational formulation covering embedded world models, delegation, and alignment of subsystems; not an adopted solution or a completed project result.
 
+### External problems and formal results
+
+- [Math for AI Safety (MAIS)](https://github.com/Math-for-AI-Safety/MAIS) publishes [open problems](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/README.md) with a proposed safety application. Check the agenda and recent issues for corrections, partial answers and competing solutions. Cite the document's authors, permanent ID and revision. Follow the [contribution guide](https://github.com/Math-for-AI-Safety/MAIS/blob/main/CONTRIBUTING.md) on early coordination.
+- The [AI Safety Formalization Atlas](https://github.com/mbrcic/ai-safety-formalization-atlas) indexes Lean statements, proofs and counterexamples. For example, compare [R003](formal/AlignmentAtHome/R003.lean) with [the Atlas observation criterion](https://github.com/mbrcic/ai-safety-formalization-atlas/blob/ca10214457867551a151f0f3808b830a74b06ddd/AISafetyAtlas/Knowledge.lean#L160-L174) by restricting histories to feasible ones. The [MAIS checks](https://github.com/mbrcic/ai-safety-formalization-atlas/blob/main/docs/status/mais-solutions.md) distinguish the submitted claim from the original question. Inspect the precise hypotheses and proof status before relying on a result.
+
 [STATUS.md](STATUS.md) records this project's reviewed findings separately from these external works. No global percentage of alignment solved is implied.
