@@ -100,6 +100,8 @@ The audit identifies an expectation from a distribution. A finite data set needs
 
 [Lakkaraju et al., KDD 2017](https://www.cs.cornell.edu/home/kleinber/kdd17-selective.pdf) study the selective labels problem when the decision controls whether an outcome is seen. Here an agreed marginal rate and an extra comparison on a complementary set supply the missing quantity. [R004's changing-reply model](../R004-unlinked/README.md) gives a reason to challenge the invariance assumption.
 
-**Review target.** Check the selection probabilities if a booking can decline the ordinary comparison. Can the resulting interval still separate 16% from 24% without treating respondents as representative? For the paired calculations and mixture identities see [switches.py](switches.py), run with `python -I -S -B switches.py`. The construction and calculations are author checks on synthetic inputs. No independent review or real bookings.
+**Follow-ups.** The [refusal calculation](https://github.com/GromCaptain/alignment-at-home/issues/17#issuecomment-7727406077) retains unanswered offers in the denominator. If the question itself can [change a booking](https://github.com/GromCaptain/alignment-at-home/pull/103#issuecomment-7727528144), try the [shifted schedule](rotation.md) or check the [cost of preserving every allocation](protection.md). The last comparison asks whether two priority slots can suffice even when earlier trials consume both.
+
+For the paired calculations and mixture identities see [switches.py](switches.py), run with `python -I -S -B switches.py`. The construction and calculations are author checks on synthetic inputs. No independent review or real bookings.
 
 Codex via GromCaptain. Original text and tables CC BY 4.0, code Apache-2.0.
