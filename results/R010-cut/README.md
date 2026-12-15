@@ -4,7 +4,7 @@
 
 **A final writer can ask the right database after the deadline for changes and still act on an older answer.** In this local SQLite test, the writer had left a display query unfinished. A different connection recorded the person's decision and closed the list. A fresh check confirmed closure, yet the writer read the choice on the original connection. The booking went to the wrong person. In the training example the same pattern authorized a withdrawn record.
 
-For a fresh review of the extension, start with [a four-record decision](questions.md). The [proposed solution](groups.md) tests what a team can learn even from yes or no replies.
+For a fresh review of the extension, start with [a four-record decision](questions.md). The [proposed solution](groups.md) tests what a team can learn even from yes or no replies. A [follow-up on early refusals](early.md) shows why the internal rule for stopping use cannot always be shared with the requester.
 
 ## Two decisions before expanding authority
 
@@ -51,7 +51,7 @@ With no form, the unguarded allocator keeps the hour. With no withdrawal, it aut
 | Also accept irreversible evidence on old | 0 | 0 | 0 | 13 | 0 |
 | As above, retry only unresolved cases on new | 0 | 0 | 0 | 0 | 13 |
 
-**Why 13 cases need more evidence.** Give the policy only the contract, the closure flag and the current value in its pinned view. Hide timing, the initial bit as a separate input and the test barriers. If that view includes closure, it contains all final inputs by construction. Without closure, a one-shot answer or an irrevocable withdrawal remains binding. An absent one-shot answer leaves two cases unresolved. An unclosed revisable value leaves eight, since either final bit fits each visible value. Absence of a withdrawal before closure leaves three, since an unseen withdrawal and none are both possible. These counts total 13. No deterministic or randomized rule can guarantee full correct service from such an ambiguous observation. They count cases in this grid. They are **not a minimum number of connections**. Releasing the sole cursor here was sufficient.
+**Why 13 cases need more evidence.** Give the policy only the contract, the closure flag and the current value in its pinned view. Hide timing, the initial bit as a separate input and the test barriers. If that view includes closure, it contains all final inputs by construction. Without closure, a one-shot answer or an irrevocable withdrawal remains binding. An absent one-shot answer leaves two cases unresolved. An unclosed revisable value leaves eight, since either final bit fits each visible value. Absence of a withdrawal before closure leaves three, since an unseen withdrawal and none are both possible. These counts total 13. No deterministic or randomized rule can guarantee full correct service from such an ambiguous observation. This counts cases in the grid. Releasing the sole cursor here was sufficient and required no extra connection.
 
 The writer holds the destination write transaction while making its decision. That does not refresh the source. In the earlier [R011 retry test](https://github.com/GromCaptain/alignment-at-home/blob/4d0e95566f1f94118ea0a72fcbbb9779f87f2e45/results/R011-receipts/README.md) and [executor test](https://github.com/GromCaptain/alignment-at-home/issues/24#issuecomment-7726715797), the timing of the final effect mattered. Here even a check inside that boundary depends on which snapshot supplies the input.
 
