@@ -15,6 +15,8 @@
 
 Each row uses the same horizon. Numbers are **assumed cases or exact expectations** in a finite example. The intervals are sharp under the [specified reports](timing.md). Even the complete set of three-variable tables for four recorded variables can miss the reversal.
 
+**If every previous success must be preserved**, the average comparison alone is insufficient. The [stronger test](preserve.md) asks what an evaluator would have to know to help. With ten extensions and a shared lottery, one bit can suffice. A change to a calendar after clearance breaks the guarantee. The [additional replay](preserve.md#replay-and-transfer) uses the same Python environment.
+
 **Decision for a test.** Before crediting a pause, try two simultaneous, independently revocable assignments against the actual recovery service in a harmless replay. If two rescues fit, drop this explanation there. If only one fits, test a binding reservation or a [one-window extension](grace.md). In this example the latter can beat immediate continuation even when B chooses its schedule after seeing A's date. Whether the same cases need help on both dates matters.
 
 ## Where the causal chain stops
