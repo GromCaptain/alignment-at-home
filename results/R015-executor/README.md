@@ -4,7 +4,7 @@
 
 **One serial receipt writer is compatible with both outcomes.** In a local CPython 3.12.2 thread pool, two bookings were pending when a single shutdown call began. While the first cancellation receipt was being prepared, the worker could finish the other booking. The same issuer could also cancel both before writing either receipt. What matters for a pause is whether each intervention takes effect before that job's last reversible step.
 
-The [previous exercise](https://github.com/GromCaptain/alignment-at-home/blob/5743f2ee797b3f42e89ce562ad7c4c4cd75d1492/results/R015-pause/grace.md) lets a shared desk rescue one job per round and lets A buy time by waiting while B goes first. This replay tests one possible reason for that limit. The [companion calculation](amend.md) tests what A can guarantee if permission to wait has to be fixed before B changes a schedule. Neither test establishes that a real institution has this authority.
+The [previous exercise](https://github.com/GromCaptain/alignment-at-home/blob/5743f2ee797b3f42e89ce562ad7c4c4cd75d1492/results/R015-pause/grace.md) lets a shared desk rescue one job per round and lets A buy time by waiting while B goes first. This replay tests one possible reason for that limit. The [companion calculation](amend.md) tests what A can guarantee if permission to wait has to be fixed before B changes a schedule. The [whole-job exchange](transfer.md) allows a change in who needs help at both sites. None of these tests establishes that a real institution has this authority.
 
 ## Two pending withdrawals
 
@@ -56,7 +56,7 @@ Here C invalidates an old grant. It cannot undo P. In the last row only the new 
 
 ## Replay and limits
 
-Run in this directory with CPython 3.12.2, standard library only. All inputs are in the three files. Events set the order. The ten-second timeouts fail a stalled check. No network, external data, real bookings or upstream tests are needed.
+Run in this directory with CPython 3.12.2, standard library only. All inputs are in the scripts. Events set the order. The ten-second timeouts fail a stalled check. No network, external data, real bookings or upstream tests are needed. The additional [whole-job replay](transfer.md#replay-and-transfer-limits) has its own command and output.
 
 ```sh
 python -I -S -B queue_check.py

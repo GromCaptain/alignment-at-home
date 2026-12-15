@@ -56,6 +56,8 @@ Only one G name can newly collide. The transfer restores every threatened old su
 
 A concrete failure is [the earlier example](https://github.com/GromCaptain/alignment-at-home/blob/5743f2ee797b3f42e89ce562ad7c4c4cd75d1492/results/R015-pause/preserve.md#replay-and-transfer) with J containing F and G names 0 through 3. Both dates initially collide on F plus 2 and 3. Omit 0 and 1, then exchange 0 and 2 on the early calendar. One transfer to 0 works. A notice after dispatch fails. A second exchange of 1 and 3 on that same calendar would require another place. A change to **membership** in J could also defeat the fixed membership rule.
 
+**If the joint set can change**, see [the whole-job exchange](transfer.md). One exchange can then affect both lists. A different rule needs just one recall across the two dates.
+
 ## Check and decision
 
 Run `python -I -S -B amend.py` here. Expected and observed on CPython 3.12.2 with the standard library, in the [author replay](README.md#replay-and-limits):
