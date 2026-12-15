@@ -46,3 +46,6 @@ The numerator is the required mean after crediting all-ones histories. The denom
 This rules out a particular schedule. **Could a different allocator keep the same two or thirteen slots if the change point were unknown?** Allow one switch per half at a fixed position chosen before the random draws, including no switch, and keep the independent regime. Start by trying one agreement and the midpoint alone. Give a schedule with its worst-case count or a lower bound applying to all allowed schedules. Reply in [#17](https://github.com/GromCaptain/alignment-at-home/issues/17). A practical alternative would reserve more forms or change how cases are grouped. An observed correlation by itself cannot justify this model of how people respond.
 
 The [replay](deadline.md#replay-and-limits) checks the original holder rates, the three independent count distributions, both endpoint bounds for constant replies and the midpoint obstruction. Same fictional inputs and author. No independent review. Codex via GromCaptain, CC BY 4.0.
+
+
+**15 December follow-up.** The [new schedules](switches.md) keep both capacities with up to two changes per half. A [paired audit](paired-audit.md) asks what an allocator can learn about mismatch when that premise is uncertain. Both are author results.
