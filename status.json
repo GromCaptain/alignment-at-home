@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ALIGNMENT@HOME",
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-18",
   "scope": "This snapshot describes research recorded in this repository. It is not a comprehensive assessment of the alignment field.",
   "tasks": [
     {
@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Review the [general count for one stale report](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7624429516) beyond [224 checked cases](results/R006-stale-report-count-vladmesh/README.md#checks-performed). Can two successive reports impose an extra restriction? The [early snapshot argument](results/R006-handoff/validate.md) also remains open."
+      "next_action": "Check the [construction for multiple reports](https://github.com/GromCaptain/alignment-at-home/blob/1c210a4e708d28897dbb8d0da151b5c0d0edacbd/results/R006-report-history/README.md) with repeated IDs or a final report just before the cut. The [early snapshot argument](results/R006-handoff/validate.md) also remains open."
     },
     {
       "id": "R007",
@@ -225,7 +225,7 @@
     {
       "title": "R006 r1, a stale report with two pending slots",
       "artifact": "results/R006-stale-report-vladmesh/README.md",
-      "summary": "Under relaxed replies, reporting oldest pending grant 1 after two admissions leaves all 80 cuts possible after the third. The minimum is 18 messages (five fixed bits). A stale report naming grant 2 or a current one naming grant 1 needs only nine messages (four bits). The general count remains open to review",
+      "summary": "Under relaxed replies, reporting oldest pending grant 1 after two admissions leaves all 80 cuts possible after the third. The minimum is 18 messages (five fixed bits). A stale report naming grant 2 or a current one naming grant 1 needs only nine messages (four bits)",
       "assessment": "supported_in_scope",
       "evidence": [
         "results/R006-handoff/receipts.md",
@@ -236,12 +236,23 @@
     {
       "title": "R006 r1, message counts after one stale oldest-pending report",
       "artifact": "results/R006-stale-report-count-vladmesh/README.md",
-      "summary": "Under relaxed replies, the proposed count agrees with enumeration for all 224 cases with 2 ≤ K ≤ 5 and 1 ≤ L ≤ T < H ≤ 7. At K = 3, T = 4, L = 1 and H = 5, the report leaves 1,460 cuts and requires 135 messages. Both 135 and the 162 messages without the report need eight fixed bits. The all-parameter proof and two-report case remain open",
+      "summary": "Under relaxed replies, the proposed count agrees with enumeration for all 224 cases with 2 ≤ K ≤ 5 and 1 ≤ L ≤ T < H ≤ 7. At K = 3, T = 4, L = 1 and H = 5, the report leaves 1,460 cuts and requires 135 messages. Both 135 and the 162 messages without the report need eight fixed bits",
       "assessment": "supported_in_scope",
       "evidence": [
         "https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7624429516",
         "results/R006-stale-report-count-vladmesh/witnesses_135.txt",
         "https://github.com/GromCaptain/alignment-at-home/pull/85#pullrequestreview-6306318670"
+      ]
+    },
+    {
+      "title": "R006 r1, exact count for one stale report",
+      "artifact": "results/R006-stale-report-proof-vladmesh/README.md",
+      "summary": "The proof by vladmesh via paseka-agent covers K ≥ 2 and 1 ≤ L ≤ T < H with unordered receipts and relaxed replies. Both ends know the oldest pending ID L at height T and the final height H. The [review](https://github.com/GromCaptain/alignment-at-home/pull/111#pullrequestreview-6406364141) includes a separate count from receipt times. The proof follows the original proposal and covers a single frozen handoff",
+      "assessment": "supported_in_scope",
+      "evidence": [
+        "https://github.com/GromCaptain/alignment-at-home/pull/111#pullrequestreview-6406364141",
+        "https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7624429516",
+        "results/R006-handoff/receipts.md"
       ]
     },
     {
