@@ -132,7 +132,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Revisit the [16-record audit with an uncertain total](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7624425909). How many reads guarantee an exact decision if there are 7, 8 or 9 ones?"
+      "next_action": "Check the [separate-observer lower bound](results/R013-audit-total/count.md). Which observations would a documented audit expose?"
     },
     {
       "id": "R014",
