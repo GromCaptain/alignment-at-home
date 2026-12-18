@@ -41,6 +41,12 @@ At 280 neither option is as cheap.
 [Fresh questions](questions.md) · [Finite proof and checks](bounds.md) ·
 [How little noise can matter?](limit.md) · [Replay](check.py)
 
+**If recipients see their own answers instead.** With no timing
+information, protecting selection based on any one final answer costs
+269.35 reads on the clean table. Two cost 331.56, three cost 372.98
+and four cost 381. See the [separate proof and source check](answers.md)
+and run `python -I -S -B answers.py` for the exact certificates.
+
 ## What is promised
 
 Use the [R008 inspection contract](../R008-transfer/unknown.md) with
