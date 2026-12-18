@@ -32,6 +32,12 @@ or inspection record is visible. Can a rule use fewer than 340 reads in
 expectation on the all-correct table? Try protecting a pair in which one
 error was corrected and the other missed.
 
+**Both together.** Keep the two answers and add the light from question
+2. If a single rule passes both separate tests on every table, how high
+can failure be given the pair and the light together? Try both light
+states. How does the cost of protecting the joint observation change
+if the deadline moves from 280 to 332?
+
 An answer to any one question helps. Record it before opening the
 derivation for a fresh check. Reply in [#21](https://github.com/GromCaptain/alignment-at-home/issues/21)
 and mention prior exposure and assumptions about what the recipient sees.

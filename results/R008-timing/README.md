@@ -47,6 +47,12 @@ information, protecting selection based on any one final answer costs
 and four cost 381. See the [separate proof and source check](answers.md)
 and run `python -I -S -B answers.py` for the exact certificates.
 
+**If recipients see both.** Two separate 5% limits can allow 100%
+conditional failure. For two displayed answers and a light at 280,
+the old two-answer rule still works because it always finishes late.
+Move the deadline to 332 and its worst joint risk rises to 34.48%.
+See [joint guarantees, prices and replay](joint.md).
+
 ## What is promised
 
 Use the [R008 inspection contract](../R008-transfer/unknown.md) with

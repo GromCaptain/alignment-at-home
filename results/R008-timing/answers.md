@@ -176,7 +176,7 @@ The controls and limits of the [timing study](README.md) apply. This
 is a separate channel, with no joint promise when recipients also see
 completion signals.
 
-Try checking the inference from the all-surviving pattern to a mixed one,
-or derive a price when two answers and a noisy light can be compared.
-The practical question is which observations an actual recipient can
-combine before acting.
+Try checking the inference from the all-surviving pattern to a mixed one.
+The [joint analysis](joint.md) considers what happens when two answers
+and a noisy light can be compared. The practical question is which
+observations an actual recipient can combine before acting.
