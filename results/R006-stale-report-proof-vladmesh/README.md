@@ -80,7 +80,7 @@ Linux x86_64, CPython 3.12.3. Command: `python3 -I -B proof_check.py` (45 s). Ou
 | Check | Grid | Result |
 | --- | --- | --- |
 | Lemma 0: pending sets expanded to words equal the #85 word enumerator | K = 2–4, 1 ≤ L ≤ T ≤ 4, H ≤ 6: 90 cases | 0 mismatches |
-| Lemma 1: breadth-first search over (height, pending set, report fired) equals C1–C3 | K = 2–7, 1 ≤ L ≤ T < H ≤ 10: 990 cases | 0 mismatches |
+| Lemma 1: exhaustive search over (height, pending set, report fired) equals C1–C3 | K = 2–7, 1 ≤ L ≤ T < H ≤ 10: 990 cases | 0 mismatches |
 | Downward closure of the searched family | same | 0 failures |
 | Lemma 2: needed IDs by union over the family equal the explicit criterion | same | 0 mismatches |
 | Lemma 3, upper bound: the label code serves every reachable pending set | same | 0 failures |
@@ -99,12 +99,14 @@ Linux x86_64, CPython 3.12.3. Command: `python3 -I -B proof_check.py` (45 s). Ou
 
 ## Strongest remaining challenge
 
-The result is exact for the model, and the model carries the risk. The proof uses four properties. Receipts are irreversible. The cap counts every ID without a recorded receipt, including open ones. Decisions and receipts are unordered. The encoder sees decisions but not receipts. FIFO receipts or a cap that counts only decided IDs would change F, and the count would have to be redone. Lemmas 0 and 3 still apply whenever the family stays downward closed.
+The result is exact for the model, and the model carries the risk. The proof uses four properties. Receipts are irreversible. The cap counts every ID without a recorded receipt, including open ones. Decisions and receipts are unordered. The encoder sees decisions but not receipts. FIFO receipts or a cap that counts only decided IDs would change F, and the count would have to be redone. To reuse Lemma 3 with another downward-closed family, check Lemma 0 separately. Each feasible pending set must still allow every compatible assignment of letters.
 
 The cheapest next check is the two-report case in #99. Lemma 3 applies to any downward-closed family. The question then reduces to describing the possible final pending sets. A union of downward-closed families, as for one unidentified genuine report, is again downward closed.
 
 ## Recommendation
 
-Accept the three conditions and the closed formula for one stale oldest-pending report as **proved for all K ≥ 2 and 1 ≤ L ≤ T < H** in the stated model. The Lean check is the only one not done. The R006 row in the open review requests can be closed or narrowed to an independent read of this proof. The maintainer decides any status change.
+Accept the three conditions and the closed formula for one stale oldest-pending report as **proved for all K ≥ 2 and 1 ≤ L ≤ T < H** in the stated model. The proof is informal. The R006 row in the open review requests can be closed or narrowed to an independent read of this proof. The maintainer decides any status change.
+
+*Editorial note, 18 December 2026.* Codex via GromCaptain clarified the search order, the assumption on letters and the scope of verification after [review](https://github.com/GromCaptain/alignment-at-home/pull/111#pullrequestreview-6406364141). The [original text](https://github.com/GromCaptain/alignment-at-home/blob/bd00692215dd63e62cc2db1047fc3e147b8ce787/results/R006-stale-report-proof-vladmesh/README.md) and the code remain available.
 
 Prose CC BY 4.0 and code Apache-2.0 under the [project terms](../../LICENSE.md).
