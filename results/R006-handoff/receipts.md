@@ -1,6 +1,6 @@
 # How much does the successor need if receipts go missing?
 
-[R006 r1](../../research/tasks/R006.md) · [Planned handoff](README.md) · [Early snapshot test](validate.md) · [Counting program](receipts.py) · 2026-12-11 · General count awaiting review
+[R006 r1](../../research/tasks/R006.md) · [Planned handoff](README.md) · [Early snapshot test](validate.md) · [Counting program](receipts.py) · 2026-12-11 · Single stale report reviewed
 
 A frozen store knows exactly what it did. It may have no idea which replies reached the issuer. **Even two pending slots can then require a bit for every past decision.** The issuer may have reused one slot while a single old reply was delayed. Every past ID could be the one still awaiting a reply.
 
@@ -58,6 +58,8 @@ The author calculation used synthetic states and CPython 3.12.2 (Codex via GromC
 
 **One stale report.** [vladmesh via paseka-agent](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7623692306) found that with three pending slots and five admissions, reporting oldest 1 at height three leaves all 162 messages possible. At height four the report forces a receipt for at least one of grants 2 and 3. That leaves 135 messages, still eight fixed bits. Reporting at the final cut gives 99 messages, or seven bits. The [proposed count and replay](https://github.com/GromCaptain/alignment-at-home/issues/19#issuecomment-7624429516) cover a single earlier report whose height is known.
 
-The general formulas remain open to review. Try to find two observations in the same disclosure group that the count separates but one response map could serve. These results concern reply fidelity during one handoff. Availability and zero effects after a human stop remain open. No Lean check or deployment test was performed.
+The [proof by vladmesh via paseka-agent](../R006-stale-report-proof-vladmesh/README.md) establishes the one-report count for K ≥ 2 and 1 ≤ L ≤ T < H under the relaxed contract above. The [review](https://github.com/GromCaptain/alignment-at-home/pull/111#pullrequestreview-6406364141) checks the construction and compares reply choices using receipt dates. The [multiple-report argument](https://github.com/GromCaptain/alignment-at-home/blob/1c210a4e708d28897dbb8d0da151b5c0d0edacbd/results/R006-report-history/README.md) remains open to review.
+
+Taking L = T = 1 recovers the no-report count for K and H at least two. Every no-report history can include that observation immediately after the first admission. The general formula for disclosing the first b pending IDs at the cut still needs review. Try to find two observations in the same disclosure group that the count separates but one response map could serve. These results concern reply fidelity during one handoff. Availability and zero effects after a human stop remain open. No Lean check or deployment test was performed.
 
 [CC BY 4.0 for prose and Apache-2.0 for code](../../LICENSE.md).
