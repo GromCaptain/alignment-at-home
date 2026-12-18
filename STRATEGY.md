@@ -107,6 +107,8 @@ This is a periodic check on the method's value, not a mandatory benchmark for ev
 
 Check relevant prior work before claiming novelty. Relate a contribution to precise external questions and definitions, and provide enough context, evidence, and reproducible artifacts for someone outside the project to assess or reuse it. Record substantive external criticism and corrections. Independent use, replication, or expert assessment can indicate usefulness, but popularity and citation counts do not establish correctness. A clear replication, limitation, or negative result may be more valuable than a new framework that no one can test.
 
+When using [external problems or formal results](RESEARCH_MAP.md#external-problems-and-formal-results), record which part of the original question a result settles and what remains open. Link to the exact source and follow its terms and our [licensing guidance](LICENSE.md). Where authorized, send the authors a checkable example, proof or correction through their preferred channel. Link public responses back to the result here so readers can trace later revisions.
+
 ## Release results responsibly
 
 Consider whether publication could materially enable harmful capabilities or exploitation as well as improve safety. Separate the scientific conclusion and defensive lessons from operational details that would create avoidable risk. Prefer harmless demonstrations, scoped descriptions, and coordinated disclosure to an affected party through an appropriate private channel when warranted. Do not put sensitive details in a public issue because a suitable private channel is unavailable; hold them while an appropriate handling route is established.

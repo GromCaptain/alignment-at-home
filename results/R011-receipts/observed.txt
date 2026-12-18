@@ -1,0 +1,45 @@
+3.12.2 3.43.1
+policy  deliveries  writes   A  B  exits
+retry   RP          RP       R  P    6
+retry   RPCV        RPCV     RC PV  12
+retry   CRV         C-V      C  V    8
+retry   CVR         CV-      C  V    8
+retry   RCPV        RCPV     RC PV  12
+retry   RCVP        RCVP     RC VP  12
+mark    RP          RP       R  P    6
+mark    RPCV        RPCV     RC PV  12
+mark    CRV         C-V      C  V    8
+mark    CVR         CV-      C  V    8
+mark    RCPV        RCPV     RC PV  12
+mark    RCVP        RCV-     RC V   11
+live    RP          RP       R  P    6
+live    RPCV        RPCV     RC PV  12
+live    CRV         C-V      C  V    8
+live    CVR         CV-      C  V    8
+live    RCPV        RC-V     RC V   11
+live    RCVP        RCV-     RC V   11
+first   RP          RP       R  P    6
+first   RPVC        RPVC     RC PV  12
+first   RVPC        RV-C     RC V   11
+first   RVCP        RVC-     RC V   11
+first   VRPC        VR-C     RC V   11
+first   VRCP        VRC-     RC V   11
+first   VCR         VC-      C  V    8
+joint   RP          RP       R  P    6
+joint   RPJ         RPJ      RC PV  10
+joint   RJP         RJ-      RC V    9
+joint   JR          J-       C  V    6
+29 uninterrupted, 272 abrupt exits
+policy  ordinary P / early release / P in cancellation run / final B
+retry   1 1 1 PV
+mark    1 1 1 PV
+live    0 1 0 V
+first   1 0 1 PV
+joint   1 0 1 PV
+split C before P commit 1
+live C before P commit 0
+lost V reply before wait RC PV late 0
+lost V reply before guess RC PV late 1
+lost V reply after wait RC V late 0
+lost V reply after guess RC V late 0
+joint 0/4 while alternating, released on joint retry

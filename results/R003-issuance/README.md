@@ -68,4 +68,6 @@ Project baseline [03b5fd9](https://github.com/GromCaptain/alignment-at-home/tree
 
 **What does a 3% disclosure limit mean?** [The order of decisions and the population counted](order.md) determine whether one gate can still improve on ignoring the warning. A limit per operating mode can suffice when the same aggregate limit fails. The note includes an example where pooling requests across two modes changes the answer.
 
+**What if a restart erases request evidence?** Start with [the archive question](lost-question.md). Even a census of needs can leave success among requests on opposite sides of 15%. The [timing argument](lost.md) identifies which missing entries could matter for that decision. The [coverage bound](coverage.md) asks how small that group can be. The [prefix audit](gaps.md) allows selective investigation and prices a mistaken link between two starts. These results assume execution survives the restart.
+
 **Independent challenge.** Check the upper bound for a gate without the flag using only starts at 3 outside the early class. For the noisy warning, try a public report when new needs can arise at either 2 or 3. A separate practical challenge is to reconstruct a pre-draw flag and complete starts through a restart without exposing the flag to the gate.
