@@ -86,7 +86,7 @@ Run `python -I -S -B -W error linked.py` here with assertions enabled. [The prog
 | One private bit | 112 | 224 | 0 | 1/9 |
 | Three private messages | 0 | 224 | 0 | 0 |
 
-Counts of distinct logs have no probability weighting. The lower bounds over arbitrary rules are by hand. The program checks constructions and particular failures. A useful challenge is to drop the fixed marginal laws in the one-bit problem while retaining equal likelihood for each individual release. Can one bit then protect every pair while supplying five records?
+Counts of distinct logs have no probability weighting. The lower bounds over arbitrary rules are by hand. The program checks constructions and particular failures. A [follow-up on changing the rules](redesign.md) allows both marginal laws to change when the combined release preserves relative odds. With the weaker promise of keeping each pair possible, it settles the case where one steward retains the plane rule.
 
 The premise most in need of a systems check is that both stewards use one complete, unchanging source and the observer sees only the specified outputs. The [earlier writer experiment](README.md) shows why even a source queried at the end might be stale. No live data, model training, authorization enforcement or estimate of real harm enters this calculation.
 
