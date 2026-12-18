@@ -1,6 +1,6 @@
 # Research map
 
-**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-12-14.
+**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-12-18.
 
 The purpose of this map is to explain how a small result could contribute to a larger alignment question. An area marked as unassessed here is not being declared empty, neglected, or globally unsolved in every formulation.
 
@@ -8,7 +8,7 @@ See the [portfolio review](#portfolio-review) for the reasoning behind R012–R0
 
 | Area | Broader question | Current connection | Coverage in this repository |
 | --- | --- | --- | --- |
-| Oversight and measurement | Does an evaluation measure the event required by its safety claim? | [R001](research/tasks/R001.md): a frozen scorer's event-to-label contract | [One audit awaiting review](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672). [R007](research/tasks/R007.md) finds that changing who decides can reverse audit priority in a replay. |
+| Oversight and measurement | Does an evaluation measure the event required by its safety claim? | [R001](research/tasks/R001.md): a frozen scorer's event-to-label contract | The [score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) and [transcript checks](results/R001-transcript/README.md) await review. [R007](research/tasks/R007.md) finds that changing who decides can reverse audit priority in a replay. |
 | Corrigibility and human control | Which conditions enable meaningful human correction, including under strategic behavior? | [R003](research/tasks/R003.md) studies strategic decomposition. [R002](research/tasks/R002.md) checks policy transfer. | [R011](research/tasks/R011.md) tests recovery. R003 has a [checked obstruction](formal/challenges/R003/README.md) and a [reviewed two-slot criterion](results/R003-review-vladmesh/README.md). R002 has [exact](results/R002-exact/README.md) and [approximation](results/R002-continuation/README.md) audits with an [internal recheck](results/R002-review/README.md) awaiting external review. |
 | Objectives and generalization | When do intended objectives and behavior persist outside the original setting? | [R005](research/tasks/R005.md) · What makes a learned proxy fail under change? | [Small-network tests of joint cue changes](results/R008-monitor/dose.md) await review. |
 | Human values and decision authority | How should plural interests, value uncertainty, changing preferences, and legitimate disagreement inform system objectives and decisions? | [R004](research/tasks/R004.md) · Whose correction should count? | The [shared hour](results/R004-appeal/README.md) and [deadline test](results/R004-appeal/questions.md) separate a negotiated right from the ability to honor it. Author checks only. |
@@ -73,7 +73,11 @@ The gaps and original triggers below come from the 11 December review. The [curr
 - **Collective legitimacy and empirical institutions.** A two-person mandate and a two-developer response leave cross-community authority, distribution of harms and real compliance uncertain. Extend R004 or R015 when a documented case can discriminate between procedures. Avoid inferring social consent from synthetic preferences.
 - **Value of distributed research.** R007 tests review with cheap labels. The [replication comparison](research/TASKS.md#compare-research-methods-on-real-work) tests whether collaboration helps on actual project work. Defer a general leaderboard and large compute campaigns until useful corrections can be independently scored at tolerable cost.
 
-Revisit these choices after the first independent check of the joint test, a two-writer trace, or access to the original R012 inputs. Record what changed, the strongest competing explanation and the next decision.
+**13 December 2026.** The [first two-writer trace](results/R011-receipts/README.md) separates preventing a new publication from withdrawing an existing confirmation. With [alternating availability](results/R011-receipts/outages.md), waiting for the recipient before releasing a place avoids a stale display but can delay release itself. If a reader can still forward a copy, the display is too early a boundary. In a separate [four-reader model](results/R011-receipts/copies.md), reporting only pending work loses information needed to choose whom to contact.
+
+**14 December 2026.** The [reader experiment](results/R011-receipts/inflight.md) found that an empty inbox can safely accept a stop yet give the wrong answer about registration. With two bits available at handoff, fixed contacts met every ordinary deadline in the test. A one-bit alternative needs more information at the sender and can delay service. Prefer the simpler plan unless a real handoff budget binds. These are author checks.
+
+The [Celery source audit](results/R011-receipts/celery.md) points to a different obstacle. A worker can report a revocation while an already active task can still publish. Check a harmless application write against the actual worker lifecycle before extending the model. If the application already orders the write against a durable stop, redirect attention to coverage and retention of that stop. Revisit priorities after that test, independent review or access to the original R012 inputs.
 
 ## Decisions that connect the questions
 
