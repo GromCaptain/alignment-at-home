@@ -1,0 +1,18 @@
+R006 r1 one stale report: lemma checks
+Python 3.12.3 x86_64
+lemma 0 (pending sets -> words = #85 enumerator): cases 90, mismatches 0
+grid K = 2..7, 1 <= L <= T < H <= 10: cases 990
+lemma 1 (search = C1-C3): mismatches 0
+downward closure of the family: failures 0
+lemma 2 (needed IDs = explicit criterion): mismatches 0
+lemma 3 upper bound (label code serves every cut): failures 0
+lemma 3 lower bound (labels pairwise incompatible, H <= 7): cases 336, failures 0
+count of labels = closed sum: mismatches 0
+corollary (stale count <= no-report count): failures 0
+largest count on the grid: 56796 at (K, T, L, H) = (7, 1, 1, 10)
+spot values 135, 162, 69, 18, 27 and no-report 18, 69, 162: ok
+negative controls on K <= 5, H <= 8 (336 cases):
+  closed sum without the indicator [i < K - 2] differs in 69 cases
+  C2 with bound K - 1 instead of K - 2 differs in 69 cases
+  forbidding receipts between the report and admission T + 1 changes the family in 121 cases
+all checks passed in 45 s
