@@ -1,6 +1,6 @@
 # Can a private bit protect two approvals?
 
-[R010 r1 A](../../research/tasks/R010.md) · Exercise v1 · [Reply in #23](https://github.com/GromCaptain/alignment-at-home/issues/23)
+[R010 r1 A](../../research/tasks/R010.md) · Exercise v2 · [Reply in #23](https://github.com/GromCaptain/alignment-at-home/issues/23)
 
 Eight people each offer one fictional training record. Exactly two withdraw. Any pair e is possible. Two stewards know e and privately select four eligible records each. Both must answer. The team sees both lists and knows the rules. It has no other observations. Across both lists it must receive **exactly five distinct records**.
 
@@ -11,6 +11,7 @@ For each pair of lists the team might see, all three pairs among the remaining t
 1. Can the ratio between the largest and smallest of those three likelihoods stay at or below 1.07 for every output?
 2. Can both bit values have probability strictly above 1/3 for every e? Try allowing equality as well.
 3. Without either numerical restriction, is any such bit protocol possible?
+4. Retain the rules above with no numerical restriction on the message or the linked likelihoods. For every fixed withdrawn pair, require one steward to approve each of the six eligible IDs with probability 2/3. Can one bit suffice? If neither steward faces this requirement, how close together can their individual selection probabilities stay within each input?
 
 One argument on a restricted family helps. For a construction, give the joint probabilities for each input, explain how to generate both outputs with the bit and check each observer inference. For a lower bound, allow the same list at both bit values unless you explicitly restrict the question. Save your result and a case that could refute it before reading proposed answers.
 

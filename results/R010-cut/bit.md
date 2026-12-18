@@ -20,6 +20,8 @@ For example, approvals 4567 and 3567 leave 012 outside both lists. Under a 1.07 
 
 If limiting changes in odds matters, keep the [three-message construction](linked.md#how-much-information-must-survive) or forgo the fifth record. That construction achieves R = 1. A promise that every status outside the union remains uncertain is weaker. These bounds neither authorize the trial nor cover [retries](retry.md), changes of consent or timing signals.
 
+A [follow-up on selection probabilities](balance.md) asks what a bit would cost in unequal chances for eligible records. It also examines the case where one steward must give every eligible ID the same chance.
+
 ## Counting possible outputs
 
 Call B and C neighbors if they can appear together. They are then neighbors at every pair in their intersection. For a supported block D on either side let k(i) be the **opposite marginal weight** of its neighbors meeting D in D minus i. Write n(e,D) for the total opposite weight of neighbors at e. For D = e ∪ {i,j},
