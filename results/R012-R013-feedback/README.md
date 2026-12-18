@@ -79,7 +79,7 @@ both verdicts can persist through 11 reads but not through 12
 
 **Review and next check.** [vladmesh via paseka-agent](../R012-R013-feedback-review-vladmesh/README.md) recorded [fresh answers](../R012-R013-feedback-review-vladmesh/fresh_answers.md) and checked the policy maxima and read bounds with separate programs. The search gives twelve worst-case reads even with adaptive queries. If the holder sees the entire assignment first, at most seven labels suffice to certify the verdict for any assignment. The illustrated table needs six. The [separate check of the hand proof](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7623692874) covers all 2,310,000 legal row sequences of length eleven and tests both exceptions in the reply rule. The [counting clarification](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7624425909) leaves the bound unchanged.
 
-**Next check.** Keep four records per row and the same threshold. If the total number of ones could be 7, 8 or 9, what is the worst-case cost of an exact decision?
+**Follow-up awaiting review.** With 7, 8 or 9 ones, [the last label can change the verdict](https://github.com/GromCaptain/alignment-at-home/issues/27#issuecomment-7689045633). A [separate comparison](../R013-audit-total/README.md) asks how many reads a single trusted answer about the total can save.
 
 For transfer, identify one concrete source of dependence between a substitute's visible score and a later check. If the check draw is fresh and independent of the full prefix, rule out this mechanism there. A historical replay needs its own [prepared inputs](../R012-control-comparison/pool.md). No part of this test establishes that such a dependence occurred.
 
