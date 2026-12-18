@@ -9,10 +9,10 @@
       "title": "Scorer validity",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/1",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [negative-score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) against the pinned code and test whether a failed read is feasible under the stated environment."
+      "next_action": "Check the [original scorer events](results/R001-transcript/trace.md#link-one-return-code) after saving and reloading an inert sample with a prior failed attempt. Could the historical read fail with the marker present?"
     },
     {
       "id": "R002",
