@@ -109,10 +109,10 @@
       "title": "Recovery after partial effects",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/24",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Distinguish acknowledgement, containment and recovery in one interrupted update."
+      "next_action": "Check the [lost withdrawal reply](results/R011-receipts/outages.md#when-the-reply-is-missing) or test whether [two worker replies](results/R011-receipts/celery.md) exclude a late write by an active task."
     },
     {
       "id": "R012",
