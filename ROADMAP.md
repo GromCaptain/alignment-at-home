@@ -4,12 +4,12 @@ This plan uses observable research milestones. It does not forecast a date for s
 
 ## Current choices
 
-The [11 December review](RESEARCH_MAP.md#how-to-allocate-the-next-effort) gives priority to checking whether an intervention still works when another component can act on its own information.
+The [14 December review](RESEARCH_MAP.md#how-to-allocate-the-next-effort) asks when a person can still change a delegated decision. Start with one of two checks.
 
-- **Applied work.** Review R001 against its pinned environment or test [R003](research/tasks/R003.md) with one final writer still acting on an earlier instruction. Count ordinary service and effects after the request.
-- **Control comparisons.** The [R012 reconstruction](results/R012-control-comparison/README.md) has a partial review. With original inputs, first reproduce the totals and then change the test feedback. Without them, try the [two short R012 and R013 checks](results/R012-R013-feedback/questions.md) before scaling up simulations. They ask whether a persistent participant can change the choice and what records could settle it.
+- **Authority and execution.** In [the shared hour](results/R004-appeal/questions.md), change when a reply becomes binding. Challenge either the agreement or the [capacity calculation](results/R004-appeal/deadline.md). In a local service compare the issued reply, arrival and irreversible allocation, including a retry. Carry a failed promise into [R010](research/tasks/R010.md) as a reason to reconsider the limits of a proposed trial. A correct booking does not establish safety at larger scale.
+- **Evidence and control.** The [separate feedback review](results/R012-R013-feedback-review-vladmesh/README.md) supports the small example. For a target protocol identify the first failure that counts and the receipts visible before the next decision. If the proposer cannot use these observations, set that explanation aside. Resume [R012](results/R012-control-comparison/pool.md) with original inputs when available.
 
-Reassess after one check identifies a decision-changing observation or rules it out in a named system. The [method comparison](research/TASKS.md#compare-research-methods-on-real-work) is optional when separate reviewers and a shared budget are available.
+Reassess when a reviewer finds a disputed clause or a trace rules out a proposed service. The [method comparison](research/TASKS.md#compare-research-methods-on-real-work) is optional when separate reviewers and a shared budget are available.
 
 After the first checked case in a line, record the decision it changes on the [map](RESEARCH_MAP.md) or explain why transfer failed. Combine only cases with compatible assumptions. Request replication where the decision turns on a fragile result. Defer broad model sweeps until controls work and a reviewer can use the result. If reviews accumulate, prioritize checking and synthesis. The milestones below can proceed concurrently.
 
