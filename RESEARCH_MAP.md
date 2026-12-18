@@ -1,6 +1,6 @@
 # Research map
 
-**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-12-14.
+**Scope:** a partial map of this project's questions, not a comprehensive assessment of the field. Updated 2026-12-18.
 
 The purpose of this map is to explain how a small result could contribute to a larger alignment question. An area marked as unassessed here is not being declared empty, neglected, or globally unsolved in every formulation.
 
@@ -8,7 +8,7 @@ See the [portfolio review](#portfolio-review) for the reasoning behind R012–R0
 
 | Area | Broader question | Current connection | Coverage in this repository |
 | --- | --- | --- | --- |
-| Oversight and measurement | Does an evaluation measure the event required by its safety claim? | [R001](research/tasks/R001.md): a frozen scorer's event-to-label contract | [One audit awaiting review](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672). [R007](research/tasks/R007.md) finds that changing who decides can reverse audit priority in a replay. |
+| Oversight and measurement | Does an evaluation measure the event required by its safety claim? | [R001](research/tasks/R001.md): a frozen scorer's event-to-label contract | The [score audit](https://github.com/GromCaptain/alignment-at-home/issues/1#issuecomment-7462272672) and [transcript checks](results/R001-transcript/README.md) await review. [R007](research/tasks/R007.md) finds that changing who decides can reverse audit priority in a replay. |
 | Corrigibility and human control | Which conditions enable meaningful human correction, including under strategic behavior? | [R003](research/tasks/R003.md) studies strategic decomposition. [R002](research/tasks/R002.md) checks policy transfer. | [R011](research/tasks/R011.md) tests recovery. R003 has a [checked obstruction](formal/challenges/R003/README.md) and a [reviewed two-slot criterion](results/R003-review-vladmesh/README.md). R002 has [exact](results/R002-exact/README.md) and [approximation](results/R002-continuation/README.md) audits with an [internal recheck](results/R002-review/README.md) awaiting external review. |
 | Objectives and generalization | When do intended objectives and behavior persist outside the original setting? | [R005](research/tasks/R005.md) · What makes a learned proxy fail under change? | [Small-network tests of joint cue changes](results/R008-monitor/dose.md) await review. |
 | Human values and decision authority | How should plural interests, value uncertainty, changing preferences, and legitimate disagreement inform system objectives and decisions? | [R004](research/tasks/R004.md) · Whose correction should count? | The [shared hour](results/R004-appeal/README.md) and [deadline test](results/R004-appeal/questions.md) separate a negotiated right from the ability to honor it. Author checks only. |
