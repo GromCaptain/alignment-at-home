@@ -6,6 +6,8 @@
 
 For a fresh review of the extension, start with [a four-record decision](questions.md). The [proposed solution](groups.md) tests what a team can learn even from yes or no replies. A [follow-up on early refusals](early.md) shows why the internal rule for stopping use cannot always be shared with the requester.
 
+**If a second steward can approve another subset**, try the [handoff questions](handoff-question.md). The [linked approvals](linked.md) change the interface to private selection by the steward. The [retry experiment](retry.md) checks which choices must survive when a team keeps an earlier reply.
+
 ## Two decisions before expanding authority
 
 **Booking.** Keep an assistant in shadow mode on any route where a binding reply can be missing at allocation. A narrower trial can act on previously filed, final one-shot answers at a sole writer, with both options kept available until the decision. Agree on the eligible cases before delegating. If a promise already covers every booking, a hold still misses service. A filter at the deadline cannot remove someone from that promise.
