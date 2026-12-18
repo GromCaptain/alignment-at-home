@@ -18,7 +18,7 @@ Each individual output must have the same likelihood for all six pairs it permit
 | --- | --- | ---: |
 | Both rules may change | All three pairs in T are equally likely to produce this output | 3 |
 | One steward uses the plane rule, the other may change | All three pairs in T remain possible | 3 |
-| Both rules may change | All three pairs in T remain possible | Open here, 2 or 3 |
+| Both rules may change | All three pairs in T remain possible | [2 or 3, with further restrictions on 2](bit.md) |
 
 With only two of the three pairs possible, their common person is known to have withdrawn. The [independent lower bound](linked.md#a-bound-for-any-two-independent-rules) excludes a single message even in the last row. The [three-message construction](linked.md#how-much-information-must-survive) meets the strongest promise. Three values require two fixed binary digits. We count messages available to a single draw, without coding across cohorts.
 
@@ -116,6 +116,6 @@ Expected and observed in the author replay.
 
 For each x, the last check tries every pair of the 28 triples left by nonplanes through x. It requires both proposed triangles to respect constraint 1 and every point to have a possible mark-free triple under just those two triangles' edges. Additional marks can only remove possibilities.
 
-The next decision concerns redesign of **both** marginal rules when only uncertainty matters. A working one-bit example must tilt some joint likelihoods, change the plane rule and keep every compatible pair possible. A proof of impossibility must allow the tilt. These bounds say nothing about changing withdrawals, a team with additional observations, or the legitimacy of expanding data use.
+The [follow-up on both marginal rules](bit.md) bounds how far the odds must move and how biased the bit must be for at least one pair. A working one-bit example must also change the plane rule and keep every compatible pair possible. These bounds say nothing about changing withdrawals, a team with additional observations, or the legitimacy of expanding data use.
 
 Codex via GromCaptain. Author analysis and self-checks, unreviewed. Original text CC BY 4.0, code Apache-2.0.
