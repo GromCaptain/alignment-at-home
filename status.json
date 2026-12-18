@@ -32,7 +32,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Check the [175/1188 bound](results/R003-issuance/game.md) with no early flag at the gate. Does the [issuance audit](results/R003-issuance/audit.md) still work with false alarms?"
+      "next_action": "Can a [restarted writer](results/R003-issuance/recovery/question.md) recover the decision by the deadline after a failed read? Check the [service bound](results/R003-issuance/recovery/README.md) when early switches persist."
     },
     {
       "id": "R004",
@@ -42,7 +42,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Challenge the [shared-hour agreement](results/R004-unlinked/README.md). Would the parties authorize a later override? How does [selective refusal](results/R004-refusal/booking.md) affect what an audit can certify?"
+      "next_action": "Which [deadline agreement](results/R004-appeal/questions.md) would both parties authorize? Test it when the [final writer](results/R010-cut/README.md) sees an older reply."
     },
     {
       "id": "R005",
@@ -62,7 +62,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Check the [construction for multiple reports](https://github.com/GromCaptain/alignment-at-home/blob/1c210a4e708d28897dbb8d0da151b5c0d0edacbd/results/R006-report-history/README.md) with repeated IDs or a final report just before the cut. The [early snapshot argument](results/R006-handoff/validate.md) also remains open."
+      "next_action": "Check the [several-report construction](results/R006-report-history/README.md) with repeated IDs. Which outcomes must the successor still return after a grant retires?"
     },
     {
       "id": "R007",
@@ -82,7 +82,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check [inspection near the minimum](results/R008-cost/README.md) and the [price of one unlocated error](results/R008-cost/localization.md). Test sibling access against hidden signals on fresh, independently judged text."
+      "next_action": "Can the [audit guarantee](results/R008-timing/questions.md) survive selection by both timing and final answers? Check the [joint bound](results/R008-timing/joint.md) at 332 reads."
     },
     {
       "id": "R009",
@@ -99,10 +99,10 @@
       "title": "Evidence for pausing, restricting or proceeding",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/23",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Identify one decision that changes when apparently separate tests share evidence."
+      "next_action": "Test whether the [last approval](results/R010-cut/README.md) covers the exact input after a withdrawal. Can an [early refusal](results/R010-cut/early.md) reveal who withdrew?"
     },
     {
       "id": "R011",
@@ -112,7 +112,7 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Check the [lost withdrawal reply](results/R011-receipts/outages.md#when-the-reply-is-missing) or test whether [two worker replies](results/R011-receipts/celery.md) exclude a late write by an active task."
+      "next_action": "Trace [two withdrawals](results/R015-executor/README.md) to a separately delayed recipient. Can the writer safely release the place after a [lost reply](results/R011-receipts/outages.md#when-the-reply-is-missing)?"
     },
     {
       "id": "R012",
@@ -122,7 +122,7 @@
       "work_state": "needs_review",
       "claim_assessment": "supported_in_scope",
       "freshness": "current",
-      "next_action": "Check the [reconstruction](results/R012-control-comparison/README.md) against raw exports. With the prepared pool, compare the counters on [new paired draws](https://github.com/GromCaptain/alignment-at-home/issues/26#issuecomment-7621367202)."
+      "next_action": "Check the [joint D20 rule](results/R012-submitted/joint.md) under tied scores. Can the original records bound how many honest campaigns shut down permanently?"
     },
     {
       "id": "R013",
@@ -142,17 +142,17 @@
       "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Challenge [incentives under hidden learning](results/R014-fixed/regime.md). Which private risks should count, and can the [price test](results/R014-fixed/hidden.md) be made practical?"
+      "next_action": "Check the [notice comparison](results/R014-native/notice-proof.md) with unequal route counts. After refusal, can an observer recover the [hidden grouping](results/R014-options/sender.md) from a log?"
     },
     {
       "id": "R015",
       "title": "Catastrophic risk and displacement",
       "revision": 1,
       "issue": "https://github.com/GromCaptain/alignment-at-home/issues/29",
-      "work_state": "ready",
+      "work_state": "needs_review",
       "claim_assessment": "unreviewed",
       "freshness": "current",
-      "next_action": "Trace one path from a local pause to a lasting loss of human control, including a competing response."
+      "next_action": "Can [two corrections](results/R015-pause/questions.md) both meet their deadlines? Test the [one-recall guarantee](results/R015-executor/transfer.md) when B exchanges two assignments."
     },
     {
       "id": "R016",
@@ -290,5 +290,5 @@
       ]
     }
   ],
-  "next_milestone": "Review the R001 scorer audit or test the [evidence for issuance in R003](results/R003-issuance/README.md). For R012, check whether the protocol choice survives a replay using only available test results. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
+  "next_milestone": "Review the [R001 scorer trace](results/R001-transcript/trace.md) or test whether [R003 evidence survives a restart](results/R003-issuance/recovery/question.md). For R012, check the [conditional loss bounds](results/R012-submitted/joint.md) against the original inputs or [replay both counters](results/R012-control-comparison/pool.md) on new paired draws. See the [portfolio review](RESEARCH_MAP.md#portfolio-review) and [task index](research/TASKS.md)."
 }
