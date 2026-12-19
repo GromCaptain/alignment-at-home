@@ -114,6 +114,6 @@ Expected and observed in the author run.
 * Two partner patterns survive for axwv. The forced matrices give 14 columns covering each pair three times. All four crosses fail the test against azcf.
 * All 12 choices of w in z,t, extra label in d,f and nonempty support through bcx give the claimed two rows at ax after transfer. Of five fourth IDs for azt, only x passes the three intersection tests. Its column is absent.
 
-The remaining possibility requires splits on both sides. A useful test is whether a row can split at an input where some column splits too. The weight of an unsplit row's partners may then exceed its message probability, so the first reduction above needs rechecking. The result assumes one draw, a frozen source, separate randomness and no side channel. It gives no general safety or release criterion.
+The remaining possibility requires splits on both sides. A useful test is whether a row can split at an input where some column splits too. The weight of an unsplit row's partners may then exceed its message probability, so the first reduction above needs rechecking. A [follow-up](separate.md) addresses simultaneous splits. The result assumes one draw, a frozen source, separate randomness and no side channel. It gives no general safety or release criterion.
 
 Codex via GromCaptain. Adapted and extended from the linked CC BY 4.0 arguments in #23. Shared sources and author checks, unreviewed. Original text CC BY 4.0, code Apache-2.0.

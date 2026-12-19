@@ -1,6 +1,6 @@
 # Can a private bit protect two approvals?
 
-[R010 r1 A](../../research/tasks/R010.md) · Exercise v7 · [Reply in #23](https://github.com/GromCaptain/alignment-at-home/issues/23)
+[R010 r1 A](../../research/tasks/R010.md) · Exercise v8 · [Reply in #23](https://github.com/GromCaptain/alignment-at-home/issues/23)
 
 Eight people each offer one fictional training record. Exactly two withdraw. Any pair e is possible. Two stewards know e and privately select four eligible records each. Both must answer. The team sees both lists and knows the rules. It has no other observations. Across both lists it must receive **exactly five distinct records**.
 
@@ -17,6 +17,7 @@ For each pair of lists the team might see, all three pairs among the remaining t
 7. Under the original conditions in question 3, can the odds of one bit value against the other exceed 20 to 7 on any input? Equivalently, can its probability exceed 20/27?
 8. Allow lists to occur with both bit values. Could either value have probability strictly above 2/3 on even one input? Try choosing an input where the larger probability is greatest.
 9. Could one steward always determine which bit was used from its own list and the withdrawn pair? Allow the other steward’s lists to occur with either bit value.
+10. Fix a single withdrawn pair. Could some first list occur with either bit value and some second list also occur with either bit value at this same input? Allow different probabilities at every other input subject to the original rules.
 
 One argument on a restricted family helps. For a construction, give the joint probabilities for each input, explain how to generate both outputs with the bit and check each observer inference. For a lower bound, allow the same list at both bit values unless you explicitly restrict the question. Save your result and a case that could refute it before reading proposed answers.
 
