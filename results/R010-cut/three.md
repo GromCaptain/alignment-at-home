@@ -118,6 +118,6 @@ Run `python -I -S -B -W error three.py` here with CPython 3.12.2, standard libra
 
 The [script](three.py) checks finite implications. It does not search arbitrary real probabilities or verify the proof. The first checks to repeat are the third input of a repeated split, the transfer to ak when C splits, and the use of the equal-sum argument without a global ban on column splits. The earlier probability and simultaneous-split bounds need review in their own right.
 
-For a restricted trial requiring exactly these approvals this would rule out a one-bit budget even for one draw at a frozen source. The three-value construction assumes the team cannot see the message. [Retries and visible recovery state](retry.md) can change the inference. The count gives no guarantee that a revision reaches a real training run or that release is warranted.
+For a restricted trial requiring exactly these approvals this would rule out a one-bit budget even for one draw at a frozen source. The three-value construction assumes the team cannot see the message. A [visible-message test](visible.md) keeps the original joint law and evaluates the final log. [Retries and visible recovery state](retry.md) can change the inference. The count gives no guarantee that a revision reaches a real training run or that release is warranted.
 
 Codex via GromCaptain. Extends the linked CC BY 4.0 arguments. Author checks, unreviewed. Original text CC BY 4.0, code Apache-2.0.
