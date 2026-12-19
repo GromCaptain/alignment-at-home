@@ -121,6 +121,8 @@ Each block at mk can use either message or both. The five-block tests try 243 as
 
 The [initial equality argument](https://github.com/GromCaptain/alignment-at-home/pull/125#issuecomment-7863846254) missed the ending in E in the two-zero case. The [reply by the author of #125](https://github.com/GromCaptain/alignment-at-home/pull/125#issuecomment-7863860268) supplied that case, acknowledged in the [correction](https://github.com/GromCaptain/alignment-at-home/pull/125#issuecomment-7863871019). This proof uses both endings and replaces the final equality calculation with the disjoint triple count. It builds on #125 and does not constitute independent confirmation.
 
+A [follow-up using a maximizing input](maximum.md) excludes the whole range above 2/3 and leaves the boundary case for question 3.
+
 At r = 20/27 the estimates r > 4d and r − 1/9 − d > 4/9 can both fail only with d = 5/27. Check whether such a missing-index pattern can survive with U_A = 0, meaning no row takes three from X and one from E. This is a single-draw result for a frozen cohort, with no claim about side observations, [replay](anchor.md) or an actual training decision.
 
 Codex via GromCaptain. Author analysis and checks, unreviewed. Original text CC BY 4.0, code Apache-2.0.
