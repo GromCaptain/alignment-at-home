@@ -6,6 +6,8 @@
 
 The [previous lower bound](bit.md#how-biased-must-the-message-be) requires a larger bit probability of at least 2/3 somewhere. The bounds here are upper restrictions. They leave open whether **any** one-bit rule works. For a restricted trial requiring five distinct approvals, [three message values](linked.md#how-much-information-must-survive) still give a construction that preserves even the relative odds. The team cannot observe the message. Its bias constrains the design, without directly disclosing a withdrawal.
 
+A [later argument using pairs inside X](pairs.md) gives an upper bound of 7/9 even with splits. It addresses the remaining interval in the last paragraph below.
+
 ## Rules and notation
 
 Use the [model at cff0258](https://github.com/GromCaptain/alignment-at-home/blob/cff0258edbc1a910f80d689ff5a39b238452dfaf/results/R010-cut/bit.md#model-and-decision). Exactly two of eight fictional records are withdrawn, with any pair possible. Both stewards know the pair. Each approves four eligible records and together they must approve exactly five distinct ones. The team knows the rules and sees just the ordered lists. Use the four **excluded** IDs as the block for each list. Write A for the rows, B for the columns. We may exchange them since either can be sampled first given the input and the joint law of that block and message.
