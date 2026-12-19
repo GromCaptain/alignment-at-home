@@ -23,7 +23,9 @@ Each label in L occurs with weight 2 among these three remaining groups. Indeed 
 
     weight containing z and exactly two from T = 2 − 2 weight(Tz).
 
-Consequently each pair from L occurs with weight 1 among the three groups. Also for t in T the triple tkd weighs 1. Blocks disjoint from tkd must take the other two members of T and two from L, of weight 1.
+Consequently each pair from L occurs with weight 1 among the three groups.
+
+For each t in T the weight meeting T only in t is 7 − 3 − 3 + 2 = 3. Of this weight, 2 uses k and 2 uses d by the pair counts with t, since among blocks taking more of T only Tk and Td use either label. So at least 1 uses both. Summing over the three choices of t exhausts kd. Thus every block meeting T once uses k or d (possibly both), and the triple tkd weighs exactly 1.
 
 ## Suppose two splits coincide
 
