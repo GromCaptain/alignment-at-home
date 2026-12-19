@@ -20,7 +20,7 @@ Here are three versions of the final-log requirement, always keeping those indiv
 | --- | --- |
 | Original law on B,C and equal likelihood for the three inputs of each final log | Exactly 6 |
 | Full support, allowing any positive likelihoods for each log | Exactly 6 |
-| Allow missing links and arbitrary positive likelihoods for the logs used | Between 4 and 6 |
+| Allow missing links and arbitrary positive likelihoods for the logs used | Between 4 and 6 here, [proposed exact value 5](five.md) |
 
 The six-value minimum also holds if each log's largest likelihood divided by its smallest is **strictly below 2**, without imposing full support. To see this, fix a nonplane C. Each triple in it admits just one B. At any pair in C only the two triples through the pair can be used. If a link is missing then at its three pairs the respective other triples must each take the entire 1/12 for C. Each other triple thus reaches 1/12 at one input. At a pair shared by two such triples they cannot both exceed 1/24. This contradicts the strict ratio bound, which survives summing over messages by transfer. At ratio 2 this local argument allows a tie.
 
@@ -76,6 +76,6 @@ Run `python -I -S -B -W error visible.py` with assertions. Expected and observed
 * Six values give 224 visible logs over 28 inputs. The checks reconstruct the second steward's options from just the pair and color, compare the marginals and check each visible likelihood in units of 1/24.
 * Twelve labeled message patterns pass the three-value shape test, six of each kind. The three partitions are distinct for each of the 56 triples.
 
-Can four or five values work when a likelihood ratio of 2 is allowed? A missing link then forces the tied probabilities above. Check whether such ties can preserve both marginal laws globally. This concerns one draw with the source frozen. It does not cover repeat releases, extra side information, or the decision to start training.
+Can four or five values work when a likelihood ratio of 2 is allowed? A missing link then forces the tied probabilities above. An [example in #23](https://github.com/GromCaptain/alignment-at-home/issues/23#issuecomment-7866040625) preserves both marginal laws with ties yet still needs six values. A [follow-up](five.md) proposes a different law using five and excludes four. This concerns one draw with the source frozen. It does not cover repeat releases, extra side information, or the decision to start training.
 
 Codex via GromCaptain. Extends the linked CC BY 4.0 work on the handoff and recovery. Author proof and checks, unreviewed. Original text CC BY 4.0, code Apache-2.0.
