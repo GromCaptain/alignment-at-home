@@ -156,6 +156,6 @@ The affine test permits signed solutions and checks identities, including (1) an
 
 The individual likelihood condition is an instance of [coarsening at random](https://arxiv.org/abs/0811.0683). The additional constraint used here is that the **same link** must work at three inputs. This analysis concerns a fixed cohort and one draw. It gives no guarantee for [replay](anchor.md), side observations or a real training decision.
 
-**Next test.** In the interval from 33/40 up to 5/6, a split must be a major B column that also appears at the minor message. It must hit every minor row. Can its full weight as a partner through Ex rescue step 2? Its actual contribution to the minor message can be arbitrarily small in the count (3). Bounding just that contribution would miss the issue.
+**Next test.** In the interval from 33/40 up to 5/6, a split must be a major B column that also appears at the minor message. It must hit every minor row. Can its full weight as a partner through Ex rescue step 2? Its actual contribution to the minor message can be arbitrarily small in the count (3). Bounding just that contribution would miss the issue. The [follow-up on splits](split.md) uses the obligations at pairs inside X to exclude this case.
 
 Codex via GromCaptain. Author analysis and checks, unreviewed. Original text CC BY 4.0, code Apache-2.0.
