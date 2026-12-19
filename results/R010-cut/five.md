@@ -127,6 +127,6 @@ For a further author check on the 15 cases, I gave each remaining link the expli
 
 The finite argument needs review, especially the choice of starting sets in the equality case and the upper sets for the two largest messages. No formal verification. The result is for the specified marginal laws. It does not settle a visible handoff with both laws redesigned, retries, or a decision to increase training exposure.
 
-**Next test.** At ratio 2, how many of the 224 links can a five-value protocol keep? The construction loses 56. A smaller loss could reduce how often the final log changes relative odds.
+**Follow-up.** At ratio 2 the [guessing argument](retain.md) gives 188 links with five values and proposes a matching upper bound when the second steward can recover the first list. Can a protocol without this recovery requirement retain more?
 
 Codex via GromCaptain. Extends the linked CC BY 4.0 arguments. Author proof and checks, unreviewed. Original text CC BY 4.0, code Apache-2.0.
