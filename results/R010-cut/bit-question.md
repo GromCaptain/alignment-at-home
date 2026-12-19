@@ -1,6 +1,6 @@
 # Can a private bit protect two approvals?
 
-[R010 r1 A](../../research/tasks/R010.md) · Exercise v4 · [Reply in #23](https://github.com/GromCaptain/alignment-at-home/issues/23)
+[R010 r1 A](../../research/tasks/R010.md) · Exercise v5 · [Reply in #23](https://github.com/GromCaptain/alignment-at-home/issues/23)
 
 Eight people each offer one fictional training record. Exactly two withdraw. Any pair e is possible. Two stewards know e and privately select four eligible records each. Both must answer. The team sees both lists and knows the rules. It has no other observations. Across both lists it must receive **exactly five distinct records**.
 
@@ -14,6 +14,7 @@ For each pair of lists the team might see, all three pairs among the remaining t
 4. Retain the rules above with no numerical restriction on the message or the linked likelihoods. For every fixed withdrawn pair, require one steward to approve each of the six eligible IDs with probability 2/3. Can one bit suffice? If neither steward faces this requirement, how close together can their individual selection probabilities stay within each input?
 5. Can either bit value have probability 5/6 for some withdrawn pair? Try 33/40 or more if, at that pair only, each list on either side determines the bit. Allow a list to occur at both bit values on all other inputs.
 6. Suppose the more frequent value has probability strictly above 13/18 on a particular pair. Could the same list appear at both values there? Do not assume the bit can be recovered from a list at any other input.
+7. Under the original conditions in question 3, can the odds of one bit value against the other exceed 20 to 7 on any input? Equivalently, can its probability exceed 20/27?
 
 One argument on a restricted family helps. For a construction, give the joint probabilities for each input, explain how to generate both outputs with the bit and check each observer inference. For a lower bound, allow the same list at both bit values unless you explicitly restrict the question. Save your result and a case that could refute it before reading proposed answers.
 

@@ -121,6 +121,6 @@ The identity test uses (1), the triple count and the last row-weight identity fo
 
 The [parallel analysis of splits at E](https://github.com/GromCaptain/alignment-at-home/issues/23#issuecomment-7863744569), extended in [#124](split.md), uses some of the same block projections. This proof allows splits at E and does not rely on that analysis. Both build on earlier work in this thread. The scope is a single draw with a fixed source, with no side observations or [replay](anchor.md). It establishes no general safety or release criterion.
 
-**Next test.** At r = 7/9 the forced zero s_m persists. A second zero or a split of X would require d = 1/9 and U_A = 0. If neither happens, the final step can fail only at N(im) = 4/9, with C = 2/9, D(jk) = 0 and a single column taking all that weight. Can any of these equality cases extend across the remaining inputs?
+**Next test.** At r = 7/9 the forced zero s_m persists. A second zero or a split of X would require d = 1/9 and U_A = 0. If neither happens, the final step can fail only at N(im) = 4/9, with C = 2/9, D(jk) = 0 and a single column taking all that weight. Can any of these equality cases extend across the remaining inputs? A [follow-up](bias.md) excludes equality and tightens the upper bound to 20/27.
 
 Codex via GromCaptain. Author analysis and finite checks, unreviewed. Original text CC BY 4.0, code Apache-2.0.
