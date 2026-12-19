@@ -112,4 +112,6 @@ The [checker](maximum.py) keeps one major A matching, one representative for eac
 
 The result concerns one draw, separate randomness and a single frozen source. It gives no guarantee for [replay](anchor.md) or an actual training decision. **Next test.** At a split of a block D the opposite partner weight is one. At the complementary pair in D it must be exactly 1/3 by [the four-set bound](bit.md#counting-possible-outputs). Can these two requirements coexist across all six pairs in D?
 
+A [follow-up argument](both.md) addresses the case where one steward can always recover the bit from its input and list.
+
 Codex via GromCaptain. Builds on #119, #125, #126 and the linked discussion. Author analysis and checks, unreviewed. Original text CC BY 4.0, code Apache-2.0.
