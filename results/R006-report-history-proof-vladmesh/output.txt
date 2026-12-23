@@ -1,0 +1,39 @@
+R006 r1 several stale reports: lemma checks
+Python 3.12.3 x86_64
+lemma 0 (word-level search = pending sets x letters): K = 2..4, H <= 5, all report sequences, T <= H: cases 2616
+  same words as #99 check.reachable on K = 2..4, H <= 5, 1-3 reports: cases 372
+lemma 1a (event search = R1-R3): K = 2..5, H <= 6, every report sequence with T <= H: cases 23648, feasible 8776
+lemma 1b (layered search = R1-R3): K = 2..6, H <= 8, every report sequence with T <= H: cases 2045560, feasible 237060, with a report at H 1814395, with a repeated ID 1913355
+remark (R3 tested only at report heights and at H gives the same family): every sequence with H <= 7, distinct inputs 116970
+downward closure: distinct feasible families 368, failures 0
+lemma 2 (needed IDs = U + {x} in F): checked on every distinct family
+lemma 3 upper bound (label code serves every cut): checked on every family
+lemma 3 lower bound (labels pairwise incompatible, H <= 6): families 146
+shortcut and 2^s <= M <= 3^s: checked on every family
+largest count on the grid: 6327 at (K, H, reports) = (6, 8, ())
+lemma 3 from words (exact minimum from reply sets = sum over F): K = 2..4, H <= 5, 0-3 reports, feasible cases 970
+lemma 1 at H = 9, 10 (layered search, 0-2 reports, T <= H, K = 2..7): cases 13752
+joint certification on the layered grid (feasible sequences with >= 2 reports; an ID that each report alone allows to be pending but the joint history does not):
+  K = 2: sequences 29004, with a jointly certified receipt 0
+  K = 3: sequences 50424, with a jointly certified receipt 4400
+  K = 4: sequences 52320, with a jointly certified receipt 272
+  K = 5: sequences 52336, with a jointly certified receipt 0
+  K = 6: sequences 52336, with a jointly certified receipt 0
+general example (reports 1..K-1 at T..T+K-2 certify K..T-1, no proper subset certifies any): K = 3..5, T = K+1..K+3 ok
+minimum height 2K - 1: instances at K = 3, 4, 5 certify ID K; none at H = 2K - 2 over every sequence for K = 3, 4
+gap family K = 3, reports (T,1),(T+1,2), H = T+2: (T, joint, separate, either) = [(3, 69, 69, 162), (4, 69, 114, 366), (5, 69, 195, 714), (6, 69, 348, 1350), (7, 69, 645, 2562), (8, 69, 1230, 4926)]
+  cuts (joint, separate) T = 3, 4, 5: [(980, 980), (1960, 2560), (3920, 6320)]
+  repeated IDs (3,1),(4,1),(5,2),(6,2), K = 3, H = 7: 20 sets, maximal [[2, 4, 7], [2, 5, 7], [2, 6, 7], [4, 6, 7], [5, 6, 7]] ; K = 2 impossible; four reports of 1 at K = 2: 6 sets
+  #99 controls (3,1),(4,1) possible and (3,1),(4,2) impossible at K = 2: ok
+negative controls (each must change some family or count):
+  multiset: differs in 1147 of 4152 cases
+  double_count_Q: differs in 1126 of 4152 cases
+  after_previous_report: differs in 159 of 4152 cases
+  first_L: differs in 1682 of 4152 cases
+  no_R1: differs in 1170 of 4152 cases
+  only_last_report_and_H: differs in 159 of 4152 cases
+  hold: differs in 2012 of 4152 cases
+  separate: differs in 1575 of 4152 cases
+  timing: with L_2's slot counted only after T_1, {3} would be possible at (5,1),(6,2), K = 3, H = 7; it is not
+  hold, restricted to sequences whose last report is at H - 1: differs in 274 cases
+all checks passed in 234 s

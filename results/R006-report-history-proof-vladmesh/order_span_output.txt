@@ -1,0 +1,17 @@
+R006 r1 checks of #19 comments 7833607761 and 7833764438
+Python 3.12.3 x86_64
+Part A: receipt order q, bypass limit b (comment 7833607761)
+  A1 author grid H <= 7, K = 2..5, all q, b in {inf,0,1,2}, <= 2 reports below H: {'0': 392, '1': 3136, '2': 17248, 'impossible': 4959, 'F != D': 12636}
+  A1 larger grid H <= 8, K = 2..6, all q, b in {inf,0,1,2,3}, up to 3 reports (H <= 6), 2 (H = 7), 1 (H = 8; none at K = 6): cases 67260, impossible 19164, F != D 35837, mismatches 0
+  A2 exact minimum from words = sum over D: H <= 5, K = 2..3, all q, b in {inf,0,1}, <= 2 reports: feasible cases 907, of which F != D 693
+     planted error (sum over F instead of D) differs in 693 of the 693 cases with F != D
+  A3 closed count 3^a M(n,q) = replayed sum, FIFO 3^K, q = 2 formula: H <= 9, K = 2..5, all q, b in {inf,0,1,2,3}: cases 630
+  A3 b = 1, H > K: (K, q, H, messages, extra bits over FIFO 3^K):
+     [(2, 2, 3, 18, 1), (2, 2, 5, 18, 1), (3, 2, 4, 54, 1), (3, 2, 6, 54, 1), (3, 3, 4, 69, 2), (3, 3, 6, 69, 2), (4, 2, 5, 162, 1), (4, 2, 7, 162, 1), (4, 3, 5, 207, 1), (4, 3, 7, 207, 1), (4, 4, 5, 228, 1), (4, 4, 7, 228, 1), (5, 2, 6, 486, 1), (5, 2, 8, 486, 1), (5, 3, 6, 621, 2), (5, 3, 8, 621, 2), (5, 4, 6, 684, 2), (5, 4, 8, 684, 2), (5, 5, 6, 711, 2), (5, 5, 8, 711, 2)]
+  A4 K = 3, H = 5, report (4,1): (q, b) -> messages {(1, None): 'impossible', (2, None): 54, (2, 1): 27, (3, None): 135} ; at q = 2 ID 2 never pending, 1 and 3 never together: ok
+Part B: span window W (comment 7833764438)
+  B1 author grid H <= 7, W <= 5, <= 2 reports at heights <= H: histories 3605, impossible 1841, changed by a count cap 1072
+  B1 larger grid H <= 9, W <= 7, <= 3 reports (H <= 7) or 2: histories 36372, impossible 21322, all equal to the subsets of [s, H]
+  B2 exact minimum = 3^m 2^|C| from explicit cuts: m <= 3, old <= 3, every |C|: cases 30
+  B3 table: H = 4, W = 2 -> (4, 5, 6); H = 10^6, W = 512 -> (812, 813, 1000300) bits
+all checks passed in 110 s
