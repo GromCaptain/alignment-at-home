@@ -1,0 +1,3 @@
+cut=before turn2: A=R B normal read: 'database is locked'; nolock peek B='' -> release=0; final A=RC B=PV late=0
+cut=V      turn2: A=R B normal read: 'database is locked'; nolock peek B='' -> release=0; final A=RC B=PV late=0
+cut=after  turn2: A=R B normal read: 'database is locked'; nolock peek B='V' -> release=1; final A=RC B=V late=0

@@ -1,0 +1,69 @@
+python 3.12.3 sqlite 3.45.1
+
+# 1. What the writer sees on turn 2 (B locked as in the reviewed fixture)
+delete before    A=R sha=eefb4913ea519fea caller(sent,evidence)=(True, False) B write='database is locked' peek via 'nolock read-only' sees_V=0 | final A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1
+delete inserted  A=R sha=eefb4913ea519fea caller(sent,evidence)=(True, False) B write='database is locked' peek via 'nolock read-only' sees_V=0 | final A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1
+delete after     A=R sha=eefb4913ea519fea caller(sent,evidence)=(True, False) B write='database is locked' peek via 'nolock read-only' sees_V=1 | final A=RC B=V   C@4 P@None lateP=0 P_after_request=0
+wal    wal-after A=R sha=eefb4913ea519fea caller(sent,evidence)=(True, False) B write='database is locked' peek via 'ordinary read-only' sees_V=1 | final A=RC B=V   C@4 P@None lateP=0 P_after_request=0
+wal    wal-torn  A=R sha=eefb4913ea519fea caller(sent,evidence)=(True, False) B write='database is locked' peek via 'ordinary read-only' sees_V=0 | final A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1
+delete none      A=R sha=eefb4913ea519fea caller(sent,evidence)=(True, True) B write='database is locked' peek via 'nolock read-only' sees_V=1 | final A=RC B=V   C@2 P@None lateP=0 P_after_request=0
+distinct writer views without peeking (5 lost-reply runs + 1 delivered-reply control): 2
+  view eefb4913ea519fea R (True, False) -> [('delete', 'before', 0), ('delete', 'inserted', 0), ('delete', 'after', 1), ('wal', 'wal-after', 1), ('wal', 'wal-torn', 0)]
+  view eefb4913ea519fea R (True, True) -> [('delete', 'none', 1)]
+
+# 2. Four turns B,A,B,A (continues alternating to turn 12); first rule; P keeps priority
+none      wait   A=RC B=V   C@2 P@None lateP=0 P_after_request=0
+none      guess  A=RC B=V   C@2 P@None lateP=0 P_after_request=0
+none      peek   A=RC B=V   C@2 P@None lateP=0 P_after_request=0
+before    wait   A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1
+before    guess  A=RC B=PV  C@2 P@3 lateP=1 P_after_request=1
+before    peek   A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1
+inserted  wait   A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1
+inserted  guess  A=RC B=PV  C@2 P@3 lateP=1 P_after_request=1
+inserted  peek   A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1
+after     wait   A=RC B=V   C@4 P@None lateP=0 P_after_request=0
+after     guess  A=RC B=V   C@2 P@None lateP=0 P_after_request=0
+after     peek   A=RC B=V   C@2 P@None lateP=0 P_after_request=0
+wal-after wait   A=RC B=V   C@4 P@None lateP=0 P_after_request=0
+wal-after guess  A=RC B=V   C@2 P@None lateP=0 P_after_request=0
+wal-after peek   A=RC B=V   C@2 P@None lateP=0 P_after_request=0
+wal-torn  wait   A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1
+wal-torn  guess  A=RC B=PV  C@2 P@3 lateP=1 P_after_request=1
+wal-torn  peek   A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1
+ordinary  -      A=R  B=P   C@None P@3 lateP=0 P_after_request=0  P on time=1
+
+# 3. Mechanisms (cancel run: cut=before i.e. V absent, and cut=after i.e. V present; then ordinary run)
+priority V, durable retry              | V absent: A=RC B=V   C@2 P@None lateP=0 P_after_request=0 | V present: A=RC B=V   C@2 P@None lateP=0 P_after_request=0 | ordinary P@3 on time=1
+priority V, courier loses retry        | V absent: A=RC B=PV  C@2 P@3 lateP=1 P_after_request=1 | V present: A=RC B=V   C@2 P@None lateP=0 P_after_request=0 | ordinary P@3 on time=1
+lease=2 (expires before turn 3)        | V absent: A=RC B=V   C@2 P@None lateP=0 P_after_request=0 | V present: A=RC B=V   C@2 P@None lateP=0 P_after_request=0 | ordinary P@5 on time=0
+lease=2, B clock 1 turn slow           | V absent: A=RC B=PV  C@2 P@3 lateP=1 P_after_request=1 | V present: A=RC B=V   C@2 P@None lateP=0 P_after_request=0 | ordinary P@3 on time=1
+lease=3 (covers turn 3)                | V absent: A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1 | V present: A=RC B=V   C@4 P@None lateP=0 P_after_request=0 | ordinary P@3 on time=1
+fence at A read by B (live)            | V absent: A=RC B=V   C@2 P@None lateP=0 P_after_request=0 | V present: A=RC B=V   C@2 P@None lateP=0 P_after_request=0 | ordinary P@None on time=0
+fresh V id on retry                    | V absent: A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1 | V present: A=RC B=VV  C@4 P@None lateP=0 P_after_request=0 | ordinary P@3 on time=1
+strict duplicate V, error=failure      | V absent: A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1 | V present: A=R  B=V   C@None P@None lateP=0 P_after_request=0 | ordinary P@3 on time=1
+strict duplicate V, error=evidence     | V absent: A=RC B=PV  C@4 P@3 lateP=0 P_after_request=1 | V present: A=RC B=V   C@4 P@None lateP=0 P_after_request=0 | ordinary P@3 on time=1
+caller forgets request                 | V absent: A=R  B=P   C@None P@3 lateP=0 P_after_request=1 | V present: A=R  B=V   C@None P@None lateP=0 P_after_request=0 | ordinary P@3 on time=1
+2 retry replies lost                   | V absent: A=RC B=PV  C@8 P@3 lateP=0 P_after_request=1 | V present: A=RC B=V   C@8 P@None lateP=0 P_after_request=0 | ordinary P@3 on time=1
+every retry reply lost (to turn 12)    | V absent: A=R  B=PV  C@None P@3 lateP=0 P_after_request=1 | V present: A=R  B=V   C@None P@None lateP=0 P_after_request=0 | ordinary P@3 on time=1
+
+# 4. Negative and positive controls
+guess with V absent flagged late: 1
+old P delayed to turn 5, cut=before, correct B: A=RC B=V   C@4 P@None lateP=0 P_after_request=0
+old P delayed to turn 5, cut=before, B ignores V (planted): A=RC B=VP  C@4 P@5 lateP=1 P_after_request=1
+old P delayed to turn 5, cut=after, correct B: A=RC B=V   C@4 P@None lateP=0 P_after_request=0
+old P delayed to turn 5, cut=after, B ignores V (planted): A=RC B=VP  C@4 P@5 lateP=1 P_after_request=1
+extra duplicate copy of P at turn 5 after release: A=RC B=V   C@4 P@None lateP=0 P_after_request=0
+reply received on turn 1 => release on turn 2: A=RC B=V   C@2 P@None lateP=0 P_after_request=0
+
+# 5. Real SIGKILL at random times after INSERT, during/around COMMIT (synchronous=FULL)
+delete kill delay uniform in [0, 0.17 ms] after the parent tells the child to COMMIT
+delete journal=gone,db=written          V=V integrity=ok trials=196
+delete journal=hot,db=old               V=- integrity=ok trials=88
+delete journal=hot,db=written           V=- integrity=ok trials=16
+wal    kill delay uniform in [0, 0.16 ms] after the parent tells the child to COMMIT
+wal    wal_frames=0,commit=no           V=- integrity=ok trials=146
+wal    wal_frames=1,commit=no           V=- integrity=ok trials=3
+wal    wal_frames=2,commit=yes          V=V integrity=ok trials=151
+kill sampling took 54 s
+
+all assertions passed
