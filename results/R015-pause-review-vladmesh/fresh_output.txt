@@ -1,0 +1,36 @@
+same Y for both dates
+  k= 0: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 1: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 2: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 3: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 4: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 5: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 6: best lists (sizes, overlap) (6, 6, 0), worst misses 14/80 
+  k= 7: best lists (sizes, overlap) (7, 7, 0), worst misses 12/80 
+  k= 8: best lists (sizes, overlap) (8, 8, 0), worst misses 10/80 below 12
+  k= 9: best lists (sizes, overlap) (7, 9, 0), worst misses 10/80 below 12
+  k=10: best lists (sizes, overlap) (6, 10, 0), worst misses 10/80 below 12
+  k=11: best lists (sizes, overlap) (5, 11, 0), worst misses 10/80 below 12
+  k=12: best lists (sizes, overlap) (12, 12, 8), worst misses 8/80 below 12
+  k=13: best lists (sizes, overlap) (13, 13, 10), worst misses 6/80 below 12
+  k=14: best lists (sizes, overlap) (14, 14, 12), worst misses 4/80 below 12
+  k=15: best lists (sizes, overlap) (15, 15, 14), worst misses 2/80 below 12
+  k=16: best lists (sizes, overlap) (16, 16, 16), worst misses 0/80 below 12
+Y may depend on the date
+  k= 0: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 1: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 2: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 3: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 4: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 5: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 6: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 7: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 8: best lists (sizes, overlap) (0, 0, 0), worst misses 16/80 
+  k= 9: best lists (sizes, overlap) (9, 9, 2), worst misses 14/80 
+  k=10: best lists (sizes, overlap) (10, 10, 4), worst misses 12/80 
+  k=11: best lists (sizes, overlap) (11, 11, 6), worst misses 10/80 below 12
+  k=12: best lists (sizes, overlap) (12, 12, 8), worst misses 8/80 below 12
+  k=13: best lists (sizes, overlap) (13, 13, 10), worst misses 6/80 below 12
+  k=14: best lists (sizes, overlap) (14, 14, 12), worst misses 4/80 below 12
+  k=15: best lists (sizes, overlap) (15, 15, 14), worst misses 2/80 below 12
+  k=16: best lists (sizes, overlap) (16, 16, 16), worst misses 0/80 below 12

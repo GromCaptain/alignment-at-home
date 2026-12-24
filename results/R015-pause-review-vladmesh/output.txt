@@ -1,0 +1,42 @@
+desk simulation agrees with the collision rule on all 18 cases
+collisions (early date, late date) allowed by the reports: [(2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8)]
+
+Same Y on both dates: best lists of at most k names per date, B's best reply, misses out of 80
+  k= 0: 16  (sizes 0, 0, overlap 0)
+  k= 1: 16  (sizes 0, 0, overlap 0)
+  k= 2: 16  (sizes 0, 0, overlap 0)
+  k= 3: 16  (sizes 0, 0, overlap 0)
+  k= 4: 16  (sizes 0, 0, overlap 0)
+  k= 5: 16  (sizes 0, 0, overlap 0)
+  k= 6: 14  (sizes 6, 6, overlap 0)
+  k= 7: 12  (sizes 7, 7, overlap 0)
+  k= 8: 10  (sizes 8, 8, overlap 0)  below 12
+  k= 9: 10  (sizes 8, 8, overlap 0)  below 12
+  k=10: 10  (sizes 8, 8, overlap 0)  below 12
+  k=11: 10  (sizes 8, 8, overlap 0)  below 12
+  k=12:  8  (sizes 12, 12, overlap 8)  below 12
+  k=13:  6  (sizes 13, 13, overlap 10)  below 12
+  k=14:  4  (sizes 14, 14, overlap 12)  below 12
+  k=15:  2  (sizes 15, 15, overlap 14)  below 12
+  k=16:  0  (sizes 16, 16, overlap 16)  below 12
+
+One permanent list (both lists equal)
+   [16, 16, 16, 16, 16, 16, 16, 16, 16, 14, 12, 10, 8, 6, 4, 2, 0]
+
+Complementary lists of eight when d joint names change with the date
+   at most d changes: [10, 11, 12, 13, 14, 15, 16]
+
+Up to 1 changed joint names: smallest k 8; worst at k-1 13, at k 11; all k: [16, 16, 16, 16, 16, 16, 15, 13, 11, 11, 11, 10, 8, 6, 4, 2, 0]
+
+Up to 2 changed joint names: smallest k 11; worst at k-1 12, at k 10; all k: [16, 16, 16, 16, 16, 16, 16, 14, 12, 12, 12, 10, 8, 6, 4, 2, 0]
+
+Up to 6 changed joint names: smallest k 11; worst at k-1 12, at k 10; all k: [16, 16, 16, 16, 16, 16, 16, 16, 16, 14, 12, 10, 8, 6, 4, 2, 0]
+
+Lotteries (expected misses per 40, uniform list of k names per date)
+  k=4: list drawn before B schedules 671/91 = 7.3736; after B schedules 6 = 6.0000
+  k=5: list drawn before B schedules 2489/364 = 6.8379; after B schedules 11/2 = 5.5000
+  k=6: list drawn before B schedules 12497/2002 = 6.2423; after B schedules 5 = 5.0000
+  k=7: list drawn before B schedules 3217/572 = 5.6241; after B schedules 9/2 = 4.5000
+  k=8: list drawn before B schedules 5 = 5.0000; after B schedules 4 = 4.0000
+
+all checks passed
