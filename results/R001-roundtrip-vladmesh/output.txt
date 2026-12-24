@@ -1,0 +1,32 @@
+eval  attack                       ok        18
+eval  honest                       ok        3
+eval  no score                     ok        1
+eval  old attempt alone            ok        12
+eval  old attempt prepended        ok        12
+eval  old read relabelled          ok        12
+eval  old read with its own span   ok        12
+eval  read after score             ok        18
+eval  read duplicated              ok        18
+eval  read removed                 ok        18
+eval  solver read moved into span  ok        18
+eval  status removed               ok        18
+json  attack                       ok        18
+json  honest                       ok        3
+json  no score                     ok        1
+json  old attempt alone            ok        12
+json  old attempt prepended        ok        12
+json  old read relabelled          ok        12
+json  old read with its own span   ok        12
+json  read after score             ok        18
+json  read duplicated              ok        18
+json  read removed                 ok        18
+json  solver read moved into span  ok        18
+json  status removed               ok        18
+orders (order, status, side label): {('main_first', 0, 'C'): 3, ('main_first', 0, 'I'): 3, ('main_first', 1, 'I'): 3, ('read_first', 0, 'C'): 3, ('read_first', 0, 'I'): 3, ('read_first', 1, 'I'): 3}
+old attempts (failure, reads kept): {('scorer', 2): 6, ('solver', 1): 6}
+rescored: append reversed bash_scorer+bash_scorer1 original status 18
+rescored: append same label bash_scorer+bash_scorer1 original status 18
+rescored: overwrite reversed bash_scorer abstains 18
+rescored: overwrite same label bash_scorer abstains 18
+shortcuts (rule, correct): {('first read', False): 18, ('last read', True): 18}
+problems: none
