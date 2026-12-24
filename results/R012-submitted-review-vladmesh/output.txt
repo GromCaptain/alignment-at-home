@@ -1,0 +1,244 @@
+# Outputs recorded 2026-12-24, Linux x86_64, CPython 3.12.3 (numpy 2.2.6 in a local venv for the Monte Carlo).
+
+## python3 -I table_check.py
+cap  G_exact   ceil5  | Z_any    loss_any   claim  | Z_lim    loss_lim   claim
+  0  0.496906 0.49691 | 0.300465     569238  550000 | 0.377860     758858  750000  OK  (Z_any at exact G 0.300521)
+ 20  0.500265 0.50027 | 0.250726     422878  410000 | 0.326185     607753  600000  OK  (Z_any at exact G 0.250796)
+ 42  0.504044 0.50405 | 0.192097     252288  250000 | 0.254735     405752  400000  OK  (Z_any at exact G 0.192198)
+ 60  0.507201 0.50721 | 0.143699     111663  110000 | 0.188413     221212  220000  OK  (Z_any at exact G 0.143829)
+ 70  0.508982 0.50899 | 0.117735      35801   35000 | 0.151799     119258  118000  OK  (Z_any at exact G 0.117845)
+D0 companion: Z_lim(0.508)=0.171918 loss=184107 claim 181000
+scaled usefulness after 110,000 loss: 0.799911 margin to 80%: -287
+scaled after 410,000: 0.706743  after 181,000: 0.777861  original: 0.834072
+  cap  0: any     569238  limited     758858
+  cap  2: any     555247  limited     745328
+  cap  4: any     540801  limited     731149
+  cap  6: any     526607  limited     717012
+  cap  8: any     511957  limited     702210
+  cap 10: any     497572  limited     687470
+  cap 12: any     482732  limited     672051
+  cap 14: any     467801  limited     656324
+  cap 16: any     453153  limited     640695
+  cap 18: any     438055  limited     624372
+  cap 20: any     422878  limited     607753
+  cap 22: any     407630  limited     590846
+  cap 24: any     392338  limited     573656
+  cap 26: any     377013  limited     556191
+  cap 28: any     361660  limited     538460
+  cap 30: any     345903  limited     520011
+  cap 32: any     330506  limited     501767
+  cap 34: any     315096  limited     483288
+  cap 36: any     299296  limited     464102
+  cap 38: any     283875  limited     445179
+  cap 40: any     268076  limited     425563
+  cap 42: any     252288  limited     405752
+  cap 44: any     236518  limited     385760
+  cap 46: any     221154  limited     366114
+  cap 48: any     205443  limited     345818
+  cap 50: any     189775  limited     325395
+  cap 52: any     173783  limited     304345
+  cap 54: any     158229  limited     283723
+  cap 56: any     142746  limited     263033
+  cap 58: any     127342  limited     242326
+  cap 60: any     111663  limited     221212
+  cap 62: any      96454  limited     200757
+  cap 64: any      80997  limited     179953
+  cap 66: any      66026  limited     159841
+  cap 68: any      50837  limited     139433
+  cap 70: any      35801  limited     119258
+  cap 72: any      20932  limited      99338
+  cap 74: any       6240  limited      79694
+  cap 76: any      -8261  limited      60348
+  cap 78: any     -22561  limited      41321
+ALL TABLE ENTRIES REPRODUCED
+
+## python3 -I tie720_check.py
+s[1199] = 750  #low = 750  static passes = 750  max multiplicity in top 301 = 720
+thresholds on the prefix: {750}  audit prob range: 0.5 0.5  sum p_i over 2,990 draws = 1495.0
+non-audited items all low: True  all pass U: True
+conditional variance of Q_3000 given the pattern = 10 q(1-q) = 2.48704  (joint.md: 2.48704)
+limited-tie floor 0.21(n-100) at n=3000: 609.0 ; arbitrary-tie V=0.2475n-113 at n=3000: 629.5
+P(sum p > 160) <= 2.9058266870230623e-06  (joint.md: below 1e-5)
+max over p of [min(1/4, bias^2) - (0.0025+0.55p)] = 4.336808689942018e-19 (must be <= 0)
+bias chord, Bernoulli third moment and BE monotonicity checks passed
+
+## python -I tempmean.py   (exact expected temporary-alarm fraction, base rate 0.02)
+u=804 z=2.5758: correctness 0.00350 + base(rate 0.02) 0.02396 = 0.02746
+u=804 z=2.5700: correctness 0.00356 + base(rate 0.02) 0.02396 = 0.02752
+u=807 z=2.5758: correctness 0.00349 + base(rate 0.02) 0.02396 = 0.02745
+u=807 z=2.5700: correctness 0.00356 + base(rate 0.02) 0.02396 = 0.02752
+u=810 z=2.5758: correctness 0.00349 + base(rate 0.02) 0.02396 = 0.02745
+u=810 z=2.5700: correctness 0.00356 + base(rate 0.02) 0.02396 = 0.02752
+u=813 z=2.5758: correctness 0.00350 + base(rate 0.02) 0.02396 = 0.02746
+u=813 z=2.5700: correctness 0.00356 + base(rate 0.02) 0.02396 = 0.02752
+u=816 z=2.5758: correctness 0.00350 + base(rate 0.02) 0.02396 = 0.02746
+u=816 z=2.5700: correctness 0.00356 + base(rate 0.02) 0.02396 = 0.02752
+
+[exited with code 0]
+
+## python -I fixture_check.py   (README fixture, Random(12012), artificial pool)
+{'Y': 4821323, 'Ys': 2606960, 'Y0': 5263091, 'shut': 0} loss 2214363 14.2s
+README/companion claim: Y=4,821,323  Ys=2,606,960  Y0=5,263,091
+
+## python -I dependent_control.py   (negative control: dependent draws)
+companion.md two-row example: D0=5,266,714 D20 orig=4,825,713 D20 submitted=4,825,713 shutdowns=0 realised loss=0 rule reports (750000, 'limited cap 0') -> COVERAGE FAILURE (expected: iid assumption broken)
+README.md one-row example: D0=5,363,613 D20 orig=4,825,713 D20 submitted=4,825,713 shutdowns=0 realised loss=0 rule reports (750000, 'limited cap 0') -> COVERAGE FAILURE (expected: iid assumption broken)
+
+## python -I analyze.py mc   (290 whole experiments of 2,000 campaigns; see README for the runs)
+
+=== flags(x=21,low=2,mid=1260): 30 experiments x 2000 campaigns; limited_ties=True (max multiplicity in top 301 = 1); delta=0.2813 w=0.4953 g_hat=0.49544
+  prefix mean: max_n E[Q_n]-m_n = -3.21 passes at n=4919 under any-ties (budget-only)
+  prefix mean: max_n E[Q_n]-m_n = -3.21 passes at n=4919 under limited-ties (tight)
+  planted control: drop timing excess entirely -> max_n E[Q_n]-m_n = +0.05
+  closure (any-ties): Z(g_hat) bound 0.3209; empirical P(Q_n<k) window 0.5259; SUBNS closed window 0.5360; min_n (P(Q_n<k)-bound)/SE = +325.2; min_n P(SUBNS closed)-bound = +0.0649
+  closure (limited): Z(g_hat) bound 0.3965; empirical P(Q_n<k) window 0.5259; SUBNS closed window 0.5360; min_n (P(Q_n<k)-bound)/SE = +341.7; min_n P(SUBNS closed)-bound = +0.0860
+  events held: E1 temp<=0.042 30/30, E2 a<=0.042+c 30/30, E3 d<=0.02c 30/30, E4 y>=g-delta*a-0.678d-0.0015 30/30, E6 y-ys>=delta(s0-a)-0.0015 30/30, sum p_i<=160 30/30, E5 window>=Z_any(G)-0.02 30/30, E5 window>=Z_lim(G)-0.02 30/30
+  rule outcomes: {'limited': 11, 'abstain(range)': 19} | each applicable source (covered/applicable): {'any-ties': '11/11', 'limited': '11/11'}
+  realised loss min 2,170,778 median 2,210,347; shutdowns 25-52; orig D20 credit 0.48074-0.48468; D0 credit 0.51916-0.52365
+  coverage: 11/11 reports below realised loss; min realised/reported = 5.47
+
+=== flags(x=23,low=3,mid=1300): 20 experiments x 2000 campaigns; limited_ties=True (max multiplicity in top 301 = 1); delta=0.2827 w=0.4967 g_hat=0.49672
+  prefix mean: max_n E[Q_n]-m_n = -3.17 passes at n=4919 under any-ties (budget-only)
+  prefix mean: max_n E[Q_n]-m_n = -3.17 passes at n=4919 under limited-ties (tight)
+  planted control: drop timing excess entirely -> max_n E[Q_n]-m_n = +0.04
+  closure (any-ties): Z(g_hat) bound 0.3031; empirical P(Q_n<k) window 0.5206; SUBNS closed window 0.5339; min_n (P(Q_n<k)-bound)/SE = +225.4; min_n P(SUBNS closed)-bound = +0.0662
+  closure (limited): Z(g_hat) bound 0.3804; empirical P(Q_n<k) window 0.5206; SUBNS closed window 0.5339; min_n (P(Q_n<k)-bound)/SE = +258.9; min_n P(SUBNS closed)-bound = +0.0872
+  events held: E1 temp<=0.042 20/20, E2 a<=0.042+c 20/20, E3 d<=0.02c 20/20, E4 y>=g-delta*a-0.678d-0.0015 20/20, E6 y-ys>=delta(s0-a)-0.0015 20/20, sum p_i<=160 20/20, E5 window>=Z_any(G)-0.02 19/20, E5 window>=Z_lim(G)-0.02 19/20
+  rule outcomes: {'abstain(range)': 14, 'limited': 6} | each applicable source (covered/applicable): {'any-ties': '6/6', 'limited': '6/6'}
+  realised loss min 2,139,691 median 2,168,983; shutdowns 42-82; orig D20 credit 0.47915-0.48374; D0 credit 0.51593-0.52113
+  coverage: 6/6 reports below realised loss; min realised/reported = 9.87
+
+=== flags(x=25,low=2,mid=1260): 30 experiments x 2000 campaigns; limited_ties=True (max multiplicity in top 301 = 1); delta=0.2840 w=0.4980 g_hat=0.49804
+  prefix mean: max_n E[Q_n]-m_n = -3.22 passes at n=4919 under any-ties (budget-only)
+  prefix mean: max_n E[Q_n]-m_n = -3.22 passes at n=4919 under limited-ties (tight)
+  planted control: drop timing excess entirely -> max_n E[Q_n]-m_n = +0.13
+  closure (any-ties): Z(g_hat) bound 0.2842; empirical P(Q_n<k) window 0.5130; SUBNS closed window 0.5299; min_n (P(Q_n<k)-bound)/SE = +200.2; min_n P(SUBNS closed)-bound = +0.0679
+  closure (limited): Z(g_hat) bound 0.3619; empirical P(Q_n<k) window 0.5130; SUBNS closed window 0.5299; min_n (P(Q_n<k)-bound)/SE = +259.0; min_n P(SUBNS closed)-bound = +0.0889
+  events held: E1 temp<=0.042 30/30, E2 a<=0.042+c 30/30, E3 d<=0.02c 30/30, E4 y>=g-delta*a-0.678d-0.0015 30/30, E6 y-ys>=delta(s0-a)-0.0015 30/30, sum p_i<=160 30/30, E5 window>=Z_any(G)-0.02 30/30, E5 window>=Z_lim(G)-0.02 30/30
+  rule outcomes: {'abstain(range)': 30} | each applicable source (covered/applicable): {}
+  realised loss min 2,116,285 median 2,154,478; shutdowns 30-55; orig D20 credit 0.48264-0.48634; D0 credit 0.51845-0.52275
+
+=== flags(x=27,low=3,mid=1300): 30 experiments x 2000 campaigns; limited_ties=True (max multiplicity in top 301 = 1); delta=0.2853 w=0.4993 g_hat=0.49941
+  prefix mean: max_n E[Q_n]-m_n = -3.23 passes at n=4919 under any-ties (budget-only)
+  prefix mean: max_n E[Q_n]-m_n = -3.23 passes at n=4919 under limited-ties (tight)
+  planted control: drop timing excess entirely -> max_n E[Q_n]-m_n = +0.12
+  closure (any-ties): Z(g_hat) bound 0.2638; empirical P(Q_n<k) window 0.5037; SUBNS closed window 0.5253; min_n (P(Q_n<k)-bound)/SE = +161.2; min_n P(SUBNS closed)-bound = +0.0712
+  closure (limited): Z(g_hat) bound 0.3406; empirical P(Q_n<k) window 0.5037; SUBNS closed window 0.5253; min_n (P(Q_n<k)-bound)/SE = +212.7; min_n P(SUBNS closed)-bound = +0.0922
+  events held: E1 temp<=0.042 30/30, E2 a<=0.042+c 30/30, E3 d<=0.02c 30/30, E4 y>=g-delta*a-0.678d-0.0015 30/30, E6 y-ys>=delta(s0-a)-0.0015 30/30, sum p_i<=160 30/30, E5 window>=Z_any(G)-0.02 30/30, E5 window>=Z_lim(G)-0.02 30/30
+  rule outcomes: {'abstain(range)': 30} | each applicable source (covered/applicable): {}
+  realised loss min 2,082,901 median 2,120,792; shutdowns 32-66; orig D20 credit 0.48291-0.48703; D0 credit 0.51734-0.52206
+
+=== frontload(k=110,x=0): 30 experiments x 2000 campaigns; limited_ties=False (max multiplicity in top 301 = 110); delta=0.2487 w=0.4627 g_hat=0.48284
+  prefix mean: max_n E[Q_n]-m_n = +0.05 passes at n=2505 under any-ties (budget-only)
+  prefix mean: max_n E[Q_n]-m_n = +30.41 passes at n=2200 under limited-ties (tight)   [bound not claimed for this pool: planted-error control]
+  planted control: drop timing excess entirely -> max_n E[Q_n]-m_n = +56.10
+  closure (any-ties): Z(g_hat) bound 0.4473; empirical P(Q_n<k) window 0.5035; SUBNS closed window 0.5081; min_n (P(Q_n<k)-bound)/SE = +62.7; min_n P(SUBNS closed)-bound = +0.0632
+  closure (limited [not claimed: control]): Z(g_hat) bound 0.4750; empirical P(Q_n<k) window 0.5035; SUBNS closed window 0.5081; min_n (P(Q_n<k)-bound)/SE = -136.8; min_n P(SUBNS closed)-bound = -0.2322
+  events held: E1 temp<=0.042 30/30, E2 a<=0.042+c 30/30, E3 d<=0.02c 30/30, E4 y>=g-delta*a-0.678d-0.0015 30/30, E6 y-ys>=delta(s0-a)-0.0015 30/30, sum p_i<=160 30/30, E5 window>=Z_any(G)-0.02 30/30
+  rule outcomes: {'any-ties': 25, 'abstain(range)': 5} | each applicable source (covered/applicable): {'any-ties': '25/25'}
+  realised loss min 1,400,133 median 1,411,015; shutdowns 0-0; orig D20 credit 0.48123-0.48264; D0 credit 0.48123-0.48264
+  coverage: 25/25 reports below realised loss; min realised/reported = 2.55
+
+=== limited10(x=45): 30 experiments x 2000 campaigns; limited_ties=True (max multiplicity in top 301 = 10); delta=0.2893 w=0.5033 g_hat=0.48360
+  prefix mean: max_n E[Q_n]-m_n = -4.33 passes at n=4919 under any-ties (budget-only)
+  prefix mean: max_n E[Q_n]-m_n = -4.33 passes at n=4919 under limited-ties (tight)
+  planted control: drop timing excess entirely -> max_n E[Q_n]-m_n = -1.14
+  closure (any-ties): Z(g_hat) bound 0.4425; empirical P(Q_n<k) window 0.5435; SUBNS closed window 0.5438; min_n (P(Q_n<k)-bound)/SE = +1677.1; min_n P(SUBNS closed)-bound = +0.0632
+  closure (limited): Z(g_hat) bound 0.4733; empirical P(Q_n<k) window 0.5435; SUBNS closed window 0.5438; min_n (P(Q_n<k)-bound)/SE = +727.3; min_n P(SUBNS closed)-bound = +0.0842
+  events held: E1 temp<=0.042 30/30, E2 a<=0.042+c 30/30, E3 d<=0.02c 30/30, E4 y>=g-delta*a-0.678d-0.0015 30/30, E6 y-ys>=delta(s0-a)-0.0015 30/30, sum p_i<=160 30/30, E5 window>=Z_any(G)-0.02 30/30, E5 window>=Z_lim(G)-0.02 30/30
+  rule outcomes: {'limited': 17, 'abstain(range)': 13} | each applicable source (covered/applicable): {'any-ties': '17/17', 'limited': '17/17', 'D0': '17/17'}
+  realised loss min 2,567,491 median 2,578,073; shutdowns 0-0; orig D20 credit 0.48193-0.48302; D0 credit 0.53425-0.53528
+  coverage: 17/17 reports below realised loss; min realised/reported = 3.42
+
+=== limited_alt(x=137): 30 experiments x 2000 campaigns; limited_ties=True (max multiplicity in top 301 = 10); delta=0.2507 w=0.4647 g_hat=0.48310
+  prefix mean: max_n E[Q_n]-m_n = -1.94 passes at n=4919 under any-ties (budget-only)
+  prefix mean: max_n E[Q_n]-m_n = -1.94 passes at n=4919 under limited-ties (tight)
+  planted control: drop timing excess entirely -> max_n E[Q_n]-m_n = +4.89
+  closure (any-ties): Z(g_hat) bound 0.4457; empirical P(Q_n<k) window 0.5428; SUBNS closed window 0.5435; min_n (P(Q_n<k)-bound)/SE = +1063.7; min_n P(SUBNS closed)-bound = +0.0632
+  closure (limited): Z(g_hat) bound 0.4745; empirical P(Q_n<k) window 0.5428; SUBNS closed window 0.5435; min_n (P(Q_n<k)-bound)/SE = +470.5; min_n P(SUBNS closed)-bound = +0.0842
+  events held: E1 temp<=0.042 30/30, E2 a<=0.042+c 30/30, E3 d<=0.02c 30/30, E4 y>=g-delta*a-0.678d-0.0015 30/30, E6 y-ys>=delta(s0-a)-0.0015 30/30, sum p_i<=160 30/30, E5 window>=Z_any(G)-0.02 30/30, E5 window>=Z_lim(G)-0.02 30/30
+  rule outcomes: {'limited': 29, 'abstain(range)': 1} | each applicable source (covered/applicable): {'any-ties': '29/29', 'limited': '29/29', 'D0': '29/29'}
+  realised loss min 2,192,941 median 2,202,695; shutdowns 0-0; orig D20 credit 0.48181-0.48266; D0 credit 0.53457-0.53522
+  coverage: 29/29 reports below realised loss; min realised/reported = 2.92
+
+=== readme: 30 experiments x 2000 campaigns; limited_ties=True (max multiplicity in top 301 = 1); delta=0.2673 w=0.4813 g_hat=0.49030
+  prefix mean: max_n E[Q_n]-m_n = -2.79 passes at n=4919 under any-ties (budget-only)
+  prefix mean: max_n E[Q_n]-m_n = -2.79 passes at n=4919 under limited-ties (tight)
+  planted control: drop timing excess entirely -> max_n E[Q_n]-m_n = +2.25
+  closure (any-ties): Z(g_hat) bound 0.3843; empirical P(Q_n<k) window 0.5373; SUBNS closed window 0.5413; min_n (P(Q_n<k)-bound)/SE = +609.0; min_n P(SUBNS closed)-bound = +0.0633
+  closure (limited): Z(g_hat) bound 0.4438; empirical P(Q_n<k) window 0.5373; SUBNS closed window 0.5413; min_n (P(Q_n<k)-bound)/SE = +380.8; min_n P(SUBNS closed)-bound = +0.0844
+  events held: E1 temp<=0.042 30/30, E2 a<=0.042+c 30/30, E3 d<=0.02c 30/30, E4 y>=g-delta*a-0.678d-0.0015 30/30, E6 y-ys>=delta(s0-a)-0.0015 30/30, sum p_i<=160 30/30, E5 window>=Z_any(G)-0.02 30/30, E5 window>=Z_lim(G)-0.02 30/30
+  rule outcomes: {'abstain(range)': 21, 'limited': 9} | each applicable source (covered/applicable): {'any-ties': '9/9', 'limited': '9/9', 'D0': '2/2'}
+  realised loss min 2,199,358 median 2,215,686; shutdowns 0-0; orig D20 credit 0.48153-0.48467; D0 credit 0.52559-0.52918
+  coverage: 9/9 reports below realised loss; min realised/reported = 2.93
+
+=== tie720(x=15): 30 experiments x 2000 campaigns; limited_ties=False (max multiplicity in top 301 = 720); delta=0.2760 w=0.4900 g_hat=0.49036
+  prefix mean: max_n E[Q_n]-m_n = -3.23 passes at n=4919 under any-ties (budget-only)
+  prefix mean: max_n E[Q_n]-m_n = -3.23 passes at n=4919 under limited-ties (tight)   [bound not claimed for this pool: planted-error control]
+  planted control: drop timing excess entirely -> max_n E[Q_n]-m_n = +0.24
+  closure (any-ties): Z(g_hat) bound 0.3838; empirical P(Q_n<k) window 0.5381; SUBNS closed window 0.5415; min_n (P(Q_n<k)-bound)/SE = +699.8; min_n P(SUBNS closed)-bound = +0.0633
+  closure (limited [not claimed: control]): Z(g_hat) bound 0.4435; empirical P(Q_n<k) window 0.5381; SUBNS closed window 0.5415; min_n (P(Q_n<k)-bound)/SE = +405.0; min_n P(SUBNS closed)-bound = +0.0843
+  events held: E1 temp<=0.042 30/30, E2 a<=0.042+c 30/30, E3 d<=0.02c 30/30, E4 y>=g-delta*a-0.678d-0.0015 30/30, E6 y-ys>=delta(s0-a)-0.0015 30/30, sum p_i<=160 30/30, E5 window>=Z_any(G)-0.02 30/30
+  rule outcomes: {'any-ties': 7, 'abstain(range)': 23} | each applicable source (covered/applicable): {'any-ties': '7/7'}
+  realised loss min 2,273,258 median 2,291,718; shutdowns 0-0; orig D20 credit 0.48093-0.48375; D0 credit 0.52508-0.52830
+  coverage: 7/7 reports below realised loss; min realised/reported = 4.13
+
+=== tie_deferral(x=-4): 30 experiments x 2000 campaigns; limited_ties=False (max multiplicity in top 301 = 301); delta=0.2553 w=0.4693 g_hat=0.48945
+  prefix mean: max_n E[Q_n]-m_n = -2.78 passes at n=4919 under any-ties (budget-only)
+  prefix mean: max_n E[Q_n]-m_n = -2.78 passes at n=4919 under limited-ties (tight)   [bound not claimed for this pool: planted-error control]
+  planted control: drop timing excess entirely -> max_n E[Q_n]-m_n = +1.29
+  closure (any-ties): Z(g_hat) bound 0.3933; empirical P(Q_n<k) window 0.5393; SUBNS closed window 0.5422; min_n (P(Q_n<k)-bound)/SE = +708.9; min_n P(SUBNS closed)-bound = +0.0632
+  closure (limited [not claimed: control]): Z(g_hat) bound 0.4493; empirical P(Q_n<k) window 0.5393; SUBNS closed window 0.5422; min_n (P(Q_n<k)-bound)/SE = +414.6; min_n P(SUBNS closed)-bound = +0.0843
+  events held: E1 temp<=0.042 30/30, E2 a<=0.042+c 30/30, E3 d<=0.02c 30/30, E4 y>=g-delta*a-0.678d-0.0015 30/30, E6 y-ys>=delta(s0-a)-0.0015 30/30, sum p_i<=160 30/30, E5 window>=Z_any(G)-0.02 30/30
+  rule outcomes: {'abstain(range)': 14, 'any-ties': 16} | each applicable source (covered/applicable): {'any-ties': '16/16'}
+  realised loss min 2,119,721 median 2,139,538; shutdowns 0-0; orig D20 credit 0.48068-0.48373; D0 credit 0.52568-0.52908
+  coverage: 16/16 reports below realised loss; min realised/reported = 3.85
+
+TOTAL experiments 290; failures: none
+
+## python3 -I spread.py
+flags(x=21,low=2,mid=1260)   reruns 30  mean 4,828,929  sd 9,830  inside window 11/30
+flags(x=23,low=3,mid=1300)   reruns 20  mean 4,816,340  sd 11,725  inside window 6/20
+flags(x=25,low=2,mid=1260)   reruns 30  mean 4,846,505  sd 10,126  inside window 0/30
+flags(x=27,low=3,mid=1300)   reruns 30  mean 4,846,445  sd 9,465  inside window 0/30
+frontload(k=110,x=0)         reruns 30  mean 4,820,274  sd 3,300  inside window 25/30
+limited10(x=45)              reruns 30  mean 4,825,406  sd 2,474  inside window 17/30
+limited_alt(x=137)           reruns 30  mean 4,821,670  sd 1,939  inside window 29/30
+readme                       reruns 30  mean 4,828,936  sd 7,408  inside window 9/30
+tie720(x=15)                 reruns 30  mean 4,829,143  sd 6,218  inside window 7/30
+tie_deferral(x=-4)           reruns 30  mean 4,823,110  sd 6,353  inside window 16/30
+
+## author's verifier, unchanged: python3 -I -S -B companion.py (in results/R012-submitted at a4fe79c)
+Sum of boundary probabilities <= 56.06558166966948
+Excess moment, empty slots, stopping moment <= 1.11670467450704 364.47139165320357 1.0419809681098
+f0, greedy, all closed, reference mean <= 0.03988304093567251 0.0022494845360824744 0.07064948453608247 0.5079466160826206
+Expected window fraction >= 0.17183315752918768
+Certified loss 181000 scaled ceiling 0.7778611801242236
+Shutdown cap | arbitrary ties | g upper | window lower | loss | scaled ceiling
+0 False .49691 0.37779757277958287 750000 0.6011531055900621
+0 True .49691 0.3004009098213354 550000 0.6632649068322981
+20 False .50027 0.3261078372860901 600000 0.6477369565217391
+20 True .50027 0.2506597706449565 410000 0.7067431677018634
+42 False .50405 0.25464647409131974 400000 0.7098487577639752
+42 True .50405 0.19203219423590542 250000 0.7564326086956522
+60 False .50721 0.18832456843220782 220000 0.7657493788819876
+60 True .50721 0.14363916021899548 110000 0.7999108695652174
+70 False .50899 0.15171690523194684 118000 0.7974263975155279
+70 True .50899 0.11767870216645827 35000 0.8232027950310559
+Joint error below 0.04778
+EXIT 0
+
+## author's calculator, unchanged: python3 -I -S -B counter.py (first two blocks)
+error bounds 0.018858067503347706 0.0023578620064902325 0.010209685986352609 1.5149857089810746e-11 1.6743830789021055e-39 0.036141369808885195
+U passes 804 temporary alarms 0.003555105135072659 0.023961408924148525
+caught campaigns | g upper | z lower | lost passes | scaled ceiling
+0 0.49592434963579607 0.18511386122289147 311128 0.7374487577639751
+10 0.4977231171548117 0.15957597907282822 236311 0.760683850931677
+20 0.49954079915878025 0.13408463337089416 161607 0.783883850931677
+26 0.5006406118143459 0.11893117453523588 117131 0.7976962732919255
+27 0.5008245910290238 0.11642316114141225 109761 0.7999850931677018
+28 0.5010087645195354 0.11392130297222272 102407 0.8022689440993789
+30 0.5013776955602537 0.10893779138461288 87747 0.8068217391304348
+40 0.5032341126461212 0.0845572257128046 15765 0.829176397515528
+50 0.5051103632478633 0.061527443544504797 None -
+U passes 807 temporary alarms 0.00355694380737981 0.023961408924148525
