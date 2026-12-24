@@ -1,0 +1,24 @@
+N = 384, floating point, all-survive family as constraints, every pattern checked afterwards
+Lines appear as jobs finish.
+no light: 201.62618; authors 201.62618; worst slack over all patterns 4.5e-18; clean stops [(202, 0.6262), (201, 0.3738)]; 55s
+light at 280, rho 1/10: 263.22821; authors 263.22820 to 263.22821; worst slack over all patterns 5.5e-10; clean stops [(250, 0.5733), (281, 0.4267)]; 97s
+light at 202, rho 1/10: 202.70576; authors 201.62617 to 203; worst slack over all patterns 6.1e-10; clean stops [(203, 0.9947), (148, 0.0053)]; 104s
+light at 360, rho 1/10: 201.62618; authors 201.62618; worst slack over all patterns 8.0e-09; clean stops [(202, 0.6262), (201, 0.3738)]; 108s
+light at 380, exact: 381.00000; authors 381; worst slack over all patterns 0.0e+00; clean stops [(381, 1.0)]; 4s
+three lights at 280 (rho 1/1000): 280.81785; authors 280.81784 to 280.81786; worst slack over all patterns 7.1e-10; clean stops [(281, 0.9945), (248, 0.0055)]; 82s
+light at 280, exact: 281.00000; authors 281; worst slack over all patterns 1.2e-09; clean stops [(281, 1.0)]; 111s
+light at 309, rho 99/100: 201.63467; authors above 201.62618; worst slack over all patterns 7.2e-10; clean stops [(202, 0.6347), (201, 0.3653)]; 82s
+light at 310, rho 99/100: 201.62618; authors 201.62618; worst slack over all patterns 6.3e-10; clean stops [(202, 0.6262), (201, 0.3738)]; 80s
+2 answers + exact bit at 332: 333.00000; authors 333; worst slack over all patterns 1.2e-09; clean stops [(333, 1.0)]; 10s
+3 answers: no solution within the limit ((HiGHS Status 0: Not Set)); authors 372.97676; 96s
+3 answers + light at 280: 373.19464; authors 372.97676; worst slack over all patterns 6.6e-10; clean stops [(373, 0.8054), (374, 0.1946)]; 14s
+light at 380, rho 1/10: no solution within the limit (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)); authors 201.62618; 1006s
+two lights at 280 (rho 1/100): no solution within the limit (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)); authors 279.18278 to 279.18280; 1005s
+1 answer + light at 280: no solution within the limit (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)); authors 280.37509; 1056s
+  note: highs-ipm stopped with status 4 '(HiGHS Status 0: Not Set)', trying the next method
+  note: highs-ipm stopped with status 4 '(HiGHS Status 0: Not Set)', trying the next method
+  note: highs-ds stopped with status 4 '(HiGHS Status 0: Not Set)', trying the next method
+  note: highs-ipm stopped with status 4 '(HiGHS Status 0: Not Set)', trying the next method
+  note: highs-ds stopped with status 1 'Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)', trying the next method
+  note: highs-ipm stopped with status 4 '(HiGHS Status 0: Not Set)', trying the next method
+  note: highs-ds stopped with status 1 'Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)', trying the next method
