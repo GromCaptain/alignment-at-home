@@ -1,0 +1,18 @@
+Small sizes: is the all-survive family enough?
+N=48 k=1 light=None: all-survive only 31.963630, every pattern 31.963630, every pattern without truncation 31.963630, slack of the first on every pattern 2.9e-10
+N=48 k=1 light=40: all-survive only 36.450738, every pattern 36.450738, every pattern without truncation 36.450738, slack of the first on every pattern 3.1e-10
+N=48 k=2 light=None: all-survive only 38.808115, every pattern 38.808115, every pattern without truncation 38.808115, slack of the first on every pattern 4.8e-10
+N=48 k=2 light=40: all-survive only 40.818116, every pattern 40.818116, every pattern without truncation 40.818116, slack of the first on every pattern 5.4e-11
+N=48 k=3 light=None: all-survive only 43.869854, every pattern 43.869854, every pattern without truncation 43.869854, slack of the first on every pattern 6.4e-21
+N=48 k=3 light=40: all-survive only 43.869854, every pattern 43.869854, every pattern without truncation 43.869854, slack of the first on every pattern 6.0e-17
+N=96 k=1 light=None: all-survive only 65.846994, every pattern 65.846994, slack of the first on every pattern 1.0e-09
+  note: highs-ipm stopped with status 4 '(HiGHS Status 0: Not Set)', trying the next method
+N=96 k=1 light=84: all-survive only 72.376992, every pattern 72.376992, slack of the first on every pattern 2.7e-08
+N=96 k=2 light=None: all-survive only 80.524702, every pattern 80.524702, slack of the first on every pattern 7.2e-10
+N=96 k=2 light=84: all-survive only 84.580842, every pattern 84.580842, slack of the first on every pattern 8.1e-08
+N=96 k=3 light=None: all-survive only 90.743268, every pattern 90.743268, slack of the first on every pattern 1.1e-20
+N=96 k=3 light=84: all-survive only 90.743268, every pattern 90.743268, slack of the first on every pattern 3.5e-08
+Small sizes: exact bit
+N=24 B=12: exact bit 13.000000, no light 11.835000
+N=48 B=30: exact bit 31.000000, no light 24.506494
+N=48 B=44: exact bit 45.000000, no light 24.506494

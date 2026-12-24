@@ -1,0 +1,10 @@
+Authors' stop counts as average stop weights in this program: clean reads, worst row value over all patterns, flow residual
+  k=1 answers alone: 269.35411, 1.0e-15, 2.2e-16
+  k=1 light at 280: 269.35411, 6.9e-03, 2.2e-16
+  k=1 light at 332: 269.35411, 4.5e-03, 2.2e-16
+  k=2 answers alone: 331.55735, 1.2e-17, 2.2e-16
+  k=2 light at 280: 331.55735, 5.3e-16, 2.2e-16
+  k=2 light at 332: 331.55735, 2.8e-04, 2.2e-16
+  k=3 answers alone: 372.97676, 1.6e-20, 2.6e-16
+  k=3 light at 280: 372.97676, 4.4e-18, 2.6e-16
+  k=3 light at 332: 372.97676, 3.9e-17, 2.6e-16
