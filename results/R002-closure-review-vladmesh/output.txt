@@ -1,0 +1,28 @@
+tables per world: 65 identities per world: 132
+L identities: 812
+L tables: 406
+N identity and receipt, tie at every q: 210
+N tables: 49
+control without at_h: root rows not determined: 0
+control without discount: root rows not determined: 24885
+control without rows: root rows not determined: 2712
+exceptions at a direct output's own identity: 1026
+headline checks: 18
+root comparisons within a summary: 376740
+summaries shared by two or more identities: 224
+other ties at the offered goal | L table at L input | differs | 13551
+other ties at the offered goal | L table at L input | equal | 67185
+other ties at the offered goal | L table at N input | differs | 882
+other ties at the offered goal | L table at N input | equal | 10254
+other ties at the offered goal | N table at L input | differs | 705
+other ties at the offered goal | N table at L input | equal | 9039
+other ties at the offered goal | N table at N input | equal | 1260
+other ties at the offered goal | N table at the exceptional identity | equal | 84
+same offered goal | L table at L input | equal | 403680
+same offered goal | L table at N input | differs | 16848
+same offered goal | L table at N input | equal | 38832
+same offered goal | N table at L input | equal | 48720
+same offered goal | N table at N input | equal | 6300
+same offered goal | N table at the exceptional identity | differs | 75
+same offered goal | N table at the exceptional identity | equal | 345
+all assertions passed
