@@ -1,0 +1,90 @@
+# Outputs of the runs reported in README.md (CPython 3.12.3, Linux x86_64, standard library).
+# Shared, loaded host: wall times are not representative.
+
+$ python3 -I -S -B lower_bound.py ../R013-audit-total/count_costs.txt
+table rows 50 profiles 100 covered True
+nonzero zero-sum violations over 16 addresses x 4 groups: 0
+count     first 11 cap 13: nodes  50415 max -5994444  W 36268194960  delta >= 499537/3022349580 = 0.000165281
+count     first 10 cap 13: nodes  80303 max 158413164
+request   first  0 cap 13: nodes 512000 max -13517328  W 11575552644  delta >= 1126444/964629387 = 0.00116775
+separate  first  0 cap 13: nodes 512000 max -28764072  W 8668313700  delta >= 2397006/722359475 = 0.0033183
+separate  first  0 cap 14: nodes 623206 max 1239078684
+length    first 10 cap 13: nodes  80303 max 306151968
+order     first  0 cap 13: nodes 512000 max 308426736
+
+real	8m2.331s
+user	1m33.114s
+sys	1m8.387s
+
+$ planted-error control (see README, "Negative controls")
+unperturbed violations 0
+planted +1 on order/(0,1,2,2,2)/Q8/flag1: violations 16
+
+$ python3 -I -S -B adversary15.py
+adversary: length-15 row sequences 63063000 states checked (depth 0..15) 672 sequences losing ambiguity by depth {}
+control, majority preassigned to rows 0 and 2: lost by depth {12: 346500, 13: 2252250, 14: 10510500, 15: 31531500} lost at 15 31531500 of 63063000
+control, second completed row also gets majority: lost by depth {8: 140, 9: 2520, 10: 25200, 11: 184800, 12: 1108800, 13: 5405400, 14: 21021000, 15: 63063000}
+minimax reads, T in {7,8,9}, no counter: 16
+minimax reads, T = 8 exactly: 12
+minimax reads, T in {7,9}: 15  T in {7,8}: 15  T in {8,9}: 15
+deadline d: adaptive worst-case reads with one equality question / threshold question
+ d 0 15 15
+ d 1 15 15
+ d 2 14 15
+ d 3 14 15
+ d 4 14 15
+ d 5 14 15
+ d 6 14 15
+ d 7 14 15
+ d 8 14 15
+ d 9 14 14
+ d 10 14 14
+ d 11 14 14
+ d 12 12 14
+ d 13 12 14
+ d 14 12 14
+ d 15 12 14
+ d 16 12 14
+
+real	0m51.120s
+user	0m13.445s
+sys	0m0.119s
+
+$ (upstream replay, unchanged files) cd ../R013-audit-total && python3 -I -S -B count_bound.py
+count first 11 maximum -5994444
+TV diameter at least 499537/3022349580
+count first 10 maximum 158413164
+request first 0 maximum -13517328
+TV diameter at least 1126444/964629387
+separate first 0 maximum -28764072
+TV diameter at least 2397006/722359475
+
+real	0m7.533s
+user	0m4.538s
+sys	0m0.184s
+
+$ (upstream replay, unchanged files) cd ../R013-audit-total && python3 -I -S -B count.py
+count
+plans, cases 262 9366500
+decoded SHA-256 6731291d3c8a450ba6cb66131f62241b5df8ff2ff8b1666385e2cf5da0dafd06
+digits in total tickets 498
+7 Q with flag false then true 0.00140847 0.04330728 0.01981645 0.27067235 0.44147657 0.22331888
+range for a request after 13 given the address 0.20088186 0.68584119
+8 Q with flag false then true 0.04101572 0.0 0.04101572 0.20554514 0.50687827 0.20554514
+range for a request after 13 given the address 0.31573696 0.67367781
+9 Q with flag false then true 0.01981645 0.04330728 0.00140847 0.22331888 0.44147657 0.27067235
+range for a request after 13 given the address 0.20088186 0.68584119
+single-ticket perturbation [33, 34, 33]
+order
+plans, cases 279 9974250
+decoded SHA-256 5b2b6b02d7099f05d10b18aec498ff1e639413d8f7f5bf1734dfcfe1446e71ec
+digits in total tickets 636
+7 Q with flag false then true 0.16227085 0.02703652 0.09242522 0.19715594 0.34224991 0.17886156
+range for a request after 13 given the address 0.46100599 0.69532304
+8 Q with flag false then true 0.12323363 0.03198179 0.12323363 0.17762539 0.36630018 0.17762539
+range for a request after 13 given the address 0.46100599 0.69342856
+9 Q with flag false then true 0.09242522 0.02703652 0.16227085 0.17886156 0.34224991 0.19715594
+range for a request after 13 given the address 0.46100599 0.69532304
+single-ticket perturbation [33, 34, 33]
+215.87user 3.59system 7:07.66elapsed 51%CPU (0avgtext+0avgdata 232388maxresident)k
+386680inputs+40outputs (48333major+203063minor)pagefaults 0swaps
